@@ -211,4 +211,21 @@
   window.partialsReady = Promise.all([navbarLoaded, footerLoaded]);
 
   window.partialsReady.then(initLinks);
+
+  // Click-to-load YouTube privacy-enhanced facade (no third-party requests until user clicks play)
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-yt-id]');
+    if (!btn) return;
+    var videoId = btn.getAttribute('data-yt-id');
+    if (!videoId) return;
+    var title = btn.getAttribute('data-yt-title') || 'Video player';
+    var iframe = document.createElement('iframe');
+    iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + '?autoplay=1&rel=0';
+    iframe.title = title;
+    iframe.className = 'w-full h-full';
+    iframe.setAttribute('frameborder', '0');
+    iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+    iframe.setAttribute('allowfullscreen', '');
+    btn.replaceWith(iframe);
+  });
 })();

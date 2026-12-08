@@ -4,21 +4,31 @@ Portfolio and studio website for **KanKan Studios** — a performance-first game
 
 ## Stack
 
-- Static HTML + Tailwind CSS (CDN)
+- Static HTML + pre-built Tailwind CSS (`css/tailwind.css`)
+- Self-hosted fonts (`css/fonts.css` + `assets/fonts/*.woff2`) and EmailJS SDK (`js/email.min.js`) — zero third-party requests on initial load
+- Static HTML wiki generated from `wiki/*.md` via `scripts/build-wiki.mjs` (`marked`)
 - Vanilla JavaScript
 - Hosted on GitHub Pages with a custom domain (`CNAME`)
-- Contact form powered by [EmailJS](https://emailjs.com) (no server required)
+- Contact & launch-notify forms powered by [EmailJS](https://emailjs.com) (no server required)
 
 ## Setup
 
-### 1. Clone & open locally
+### 1. Clone, build & serve locally
 
 ```bash
 git clone https://github.com/Tikky1/KanKanGames-Website.git
 cd KanKanGames-Website
+npm install
+npm run build
 # Serve locally (fetch() calls don't work from file://), e.g.:
 npx serve .
 ```
+
+**Individual build scripts:**
+- `npm run build:assets` — copies self-hosted `.woff2` fonts (`css/fonts.css`) and `js/email.min.js`
+- `npm run build:partials` — bakes `partials/navbar.html` & `partials/footer.html` and resolves `data-link` hrefs
+- `npm run build:css` — compiles & minifies `css/tailwind.css` from `tailwind.config.js`
+- `npm run build:wiki` — compiles `wiki/*.md` into static HTML pages, updates `wiki/_media/search-index.json` & `sitemap.xml`, and validates all internal links/anchors
 
 ### 2. Email contact form (EmailJS)
 
@@ -107,5 +117,5 @@ Pushes to `main` are automatically deployed via GitHub Pages. The custom domain 
 
 ## Projects featured
 
-- **Deepbound** — 2D modular sandbox engine built in C# (In Development · [Steam Wishlist](#))
-- **Shadow of Roles** — Turn-based social deduction RPG ([Google Play](#))
+- **Deepbound** — 2D modular sandbox powered by KanKan Engine (C++20) (Free Demo · [Steam](https://store.steampowered.com/app/4508390/Deepbound/))
+- **Shadow of Roles** — Turn-based social deduction RPG ([Google Play](https://play.google.com/store/apps/details?id=com.kankangames.shadowofroles))

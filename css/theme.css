@@ -3,7 +3,7 @@
    Pixel-craft indie studio design system: chunky buttons/panels,
    dark underground cavern surfaces, WCAG AA technical notes, clean
    syntax-highlighted code window, and snappy scroll reveals.
-   Loaded on every page after the Tailwind CDN script.
+   Loaded on every page after the pre-built Tailwind CSS stylesheet.
    ==================================================================== */
 
 .font-pixel {

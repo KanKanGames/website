@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mechanics — Deepbound Wiki | KanKan Studios</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+  <meta name="description" content="This page explains how the game works: character stats, block breaking, combat, the day cycle, enemies, loot and the boss. --- Press Left Shift to dash..." />
+  <link rel="icon" href="../../images/icon.png" />
+  <link rel="canonical" href="https://kankangames.com/wiki/mechanics/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KanKan Studios" />
+  <meta property="og:title" content="Mechanics — Deepbound Wiki | KanKan Studios" />
+  <meta property="og:description" content="This page explains how the game works: character stats, block breaking, combat, the day cycle, enemies, loot and the boss. --- Press Left Shift to dash..." />
+  <meta property="og:url" content="https://kankangames.com/wiki/mechanics/" />
+  <meta property="og:image" content="https://kankangames.com/images/og-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mechanics — Deepbound Wiki | KanKan Studios" />
+  <meta name="twitter:description" content="This page explains how the game works: character stats, block breaking, combat, the day cycle, enemies, loot and the boss. --- Press Left Shift to dash..." />
+  <meta name="twitter:image" content="https://kankangames.com/images/og-cover.jpg" />
+  <link rel="stylesheet" href="../../css/fonts.css" />
+  <link rel="stylesheet" href="../wiki.css" />
+  
+</head>
+<body id="top" data-wiki-root="../">
+  <div class="wiki-utilbar">
+    <div class="wiki-util-left">
+      <a href="../../index.html">&larr; KanKan Studios</a>
+      <span class="wiki-util-sep wiki-util-hide-sm">&bull;</span>
+      <a href="../../deepbound.html" class="wiki-util-hide-sm">Game Page</a>
+      <span class="wiki-util-sep wiki-util-hide-sm">&bull;</span>
+      <a href="../../deepbound.html#updates" class="wiki-util-hide-sm">Patch Notes</a>
+    </div>
+    <div class="wiki-util-right">
+      <span id="wiki-topbar-version" class="wiki-util-ver">Demo v0.1.4</span>
+      <a href="https://discord.com/invite/9TdPZskxCu" target="_blank" rel="noopener noreferrer" class="wiki-util-hide-sm">Discord</a>
+      <a href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer" class="wiki-util-steam">Steam Demo &nearr;</a>
+    </div>
+  </div>
+
+  <header class="wiki-shell-header">
+    <div class="wiki-masthead">
+      <a href="../" class="wiki-masthead-brand">
+        <img src="../../images/deepbound-logo.png" alt="Deepbound" class="wiki-masthead-logo pixel-art" />
+        <span class="wiki-masthead-badge">OFFICIAL WIKI</span>
+      </a>
+      <div id="wiki-banner-search" class="wiki-banner-search">
+        <div class="search">
+          <div class="input-wrap">
+            <input type="search" aria-label="Search Deepbound Wiki" placeholder="Search Deepbound Wiki..." autocomplete="off" />
+            <button type="button" class="clear-button" aria-label="Clear search">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          <div class="results-panel"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wiki-navbar" role="navigation" aria-label="Wiki navigation">
+      <div class="wiki-navbar-left">
+        <button type="button" id="wiki-drawer-btn" class="wiki-drawer-btn" aria-label="Toggle wiki index">&#9776; Index</button>
+        <div class="wiki-nav-tabs">
+          <a href="../"><img src="../_media/sprites/ach-deepbound.png" alt="" class="wiki-sprite" /><span>Main Page</span></a>
+          <a href="../getting-started/"><img src="../_media/sprites/guide-icon.png" alt="" class="wiki-sprite" /><span>Getting Started</span></a>
+          <a href="../mechanics/" class="is-active"><img src="../_media/sprites/torch.png" alt="" class="wiki-sprite" /><span>Mechanics</span></a>
+          <a href="../crafting/"><img src="../_media/sprites/crafting.png" alt="" class="wiki-sprite" /><span>Crafting</span></a>
+          <a href="../items/"><img src="../_media/sprites/inventory.png" alt="" class="wiki-sprite" /><span>Items</span></a>
+        </div>
+      </div>
+      <div class="wiki-nav-quick">
+        <a href="../bosses/dracula/">Bosses</a>
+        <a href="../mechanics/#world-and-biomes">Biomes</a>
+        <a href="../mechanics/#achievements">Achievements</a>
+      </div>
+    </div>
+  </header>
+
+  <div id="wiki-drawer-backdrop" class="wiki-drawer-backdrop"></div>
+  <aside class="sidebar" aria-label="Wiki index">
+    <div class="sidebar-nav">
+      <ul>
+<li><p>Wiki Portal</p><ul>
+<li><a href="../">Main Page</a></li>
+</ul></li>
+<li><p>Guides</p><ul>
+<li><a href="../getting-started/">Getting Started</a></li>
+<li><a href="../getting-started/#controls">Controls &amp; Keybinds</a></li>
+<li><a href="../getting-started/#first-steps-follow-the-guide">14-Step Guide</a></li>
+</ul></li>
+<li><p>World &amp; Gameplay</p><ul>
+<li class="active"><a href="../mechanics/">Mechanics Overview</a></li>
+<li><a href="../mechanics/#world-and-biomes">Biomes &amp; Ore Depth</a></li>
+<li><a href="../mechanics/#enemies">Enemies &amp; Drops</a></li>
+<li><a href="../bosses/dracula/">Dracula Boss</a></li>
+<li><a href="../mechanics/#fishing-and-fluids">Fishing &amp; Fluids</a></li>
+<li><a href="../mechanics/#achievements">Achievements</a></li>
+</ul></li>
+<li><p>Crafting &amp; Items</p><ul>
+<li><a href="../crafting/">Crafting Recipes</a></li>
+<li><a href="../items/">Items Reference</a></li>
+<li><a href="../items/#blocks">Blocks &amp; Walls</a></li>
+<li><a href="../items/#weapons">Weapons &amp; Armor</a></li>
+<li><a href="../items/#accessories">Accessories &amp; Potions</a></li>
+</ul></li>
+<li><p>KanKan Studios</p><ul>
+<li><a href="https://kankangames.com/" target="_blank" rel="noopener noreferrer">← Main Site</a></li>
+<li><a href="https://kankangames.com/deepbound.html" target="_blank" rel="noopener noreferrer">Deepbound Game Page</a></li>
+<li><a href="https://kankangames.com/deepbound.html#updates" target="_blank" rel="noopener noreferrer">Patch Notes</a></li>
+<li><a href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer">Steam Store</a></li>
+</ul></li>
+</ul>
+    </div>
+  </aside>
+
+  <main>
+    <section class="content">
+      <article class="markdown-section">
+        <div class="wiki-breadcrumbs"><a href="../">Deepbound Wiki</a> &rsaquo; <span>Mechanics</span></div><h1 id="mechanics"><a class="anchor" href="#mechanics"><span>Mechanics</span></a></h1>
+<p>This page explains how the game works: character stats, block breaking, combat, the day cycle, enemies, loot and the boss.</p>
+<blockquote>
+<p>🔒 = Full version only.</p>
+</blockquote>
+<hr>
+<div class="wiki-toc" role="navigation" aria-label="Table of contents"><div class="wiki-toc-header"><span>Contents</span><button type="button" class="wiki-toc-toggle">[hide]</button></div><ul class="wiki-toc-list"><li><a href="#character"><span class="wiki-toc-num">1</span>Character</a></li><li class="toc-sub"><a href="#dash"><span class="wiki-toc-num">1.1</span>Dash</a></li><li><a href="#inventory-and-equipment"><span class="wiki-toc-num">2</span>Inventory and equipment</a></li><li><a href="#block-breaking"><span class="wiki-toc-num">3</span>Block breaking</a></li><li class="toc-sub"><a href="#break-time"><span class="wiki-toc-num">3.1</span>Break time</a></li><li class="toc-sub"><a href="#block-hardness-and-required-tier"><span class="wiki-toc-num">3.2</span>Block hardness and required tier</a></li><li class="toc-sub"><a href="#break-times-seconds"><span class="wiki-toc-num">3.3</span>Break times (seconds)</a></li><li class="toc-sub"><a href="#placement"><span class="wiki-toc-num">3.4</span>Placement</a></li><li class="toc-sub"><a href="#lighting-and-tree-felling"><span class="wiki-toc-num">3.5</span>Lighting and tree felling</a></li><li><a href="#combat"><span class="wiki-toc-num">4</span>Combat</a></li><li class="toc-sub"><a href="#damage-calculation"><span class="wiki-toc-num">4.1</span>Damage calculation</a></li><li class="toc-sub"><a href="#other-rules"><span class="wiki-toc-num">4.2</span>Other rules</a></li><li><a href="#time-and-day-cycle"><span class="wiki-toc-num">5</span>Time and day cycle</a></li><li><a href="#world-and-biomes"><span class="wiki-toc-num">6</span>World and biomes</a></li><li class="toc-sub"><a href="#ore-depth"><span class="wiki-toc-num">6.1</span>Ore depth</a></li><li class="toc-sub"><a href="#structures"><span class="wiki-toc-num">6.2</span>Structures</a></li><li><a href="#enemies"><span class="wiki-toc-num">7</span>Enemies</a></li><li class="toc-sub"><a href="#spawn-rules"><span class="wiki-toc-num">7.1</span>Spawn rules</a></li><li class="toc-sub"><a href="#what-spawns-where"><span class="wiki-toc-num">7.2</span>What spawns where</a></li><li class="toc-sub"><a href="#enemy-stats"><span class="wiki-toc-num">7.3</span>Enemy stats</a></li><li class="toc-sub"><a href="#enemy-drops"><span class="wiki-toc-num">7.4</span>Enemy drops</a></li><li><a href="#chests-and-loot"><span class="wiki-toc-num">8</span>Chests and loot</a></li><li><a href="#dracula"><span class="wiki-toc-num">9</span>Dracula</a></li><li class="toc-sub"><a href="#summoning"><span class="wiki-toc-num">9.1</span>Summoning</a></li><li class="toc-sub"><a href="#the-fight"><span class="wiki-toc-num">9.2</span>The fight</a></li><li class="toc-sub"><a href="#loot"><span class="wiki-toc-num">9.3</span>Loot</a></li><li class="toc-sub"><a href="#other-bosses"><span class="wiki-toc-num">9.4</span>Other bosses 🔒</a></li><li><a href="#fishing-and-fluids"><span class="wiki-toc-num">10</span>Fishing and fluids</a></li><li><a href="#death-and-respawn"><span class="wiki-toc-num">11</span>Death and respawn</a></li><li><a href="#multiplayer-and-saving"><span class="wiki-toc-num">12</span>Multiplayer and saving</a></li><li><a href="#achievements"><span class="wiki-toc-num">13</span>Achievements</a></li></ul></div>
+<h2 id="character"><a class="anchor" href="#character"><span>Character</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>Stat</th>
+<th>Starting value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Health</td>
+<td>100</td>
+</tr>
+<tr>
+<td>Armor (defense)</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Movement speed</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Jump force</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Climb speed (ladders)</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Critical hit rate</td>
+<td>10%</td>
+</tr>
+<tr>
+<td>Critical damage multiplier</td>
+<td>×1.5</td>
+</tr>
+<tr>
+<td>Base damage</td>
+<td>Bare-hand hits &amp; pickaxes deal melee damage (<code>v0.1.4</code>); weapons deal higher damage</td>
+</tr>
+<tr>
+<td>Stamina</td>
+<td>100</td>
+</tr>
+<tr>
+<td>Stamina regeneration</td>
+<td>10 per second (after a 1 s delay)</td>
+</tr>
+<tr>
+<td>Mana</td>
+<td>40 base max (<code>4/s</code> regen) — used by Magic &amp; Summon weapons 🔒</td>
+</tr>
+<tr>
+<td>Breath</td>
+<td>10 s underwater breath pool</td>
+</tr>
+<tr>
+<td>Health regeneration</td>
+<td>3 per second (3.5 s after combat)</td>
+</tr>
+<tr>
+<td>Respawn time</td>
+<td>10 s</td>
+</tr>
+</tbody></table>
+<h3 id="dash"><a class="anchor" href="#dash"><span>Dash</span></a></h3>
+<p>Press <code>Left Shift</code> to dash quickly in your movement direction.</p>
+<ul>
+<li><strong>Cost:</strong> 25 stamina</li>
+<li><strong>Cooldown:</strong> 2 s</li>
+<li><strong>Duration:</strong> 0.3 s</li>
+</ul>
+<hr>
+<h2 id="inventory-and-equipment"><a class="anchor" href="#inventory-and-equipment"><span>Inventory and equipment</span></a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Inventory slots</td>
+<td>36 (9-slot hotbar + 3 rows)</td>
+</tr>
+<tr>
+<td>Armor slots</td>
+<td>3 (Head, Chest, Legs)</td>
+</tr>
+<tr>
+<td>Accessory slots</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Chest capacity</td>
+<td>27 slots</td>
+</tr>
+</tbody></table>
+<ul>
+<li>Press <code>1</code>–<code>9</code> to select a hotbar slot; the selected item is the one in your hand.</li>
+<li>Press <code>Tab</code> to open the inventory. You can pick items up with the cursor and move or swap them.</li>
+<li>Press <code>T</code> to <strong>throw</strong> (drop) the item in your hand, or <code>Ctrl + T</code> to throw the whole stack.</li>
+<li>If your inventory is full, picked-up or crafted items drop on the ground.</li>
+<li><strong>Shift + Left Click</strong> quickly transfers items between your inventory and a chest/crafting UI, or directly equips/swaps armor and accessories (<code>v0.1.4</code>).</li>
+<li>A <strong>pickup feed</strong> in the bottom-left corner shows recently collected items.</li>
+<li>The inventory has a <strong>trash slot</strong>. Dropping an item on it replaces whatever was there before — even if it&#39;s the same item type, the old stack is discarded and only the new one remains (e.g. drop 10 Wood, then drop 1 Wood: only 1 Wood remains in the trash slot). Items in the trash slot can still be retrieved by dragging them back out.</li>
+</ul>
+<hr>
+<h2 id="block-breaking"><a class="anchor" href="#block-breaking"><span>Block breaking</span></a></h2>
+<p>Break blocks by holding left-click with a <strong>pickaxe</strong> (or bare-handed for some blocks). Pickaxe range is <strong>5</strong> (Diamond Pickaxe <strong>6</strong>); bare-hand range is <strong>6</strong> blocks.</p>
+<h3 id="break-time"><a class="anchor" href="#break-time"><span>Break time</span></a></h3>
+<pre><code class="language-text">Break time (s) = Block hardness ÷ Tool speed
+</code></pre>
+<p>If your tool <strong>tier</strong> is lower than the block&#39;s required tier, <strong>the block cannot be broken</strong>.</p>
+<p><strong>Tool tiers (low to high):</strong> Hand → Wood → Stone → Iron → Gold → Diamond</p>
+<h3 id="block-hardness-and-required-tier"><a class="anchor" href="#block-hardness-and-required-tier"><span>Block hardness and required tier</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Hardness</th>
+<th>Required tool tier</th>
+<th>Drops</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Dirt</td>
+<td>0.7</td>
+<td>Hand</td>
+<td>Dirt</td>
+</tr>
+<tr>
+<td>Grass</td>
+<td>1.0</td>
+<td>Hand</td>
+<td>Grass</td>
+</tr>
+<tr>
+<td>Leaf</td>
+<td>0.1</td>
+<td>Hand</td>
+<td>Leaf</td>
+</tr>
+<tr>
+<td>Smooth Stone</td>
+<td>3.0</td>
+<td>Wood</td>
+<td>Smooth Stone</td>
+</tr>
+<tr>
+<td>Snow 🔒</td>
+<td>0.5</td>
+<td>Hand</td>
+<td>Snow</td>
+</tr>
+<tr>
+<td>Stone</td>
+<td>1.3</td>
+<td>Wood</td>
+<td>Stone</td>
+</tr>
+<tr>
+<td>Wood</td>
+<td>1.0</td>
+<td>Hand</td>
+<td>Wood</td>
+</tr>
+<tr>
+<td>Coal Ore</td>
+<td>2.0</td>
+<td>Stone</td>
+<td>Coal</td>
+</tr>
+<tr>
+<td>Diamond Ore</td>
+<td>3.0</td>
+<td>Gold</td>
+<td>Diamond</td>
+</tr>
+<tr>
+<td>Gold Ore</td>
+<td>2.6</td>
+<td>Iron</td>
+<td>Gold (Raw)</td>
+</tr>
+<tr>
+<td>Iron Ore</td>
+<td>2.3</td>
+<td>Stone</td>
+<td>Iron (Raw)</td>
+</tr>
+<tr>
+<td>Glacierore Leaf 🔒</td>
+<td>0.1</td>
+<td>Hand</td>
+<td>Glacierore Leaf</td>
+</tr>
+<tr>
+<td>Glacierore Wood 🔒</td>
+<td>1.0</td>
+<td>Hand</td>
+<td>Glacierore Wood</td>
+</tr>
+<tr>
+<td>Mesquite Leaf 🔒</td>
+<td>0.1</td>
+<td>Hand</td>
+<td>Mesquite Leaf</td>
+</tr>
+<tr>
+<td>Mesquite Wood 🔒</td>
+<td>1.0</td>
+<td>Hand</td>
+<td>Mesquite Wood</td>
+</tr>
+<tr>
+<td>Sand 🔒</td>
+<td>0.7</td>
+<td>Hand</td>
+<td>Sand</td>
+</tr>
+<tr>
+<td>Stone Sand 🔒</td>
+<td>1.3</td>
+<td>Wood</td>
+<td>Stone Sand</td>
+</tr>
+<tr>
+<td>Stone Snow 🔒</td>
+<td>1.3</td>
+<td>Wood</td>
+<td>Stone Snow</td>
+</tr>
+</tbody></table>
+<h3 id="break-times-seconds"><a class="anchor" href="#break-times-seconds"><span>Break times (seconds)</span></a></h3>
+<p><code>✖</code> = cannot be broken with that tool.</p>
+<table>
+<thead>
+<tr>
+<th>Block (required tier)</th>
+<th>Hand</th>
+<th>Wood</th>
+<th>Stone</th>
+<th>Iron</th>
+<th>Gold</th>
+<th>Diamond</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Dirt (Hand)</td>
+<td>1.17 s</td>
+<td>0.93 s</td>
+<td>0.70 s</td>
+<td>0.35 s</td>
+<td>0.23 s</td>
+<td>0.17 s</td>
+</tr>
+<tr>
+<td>Wood (Hand)</td>
+<td>1.67 s</td>
+<td>1.33 s</td>
+<td>1.00 s</td>
+<td>0.50 s</td>
+<td>0.33 s</td>
+<td>0.25 s</td>
+</tr>
+<tr>
+<td>Stone (Wood)</td>
+<td>✖</td>
+<td>1.73 s</td>
+<td>1.30 s</td>
+<td>0.65 s</td>
+<td>0.43 s</td>
+<td>0.33 s</td>
+</tr>
+<tr>
+<td>Coal Ore (Stone)</td>
+<td>✖</td>
+<td>✖</td>
+<td>2.00 s</td>
+<td>1.00 s</td>
+<td>0.67 s</td>
+<td>0.50 s</td>
+</tr>
+<tr>
+<td>Iron Ore (Stone)</td>
+<td>✖</td>
+<td>✖</td>
+<td>2.30 s</td>
+<td>1.15 s</td>
+<td>0.77 s</td>
+<td>0.57 s</td>
+</tr>
+<tr>
+<td>Gold Ore (Iron)</td>
+<td>✖</td>
+<td>✖</td>
+<td>✖</td>
+<td>1.30 s</td>
+<td>0.87 s</td>
+<td>0.65 s</td>
+</tr>
+<tr>
+<td>Diamond Ore (Gold)</td>
+<td>✖</td>
+<td>✖</td>
+<td>✖</td>
+<td>✖</td>
+<td>1.00 s</td>
+<td>0.75 s</td>
+</tr>
+<tr>
+<td>Smooth Stone (Wood)</td>
+<td>✖</td>
+<td>4.00 s</td>
+<td>3.00 s</td>
+<td>1.50 s</td>
+<td>1.00 s</td>
+<td>0.75 s</td>
+</tr>
+</tbody></table>
+<h3 id="placement"><a class="anchor" href="#placement"><span>Placement</span></a></h3>
+<ul>
+<li>Block and wall placement range is <strong>5 blocks</strong>.</li>
+<li>The <strong>Iron Chisel</strong> breaks walls and reshapes some blocks.</li>
+<li>Some blocks (Workbench, Furnace, Chest, Bed…) cannot be reshaped.</li>
+<li>Trying to break an unbreakable block or one above your pickaxe tier shows an on-screen warning.</li>
+</ul>
+<h3 id="lighting-and-tree-felling"><a class="anchor" href="#lighting-and-tree-felling"><span>Lighting and tree felling</span></a></h3>
+<ul>
+<li><strong>Tile-based lighting (<code>v0.1.4</code>):</strong> Underground caves are truly dark. Torches, furnaces, and players emit light around them, and day/night affects surface lighting.</li>
+<li><strong>Natural cave entrances &amp; backdrops:</strong> Caves have natural openings and dirt/sand/snow/stone backdrops underground.</li>
+<li><strong>Tree felling:</strong> Breaking a tree&#39;s trunk fells the entire tree above it, and trees do not block movement.</li>
+</ul>
+<hr>
+<h2 id="combat"><a class="anchor" href="#combat"><span>Combat</span></a></h2>
+<h3 id="damage-calculation"><a class="anchor" href="#damage-calculation"><span>Damage calculation</span></a></h3>
+<pre><code class="language-text">1. Crit?        → chance = attacker&#39;s crit rate
+                → if crit, damage × crit multiplier
+2. Reduction    = Defense ÷ (Defense + 10)
+3. Final damage = Damage × (1 − Reduction)     (minimum 1)
+</code></pre>
+<p>Examples (Defense → reduction): 5 → 33% · 14 (Iron set) → 58% · 23 (Gold set) → 70% · 35 (Diamond set) → 78%.</p>
+<p>Equipment and accessories raise your defense (e.g. Shield +10). Some attackers can have armor penetration, which lowers the target&#39;s effective defense.</p>
+<h3 id="other-rules"><a class="anchor" href="#other-rules"><span>Other rules</span></a></h3>
+<ul>
+<li>A hit target is <strong>knocked back</strong>. There is a short cooldown, so you can&#39;t be chain-knocked-back.</li>
+<li>Being hit interrupts health regeneration (the combat cooldown restarts).</li>
+<li>Since <code>v0.1.4</code>, <strong>pickaxes deal melee damage</strong> and you can hit enemies with your bare hands.</li>
+<li>The full version adds <strong>4 combat classes</strong> (Melee, Ranged, Magic, and Summon) alongside dedicated accessories and Mana management 🔒.</li>
+</ul>
+<p>For weapon damage values see <a href="../items/#weapons">Items → Weapons</a>.</p>
+<hr>
+<h2 id="time-and-day-cycle"><a class="anchor" href="#time-and-day-cycle"><span>Time and day cycle</span></a></h2>
+<ul>
+<li>The in-game clock starts at <strong>08:00</strong>.</li>
+<li><strong>1 real second = 1 in-game minute</strong>, so one in-game day is <strong>24 real minutes</strong>.</li>
+<li><strong>Day:</strong> 06:00 – 18:00 (12 real minutes)</li>
+<li><strong>Night:</strong> 18:00 – 06:00 (12 real minutes)</li>
+</ul>
+<p>At night <strong>more and more dangerous enemies</strong> spawn on the surface. The background also changes.</p>
+<hr>
+<h2 id="world-and-biomes"><a class="anchor" href="#world-and-biomes"><span>World and biomes</span></a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Demo</th>
+<th>Full version</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Size</td>
+<td>300 × 200 blocks</td>
+<td>800 × 500 blocks</td>
+</tr>
+<tr>
+<td>Surface level</td>
+<td>~85% of world height</td>
+<td>~90% of world height</td>
+</tr>
+<tr>
+<td>Biomes</td>
+<td>Forest (100%)</td>
+<td>7 biomes: Forest, Desert, Snow, Spore Marsh, Ashen Steppe, Crystal Caves, Magma Depths</td>
+</tr>
+<tr>
+<td>Cave pockets</td>
+<td>15–20</td>
+<td>60–70</td>
+</tr>
+<tr>
+<td>Castle Ruins</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody></table>
+<p>Each biome has two <strong>layers</strong>: <strong>Surface</strong> and <strong>Underground</strong>. The world is generated in steps: biomes, surface height, terrain fill, caves, ores, then structures. The same <strong>seed</strong> always produces the same world.</p>
+<h3 id="ore-depth"><a class="anchor" href="#ore-depth"><span>Ore depth</span></a></h3>
+<p>Percentages are height measured from the <strong>bottom</strong> of the world (0% = deepest).</p>
+<table>
+<thead>
+<tr>
+<th>Ore</th>
+<th>Range</th>
+<th>Most common at</th>
+<th>Vein size</th>
+<th>Pickaxe needed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Coal</td>
+<td>55% – 87%</td>
+<td>60%</td>
+<td>5–10 blocks</td>
+<td>Stone</td>
+</tr>
+<tr>
+<td>Iron</td>
+<td>15% – 65%</td>
+<td>25%</td>
+<td>5–10 blocks</td>
+<td>Stone</td>
+</tr>
+<tr>
+<td>Gold</td>
+<td>0% – 25%</td>
+<td>10%</td>
+<td>8–16 blocks</td>
+<td>Iron</td>
+</tr>
+<tr>
+<td>Diamond</td>
+<td>0% – 15%</td>
+<td>5%</td>
+<td>6–12 blocks</td>
+<td>Gold</td>
+</tr>
+</tbody></table>
+<h3 id="structures"><a class="anchor" href="#structures"><span>Structures</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>Structure</th>
+<th>Where</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Tree</strong></td>
+<td>Surface: Forest 50–75, Snow 🔒 25–50, Desert 🔒 5–10</td>
+<td>Wood, Leaf (Mesquite / Glacierore Wood in desert / snow)</td>
+</tr>
+<tr>
+<td><strong>Cave pocket</strong></td>
+<td>Underground, 5%–35% height from the bottom</td>
+<td>Chests</td>
+</tr>
+<tr>
+<td><strong>Castle Ruins</strong> (Dracula&#39;s Lair)</td>
+<td>Underground, 5%–20% height from the bottom, <strong>1 per world</strong></td>
+<td><strong>Vampire Altar</strong>, torches, stone brick walls</td>
+</tr>
+</tbody></table>
+<p>The Blood Compass points you to the Castle Ruins.</p>
+<hr>
+<h2 id="enemies"><a class="anchor" href="#enemies"><span>Enemies</span></a></h2>
+<p>Enemies spawn automatically depending on your layer and the time of day, and despawn when you move far away.</p>
+<h3 id="spawn-rules"><a class="anchor" href="#spawn-rules"><span>Spawn rules</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Time</th>
+<th>Max enemies</th>
+<th>Spawn interval</th>
+<th>Spawn distance</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Forest surface</td>
+<td>Day</td>
+<td>5</td>
+<td>10 s</td>
+<td>10–20 blocks</td>
+</tr>
+<tr>
+<td>Forest surface</td>
+<td>Night</td>
+<td>10</td>
+<td>6 s</td>
+<td>10–20 blocks</td>
+</tr>
+<tr>
+<td>Underground</td>
+<td>Day / Night</td>
+<td>20</td>
+<td>6 s</td>
+<td>10–15 blocks</td>
+</tr>
+</tbody></table>
+<p>Desert and Snow surfaces 🔒 use the <strong>same</strong> values as the forest surface (5 by day / 10 by night, same interval and distance).</p>
+<h3 id="what-spawns-where"><a class="anchor" href="#what-spawns-where"><span>What spawns where</span></a></h3>
+<p>Percentages are computed from spawn weights (one enemy is picked per spawn).</p>
+<table>
+<thead>
+<tr>
+<th>Place / Time</th>
+<th>Enemies</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Forest – Day</strong></td>
+<td>Green Slime 67%, Slime 33%</td>
+</tr>
+<tr>
+<td><strong>Forest – Night</strong></td>
+<td>Creature 53%, Slime 13%, Green Slime 13%, Boar 13%, Phoenix 7%</td>
+</tr>
+<tr>
+<td><strong>Underground</strong></td>
+<td>Bat 56%, Slime 33%, Creature 11%</td>
+</tr>
+<tr>
+<td><strong>Desert – Day</strong> 🔒</td>
+<td>Yellow Slime 50%, Orange Slime 50%</td>
+</tr>
+<tr>
+<td><strong>Desert – Night</strong> 🔒</td>
+<td>Creature 42%, Cactus Man 26%, Elder Phoenix 11%, Yellow Slime 11%, Orange Slime 11%</td>
+</tr>
+<tr>
+<td><strong>Snow – Day</strong> 🔒</td>
+<td>Purple Slime 62%, Slime 38%</td>
+</tr>
+<tr>
+<td><strong>Snow – Night</strong> 🔒</td>
+<td>Gingerbread Man 41%, Creature 24%, Purple Slime 24%, Slime 12%</td>
+</tr>
+</tbody></table>
+<h3 id="enemy-stats"><a class="anchor" href="#enemy-stats"><span>Enemy stats</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>Enemy</th>
+<th>Health</th>
+<th>Contact damage</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="../_media/sprites/slime-blue.png" alt="" class="wiki-sprite-inline" /><a href="../enemies/slime/"><strong>Slime</strong></a></td>
+<td>30</td>
+<td>5</td>
+<td>Hops along; attacks if it notices you within 10 blocks.</td>
+</tr>
+<tr>
+<td><img src="../_media/sprites/slime-green.png" alt="" class="wiki-sprite-inline" /><a href="../enemies/green_slime/"><strong>Green Slime</strong></a></td>
+<td>40</td>
+<td>7</td>
+<td>A tougher Slime.</td>
+</tr>
+<tr>
+<td><img src="../_media/sprites/slime-yellow.png" alt="" class="wiki-sprite-inline" /><a href="../enemies/yellow_slime/"><strong>Yellow Slime</strong></a> 🔒</td>
+<td>35</td>
+<td>6</td>
+<td>Desert; a bit faster than the Slime.</td>
+</tr>
+<tr>
+<td><img src="../_media/sprites/slime-orange.png" alt="" class="wiki-sprite-inline" /><a href="../enemies/orange_slime/"><strong>Orange Slime</strong></a> 🔒</td>
+<td>50</td>
+<td>9</td>
+<td>Desert; slow but hits hard.</td>
+</tr>
+<tr>
+<td><img src="../_media/sprites/slime-purple.png" alt="" class="wiki-sprite-inline" /><a href="../enemies/purple_slime/"><strong>Purple Slime</strong></a> 🔒</td>
+<td>45</td>
+<td>8</td>
+<td>Snow.</td>
+</tr>
+<tr>
+<td><img src="../_media/sprites/bat.png" alt="" class="wiki-sprite-inline" /><a href="../enemies/bat/"><strong>Bat</strong></a></td>
+<td>20</td>
+<td>4</td>
+<td>Flies erratically; 12-block vision.</td>
+</tr>
+<tr>
+<td><img src="../_media/sprites/boar.png" alt="" class="wiki-sprite-inline" /><a href="../enemies/boar/"><strong>Boar</strong></a></td>
+<td>80</td>
+<td>12</td>
+<td><strong>Charges</strong> when it sees you (0.8 s wind-up, 1.2 s recovery).</td>
+</tr>
+<tr>
+<td><img src="../_media/sprites/creature.png" alt="" class="wiki-sprite-inline" /><a href="../enemies/creature/"><strong>Creature</strong></a></td>
+<td>30</td>
+<td>5</td>
+<td>Throws <strong>Pillows</strong> from range (10 damage), 10-block attack range.</td>
+</tr>
+<tr>
+<td><img src="../_media/sprites/phoenix.png" alt="" class="wiki-sprite-inline" /><a href="../enemies/phoenix/"><strong>Phoenix</strong></a></td>
+<td>60</td>
+<td>5</td>
+<td>Hovers above you and <strong>drops eggs</strong> (20 damage).</td>
+</tr>
+<tr>
+<td><img src="../_media/sprites/cactus-man.png" alt="" class="wiki-sprite-inline" /><a href="../enemies/cactus_man/"><strong>Cactus Man</strong></a> 🔒</td>
+<td>30</td>
+<td>13</td>
+<td>Throws cactus spines from range (20 damage).</td>
+</tr>
+<tr>
+<td><img src="../_media/sprites/gingerbread-man.png" alt="" class="wiki-sprite-inline" /><a href="../enemies/gingerbread_man/"><strong>Gingerbread Man</strong></a> 🔒</td>
+<td>30</td>
+<td>12</td>
+<td>Throws cookies from range (20 damage).</td>
+</tr>
+<tr>
+<td><img src="../_media/sprites/phoenix-elder.png" alt="" class="wiki-sprite-inline" /><a href="../enemies/elder_phoenix/"><strong>Elder Phoenix</strong></a> 🔒</td>
+<td>120</td>
+<td>10</td>
+<td>A stronger Phoenix; its eggs deal 30 damage.</td>
+</tr>
+</tbody></table>
+<h3 id="enemy-drops"><a class="anchor" href="#enemy-drops"><span>Enemy drops</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>Enemy</th>
+<th>Drops</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Slime</strong></td>
+<td>1–3 Slime Gel (always) · 20% 1–2 Raw Iron · 5% 1 Raw Gold</td>
+</tr>
+<tr>
+<td><strong>Bat</strong></td>
+<td>20% Bat Wing · 1–2 rolls, each 15% 1–2 Raw Iron, 5% Raw Gold</td>
+</tr>
+<tr>
+<td><strong>Boar</strong></td>
+<td>70% 1–2 Boar Tooth · 0–1 roll: 15% Raw Iron, 5% Raw Gold</td>
+</tr>
+<tr>
+<td><strong>Creature</strong></td>
+<td>20% 1–2 Raw Iron · 5% Raw Gold · 4% Pillow</td>
+</tr>
+<tr>
+<td><strong>Phoenix</strong></td>
+<td>0–1 roll of <strong>Phoenix Feather</strong> (1–2) and a separate 0–1 roll of <strong>Phoenix Meat</strong> (1–2). Either may or may not drop.</td>
+</tr>
+<tr>
+<td><strong>Cactus Man</strong> 🔒</td>
+<td>85% 1–3 Cactus Fiber · 24% Raw Iron · 6% Raw Gold</td>
+</tr>
+<tr>
+<td><strong>Gingerbread Man</strong> 🔒</td>
+<td>65% Cookie · 12% Raw Iron · 3% Raw Gold</td>
+</tr>
+<tr>
+<td><strong>Elder Phoenix</strong> 🔒</td>
+<td>Elder Phoenix Feather (0–1 roll, 1–2) · 1–2 Phoenix Meat (always)</td>
+</tr>
+<tr>
+<td><strong>Dracula</strong></td>
+<td>Heart, Cape or Teeth (one of three, equal chance)</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="chests-and-loot"><a class="anchor" href="#chests-and-loot"><span>Chests and loot</span></a></h2>
+<p><strong>Chests</strong> are found in underground cave pockets. Right-click a chest to open it. Each chest rolls <strong>three pools</strong>:</p>
+<p><strong>Pool 1 — 4 to 8 rolls</strong></p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Chance</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Torch</td>
+<td>35%</td>
+<td>8–16</td>
+</tr>
+<tr>
+<td>Wood</td>
+<td>25%</td>
+<td>8–16</td>
+</tr>
+<tr>
+<td>Throwable Light</td>
+<td>20%</td>
+<td>4–8</td>
+</tr>
+<tr>
+<td>Bottle</td>
+<td>20%</td>
+<td>2–4</td>
+</tr>
+</tbody></table>
+<p><strong>Pool 2 — 3 to 5 rolls</strong></p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Chance</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Arrow</td>
+<td>33%</td>
+<td>8–16</td>
+</tr>
+<tr>
+<td>Dart</td>
+<td>22%</td>
+<td>8–16</td>
+</tr>
+<tr>
+<td>Healing Potion</td>
+<td>17%</td>
+<td>1–2</td>
+</tr>
+<tr>
+<td>Bed</td>
+<td>11%</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Bow</td>
+<td>11%</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Pillow</td>
+<td>6%</td>
+<td>1</td>
+</tr>
+</tbody></table>
+<p><strong>Pool 3 — 1 roll (rare)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Chance</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Nothing</td>
+<td>36%</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Dracula Pendant Fragment</td>
+<td>15%</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Blood Compass</td>
+<td>10%</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Coal</td>
+<td>10%</td>
+<td>8–16</td>
+</tr>
+<tr>
+<td>Iron Ingot</td>
+<td>10%</td>
+<td>2–4</td>
+</tr>
+<tr>
+<td>Return Mirror</td>
+<td>5%</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Gold Ingot</td>
+<td>5%</td>
+<td>1–2</td>
+</tr>
+<tr>
+<td>Four Leaf Clover</td>
+<td>3%</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Sneakers / Jump Boots / Shield</td>
+<td>2% each</td>
+<td>1</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>Demo:</strong> the demo world has <strong>one</strong> cave-pocket chest (underground, 5%–35% height) with a <strong>guaranteed Dracula Pendant Fragment</strong>. The full version has no such special chest; you have to find the Fragment in normal chests (15%).</p>
+</blockquote>
+<hr>
+<h2 id="dracula"><a class="anchor" href="#dracula"><span>Dracula</span></a></h2>
+<div class="wiki-infobox">
+<div class="infobox-title">Dracula</div>
+<div class="infobox-media">
+<img src="../_media/sprites/dracula.png" alt="Dracula sprite" class="pixel-art" style="height:68px;margin-bottom:0.55rem;" />
+<img src="../../images/press/screenshot7.webp" alt="Dracula boss fight underground" class="pixel-art" />
+<div class="infobox-caption">Lord of the Night</div>
+</div>
+<div class="infobox-section">Boss Stats</div>
+<div class="infobox-row"><div class="infobox-label">Base HP</div><div class="infobox-value">2,000 (+60% / extra player)</div></div>
+<div class="infobox-row"><div class="infobox-label">Armor</div><div class="infobox-value">8 (Phase 1) / 2 (Phase 2)</div></div>
+<div class="infobox-row"><div class="infobox-label">Damage</div><div class="infobox-value">15</div></div>
+<div class="infobox-row"><div class="infobox-label">Location</div><div class="infobox-value">Castle Ruins</div></div>
+<div class="infobox-row"><div class="infobox-label">Summon</div><div class="infobox-value">Dracula Pendant</div></div>
+<div class="infobox-row"><div class="infobox-label">Drops</div><div class="infobox-value">Heart, Cape, or Teeth</div></div>
+</div>
+
+<p>The game&#39;s first big boss, and the last step of the Guide. See also the dedicated <a href="../bosses/dracula/">Dracula Boss Page</a>.</p>
+<h3 id="summoning"><a class="anchor" href="#summoning"><span>Summoning</span></a></h3>
+<ol>
+<li>Use the <strong>Blood Compass</strong> to find the Castle Ruins (Dracula&#39;s Lair).</li>
+<li>Find the <strong>Vampire Altar</strong> in this underground structure.</li>
+<li><strong>Right-click</strong> the altar while you have the <strong>Dracula Pendant</strong> in your inventory.</li>
+</ol>
+<p>The Pendant is crafted at an Alchemy Table: 1× Pendant Fragment + 3× Bat Wing + 2× Gold Ingot + 1× Diamond. Pendant Fragments come from underground chests.</p>
+<blockquote>
+<p><em>&quot;Hint: Dracula hates sunshine.&quot;</em> — the Pendant&#39;s description</p>
+</blockquote>
+<ul>
+<li><strong>In the demo</strong>, the Pendant is <strong>not consumed</strong> when summoning Dracula.</li>
+<li><strong>In the full version</strong>, the Pendant <strong>is consumed</strong> upon summoning.</li>
+<li>The <strong>altar persists</strong> and can be reused to summon Dracula again.</li>
+<li>Dracula can be summoned <strong>at any time of day</strong> — the altar is underground, so there&#39;s no day/night restriction. (The &quot;hates sunshine&quot; hint is flavor text, not a gameplay mechanic.)</li>
+</ul>
+<h3 id="the-fight"><a class="anchor" href="#the-fight"><span>The fight</span></a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Phase 1</th>
+<th>Phase 2 (below 50% health)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Health</td>
+<td>2000 (scales with players *)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Armor</td>
+<td>8</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Movement</td>
+<td>Flies in circles around the target</td>
+<td>Fast <strong>dash chain</strong> (4 dashes in a row)</td>
+</tr>
+<tr>
+<td>Damage</td>
+<td>15</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Crit</td>
+<td>10% (×1.5)</td>
+<td>30% (×1.8)</td>
+</tr>
+<tr>
+<td>Special</td>
+<td>Summons a <strong>Bat</strong> every 8 s (max 2 alive)</td>
+<td><strong>Drain aura</strong>: 3 damage per second within 4 blocks</td>
+</tr>
+</tbody></table>
+<p>* Health scales with player count: <code>Max Health = Base Health × (1 + 0.6 × (extra players))</code>. Each player beyond the first adds <strong>+60% max health</strong> (e.g. 2 players → 2600 HP, 3 players → 3200 HP, 4 players → 3800 HP).</p>
+<ul>
+<li><strong>Phase 2 has lower armor (2 vs. 8) by design</strong> — the trade-off for Dracula becoming faster and more aggressive (dash chain, drain aura) is that he&#39;s easier to hit.</li>
+<li>The phase threshold is confirmed: <strong>health ≤ 50%</strong> triggers Phase 2.</li>
+<li>The boss has dedicated sound effects and music cues for summoning, phase change, and death.</li>
+</ul>
+<h3 id="loot"><a class="anchor" href="#loot"><span>Loot</span></a></h3>
+<p>When Dracula dies he drops one of <strong>Heart, Cape or Teeth</strong>. They are currently <strong>not usable in the demo</strong>. In the demo, defeating Dracula opens the <strong>Demo Completed</strong> screen.</p>
+<h3 id="other-bosses"><a class="anchor" href="#other-bosses"><span>Other bosses 🔒</span></a></h3>
+<p>In the full version, each major biome region has its own boss encounter &amp; side quest:</p>
+<table>
+<thead>
+<tr>
+<th>Boss</th>
+<th>Biome / Region</th>
+<th>Summon item &amp; station</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Fungal Mother</strong> <em>(Queen of the Rot)</em></td>
+<td>Spore Marsh</td>
+<td>Spore Heart at the Spore Shrine</td>
+</tr>
+<tr>
+<td><strong>Rime Wyvern</strong> <em>(Wings of the White Silence)</em></td>
+<td>Snow</td>
+<td>Frozen Heart at the Frost Altar</td>
+</tr>
+<tr>
+<td><strong>Clockwork Guardian</strong> <em>(Keeper of the Buried Hour)</em></td>
+<td>Desert</td>
+<td>Ancient Mainspring at the Hourglass Shrine</td>
+</tr>
+<tr>
+<td><strong>Forge Giant</strong> <em>(Heart of the Deep Forge)</em></td>
+<td>Magma Depths</td>
+<td>Molten Core at the Forge Anvil</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="fishing-and-fluids"><a class="anchor" href="#fishing-and-fluids"><span>Fishing and fluids</span></a></h2>
+<ul>
+<li>Craft a <strong>Wooden Fishing Rod</strong> or <strong>Iron Fishing Rod</strong> at a Workbench, cast into water, and use again when the bobber dips. Cook any fish at a <strong>Furnace</strong> to make <strong>Cooked Fish</strong> (restores health).</li>
+<li>Craft a <strong>Bucket</strong> (3× Iron Ingot) to scoop and pour <strong>Water</strong> or <strong>Lava</strong>. Where lava meets water, <strong>Obsidian</strong> 🔒 forms.</li>
+</ul>
+<hr>
+<h2 id="death-and-respawn"><a class="anchor" href="#death-and-respawn"><span>Death and respawn</span></a></h2>
+<ul>
+<li>When you die, the &quot;You have died!&quot; screen appears and you respawn after <strong>10 seconds</strong>.</li>
+<li><strong>Dying does not cost you any items.</strong> Your inventory and equipment stay with you.</li>
+<li>You respawn at <strong>the last bed you used</strong>, or at the world spawn if you have none.</li>
+<li>The <strong>Return Mirror</strong> teleports you to your bed.</li>
+<li>In multiplayer, you can <strong>spectate</strong> other players at any time — not just while dead (<code>N</code> cycles the target, <code>R</code> returns to yourself).</li>
+</ul>
+<hr>
+<h2 id="multiplayer-and-saving"><a class="anchor" href="#multiplayer-and-saving"><span>Multiplayer and saving</span></a></h2>
+<ul>
+<li>Up to <strong>4 players</strong>.</li>
+<li>One player is the <strong>host</strong>; the world runs on their machine. The host handles physics and health calculations.</li>
+<li>Join with <strong>Steam</strong> or <strong>IP</strong>.</li>
+<li><strong>Autosave</strong> runs every 300 seconds (5 minutes).</li>
+<li>A <strong>backup</strong> is made when you delete a world.</li>
+<li>Worlds can be kept <strong>locally</strong> or synced to <strong>Steam Cloud</strong> — toggle this with the cloud icon in the world selection screen.</li>
+</ul>
+<hr>
+<h2 id="achievements"><a class="anchor" href="#achievements"><span>Achievements</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>Achievement</th>
+<th>How to earn it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="../_media/sprites/ach-easy-crafting.png" alt="" class="wiki-sprite-inline" /><strong>Easy Crafting</strong></td>
+<td>Craft your first item.</td>
+</tr>
+<tr>
+<td><img src="../_media/sprites/ach-first-blood.png" alt="" class="wiki-sprite-inline" /><strong>First Blood</strong></td>
+<td>Slay your first enemy.</td>
+</tr>
+<tr>
+<td><img src="../_media/sprites/ach-monster-slayer.png" alt="" class="wiki-sprite-inline" /><strong>Monster Slayer</strong></td>
+<td>Slay every type of enemy.</td>
+</tr>
+<tr>
+<td><img src="../_media/sprites/ach-master-miner.png" alt="" class="wiki-sprite-inline" /><strong>Master Miner</strong></td>
+<td>Break 100 blocks.</td>
+</tr>
+<tr>
+<td><img src="../_media/sprites/ach-jewelers-apprentice.png" alt="" class="wiki-sprite-inline" /><strong>Jeweler&#39;s Apprentice</strong></td>
+<td>Break a diamond ore.</td>
+</tr>
+<tr>
+<td><img src="../_media/sprites/ach-columbiome.png" alt="" class="wiki-sprite-inline" /><strong>Christopher Columbiome</strong></td>
+<td>Visit every type of biome.</td>
+</tr>
+<tr>
+<td><img src="../_media/sprites/ach-deepbound.png" alt="" class="wiki-sprite-inline" /><strong>Deepbound</strong></td>
+<td>Visit the deepest area in the world.</td>
+</tr>
+<tr>
+<td><img src="../_media/sprites/ach-dracula.png" alt="" class="wiki-sprite-inline" /><strong>Lord Of The Vampires</strong></td>
+<td>Defeat the Vampire King, Dracula.</td>
+</tr>
+<tr>
+<td><img src="../_media/sprites/ach-celebiome.png" alt="" class="wiki-sprite-inline" /><strong>Evliya Çelebiome</strong> 🔒</td>
+<td>Visit all seven biomes.</td>
+</tr>
+</tbody></table>
+
+<div class="wiki-navbox"><div class="wiki-navbox-header"><span>Deepbound Wiki Navigation</span><a href="#top">Top &uarr;</a></div><div class="wiki-navbox-row"><div class="wiki-navbox-label">Guides</div><div class="wiki-navbox-links"><a href="../">Main Page</a><a href="../getting-started/">Getting Started</a><a href="../getting-started/#controls">Controls</a><a href="../getting-started/#first-steps-follow-the-guide">14-Step Guide</a></div></div><div class="wiki-navbox-row"><div class="wiki-navbox-label">World &amp; Combat</div><div class="wiki-navbox-links"><a href="../mechanics/">Mechanics</a><a href="../mechanics/#world-and-biomes">Biomes &amp; Ores</a><a href="../mechanics/#enemies">Enemies &amp; Drops</a><a href="../bosses/dracula/">Dracula &amp; Bosses</a><a href="../mechanics/#fishing-and-fluids">Fishing &amp; Fluids</a><a href="../mechanics/#achievements">Achievements</a></div></div><div class="wiki-navbox-row"><div class="wiki-navbox-label">Crafting &amp; Items</div><div class="wiki-navbox-links"><a href="../crafting/">All Recipes</a><a href="../items/">Items Reference</a><a href="../items/#weapons">Weapons &amp; Armor</a><a href="../items/#accessories">Accessories &amp; Potions</a></div></div><div class="wiki-navbox-row"><div class="wiki-navbox-label">KanKan Studios</div><div class="wiki-navbox-links"><a href="../../deepbound.html">Game Page</a><a href="../../deepbound.html#updates">Patch Notes</a><a href="../../index.html">Studio Home</a><a href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer">Steam Demo</a></div></div></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="../wiki.js" defer></script>
+</body>
+</html>

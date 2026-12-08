@@ -16,41 +16,9 @@
   <meta property="og:url" content="https://kankangames.com/privacy-policy.html" />
   <meta property="og:image" content="https://kankangames.com/images/og-cover.jpg" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
-
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/tailwind.css" />
   <link rel="stylesheet" href="css/theme.css" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Space Grotesk', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-            pixel: ['Silkscreen', 'monospace'],
-          },
-          colors: {
-            background: '#faf6f1',
-            foreground: '#2c1810',
-            card: '#ffffff',
-            'card-foreground': '#2c1810',
-            primary: '#8b5e3c',
-            'primary-foreground': '#faf6f1',
-            secondary: '#f0e6da',
-            'secondary-foreground': '#2c1810',
-            muted: '#f0e6da',
-            'muted-foreground': '#68574b',
-            accent: '#c49a6c',
-            'accent-foreground': '#2c1810',
-            border: '#ddd0c3',
-          },
-        },
-      },
-    }
-  </script>
 
   <style>
     body { background-color: #faf6f1; color: #2c1810; }
@@ -143,11 +111,16 @@
           you when Deepbound launches or receives major updates.
         </p>
         <p>
-          <strong>No other data collection.</strong> This Site does not use
-          analytics, tracking cookies, or advertising scripts. We do not
-          track your browsing behavior, and we do not use your data for
-          marketing unless you separately and explicitly opt in to something
-          that says so.
+          <strong>Self-hosted assets &amp; no tracking.</strong> Fonts and
+          scripts are self-hosted on this Site. We do not load third-party font
+          CDNs, analytics, tracking cookies, or advertising scripts, and we do
+          not track your browsing behavior.
+        </p>
+        <p>
+          <strong>Browser local storage.</strong> The Countrydle minigame stores
+          your daily puzzle progress and streak statistics locally in your
+          browser's <code>localStorage</code> so your game state persists across
+          reloads. This data stays on your device and is never sent to a server.
         </p>
 
         <h2 class="font-display text-xl font-bold text-foreground mt-10 mb-3">2. Why We Collect It</h2>
@@ -166,6 +139,19 @@
             submission and delivers it to our email inbox. EmailJS acts as
             our data processor for this purpose.
           </li>
+          <li>
+            <strong>GitHub Pages</strong> (GitHub, Inc.) hosts and serves this
+            static Site and may process standard server access logs (such as IP
+            address and user-agent) for security and reliability under
+            <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer" class="text-primary underline">GitHub's Privacy Statement</a>.
+          </li>
+          <li>
+            <strong>Optional external media &amp; links.</strong> Embedded game
+            trailers are not loaded until you click to play them, at which
+            point your browser connects to <code>youtube-nocookie.com</code>.
+            Outbound links (such as Steam, Discord, and social profiles) are
+            governed by those services' own privacy policies.
+          </li>
           <li>We do not sell, rent, or share your information with any other third party.</li>
         </ul>
 
@@ -174,7 +160,9 @@
           We retain contact form submissions (as email messages) for as long
           as reasonably necessary to respond to your inquiry, and no longer
           than 24 months unless a longer period is needed for legal or
-          record-keeping reasons.
+          record-keeping reasons. Launch notification email addresses are kept
+          only until release or major update announcements are sent, or until
+          you request removal.
         </p>
 
         <h2 class="font-display text-xl font-bold text-foreground mt-10 mb-3">5. Your Rights</h2>

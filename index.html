@@ -21,55 +21,14 @@
   <meta name="twitter:title" content="KanKan Studios | Indie Game Studio" />
   <meta name="twitter:description" content="KanKan Studios — Independent game studio crafting Deepbound, a 2D co-op survival sandbox, and Shadow of Roles, a social deduction RPG." />
   <meta name="twitter:image" content="https://kankangames.com/images/og-cover.jpg" />
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonts & Styles -->
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/tailwind.css" />
   <link rel="stylesheet" href="css/theme.css" />
 
   <!-- EmailJS -->
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="js/email.min.js"></script>
   <script>emailjs.init("F7oKKwKd7QFQwhW_O");</script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Space Grotesk', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-            pixel: ['Silkscreen', 'monospace'],
-          },
-          colors: {
-            background: '#faf6f1',
-            foreground: '#2c1810',
-            card: '#ffffff',
-            'card-foreground': '#2c1810',
-            primary: '#8b5e3c',
-            'primary-foreground': '#faf6f1',
-            secondary: '#f0e6da',
-            'secondary-foreground': '#2c1810',
-            muted: '#f0e6da',
-            'muted-foreground': '#68574b',
-            accent: '#c49a6c',
-            'accent-foreground': '#2c1810',
-            border: '#ddd0c3',
-            torch: '#d97706',
-            'torch-soft': '#f59e0b',
-            cavern: '#1a1310',
-            'cavern-card': '#241b16',
-            'cavern-border': '#3a2b23',
-          },
-          borderRadius: {
-            '2xl': '1rem',
-          }
-        },
-      },
-    }
-  </script>
 
   <style>
     html { scroll-behavior: smooth; }
@@ -377,9 +336,19 @@
           </div>
         </div>
 
-        <!-- Trailer -->
-        <div class="panel-cavern overflow-hidden aspect-video bg-black mb-8">
-          <iframe src="https://www.youtube.com/embed/P3bwZToHLn8" title="Deepbound Official Trailer" loading="lazy" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <!-- Trailer (click-to-load privacy facade) -->
+        <div class="panel-cavern overflow-hidden aspect-video bg-black mb-8 relative group">
+          <button type="button" data-yt-id="P3bwZToHLn8" data-yt-title="Deepbound Official Trailer" class="yt-facade relative w-full h-full block cursor-pointer text-left" aria-label="Play Deepbound Official Trailer (loads video from YouTube)">
+            <img src="images/press/screenshot2.webp" alt="Deepbound Official Trailer preview" loading="lazy" class="w-full h-full object-cover pixel-art opacity-75 group-hover:opacity-90 transition-opacity duration-300" />
+            <span class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/25"></span>
+            <span class="absolute inset-0 flex flex-col items-center justify-center gap-3 px-4 text-center">
+              <span class="w-16 h-16 rounded-full bg-primary/95 border-2 border-torch-soft text-primary-foreground flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                <svg class="h-7 w-7 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              </span>
+              <span class="font-display text-sm sm:text-base font-bold text-white tracking-wide">Watch Official Trailer</span>
+              <span class="font-mono text-[11px] text-[#d6c7b8] bg-black/65 px-2.5 py-1 rounded border border-cavern-border">Loads video from youtube-nocookie.com</span>
+            </span>
+          </button>
         </div>
 
         <!-- Screenshots Grid -->
@@ -416,12 +385,27 @@
           </button>
         </div>
 
-        <!-- Native-feeling Steam Widget Strip -->
+        <!-- First-party Steam CTA Card (zero third-party requests until click) -->
         <div class="max-w-2xl mx-auto text-center">
           <p class="font-mono text-torch-soft text-xs tracking-[0.25em] uppercase mb-3">Wishlist &amp; Play the Demo on Steam</p>
-          <div class="panel-cavern p-2.5">
-            <div class="steam-widget overflow-hidden rounded-[4px]">
-              <iframe src="https://store.steampowered.com/widget/4508390/" title="Deepbound on Steam" loading="lazy"></iframe>
+          <div class="panel-cavern p-4 sm:p-5 text-left">
+            <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-5">
+              <img src="images/press/screenshot2.webp" alt="Deepbound on Steam" loading="lazy" class="w-full sm:w-44 aspect-video object-cover rounded-[4px] border border-cavern-border pixel-art shrink-0" />
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                  <span class="font-pixel text-base font-bold text-white">DEEPBOUND</span>
+                  <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-torch/20 text-torch-soft border border-torch-soft/40">Free Demo</span>
+                </div>
+                <p class="text-xs text-[#c7b6a5] leading-relaxed mb-3">Windows PC &middot; 1&ndash;4 Player Co-op &middot; Survival Craft Sandbox on Steam</p>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <a data-link="projects.deepbound.steam" href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer" class="btn-pixel-dark inline-flex items-center gap-1.5 bg-primary text-primary-foreground px-4 py-2 font-display text-xs font-semibold tracking-wider hover:bg-primary/90">
+                    Play Free Demo on Steam &nearr;
+                  </a>
+                  <a data-link="projects.deepbound.steam" href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] border border-cavern-border bg-cavern-card text-xs font-mono text-[#e2d5c7] hover:text-torch-soft hover:border-torch-soft/50 transition-colors">
+                    Wishlist on Steam
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -753,6 +737,7 @@
               <button id="notify-btn" type="submit" class="btn-pixel-dark bg-primary text-primary-foreground px-5 py-2.5 font-display text-sm font-semibold tracking-wider hover:bg-primary/90 shrink-0 cursor-pointer">Notify Me</button>
             </form>
           </div>
+          <p class="mt-2.5 text-[11px] text-[#c7b6a5]">By submitting, you agree to our <a href="privacy-policy.html" class="underline hover:text-torch-soft">Privacy Policy</a>.</p>
           <p id="notify-status" class="hidden mt-3 text-xs font-mono text-torch-soft"></p>
         </div>
       </div>
@@ -851,6 +836,7 @@
                 </div>
                 <div id="form-status" class="hidden text-sm font-mono text-center px-4 py-3 rounded-lg"></div>
                 <button id="submit-btn" type="submit" class="btn-pixel w-full bg-primary text-primary-foreground px-6 py-3.5 font-display text-sm font-semibold tracking-wider hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer">Send Message</button>
+                <p class="text-[11px] text-muted-foreground text-center">By submitting, you agree to our <a href="privacy-policy.html" class="underline hover:text-primary">Privacy Policy</a>.</p>
               </form>
             </div>
           </div>

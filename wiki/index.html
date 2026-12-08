@@ -10,1165 +10,32 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="KanKan Studios" />
   <meta property="og:title" content="Deepbound Wiki | KanKan Studios" />
-  <meta property="og:description" content="Official Deepbound Wiki — controls, mechanics, biomes, crafting recipes, items, and boss guides." />
+  <meta property="og:description" content="Official Deepbound Wiki by KanKan Studios — controls, mechanics, biomes, crafting recipes, items, and boss guides." />
   <meta property="og:url" content="https://kankangames.com/wiki/" />
   <meta property="og:image" content="https://kankangames.com/images/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Deepbound Wiki | KanKan Studios" />
-  <meta name="twitter:description" content="Official Deepbound Wiki — controls, mechanics, biomes, crafting recipes, items, and boss guides." />
+  <meta name="twitter:description" content="Official Deepbound Wiki by KanKan Studios — controls, mechanics, biomes, crafting recipes, items, and boss guides." />
   <meta name="twitter:image" content="https://kankangames.com/images/og-cover.jpg" />
-
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css" />
-
-  <style>
-    :root {
-      --base-background-color: #120d0b;
-      --base-color: #efe6dc;
-      --theme-color: #f59e0b;
-      --sidebar-background: #16100d;
-      --sidebar-nav-link-color: #e2d5c7;
-      --sidebar-nav-link-color--active: #fcd34d;
-      --sidebar-nav-pagelink-background--active: rgba(245, 158, 11, 0.14);
-      --search-input-bg: #241b16;
-      --search-input-border-color: #4a372c;
-      --link-color: #f59e0b;
-      --code-theme-background: #120d0b;
-      --heading-h1-border-color: #8b5e3c;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background-color: #0d0908;
-      background-image:
-        linear-gradient(180deg, rgba(10, 7, 6, 0.52) 0%, rgba(12, 9, 8, 0.72) 45%, rgba(10, 7, 6, 0.86) 100%),
-        url('_media/cave-bg.png');
-      background-size: cover;
-      background-position: center top;
-      background-attachment: fixed;
-      color: #efe6dc;
-      font-family: 'Inter', sans-serif;
-      font-size: 15.5px;
-      line-height: 1.7;
-    }
-
-    .pixel-art {
-      image-rendering: pixelated;
-      image-rendering: crisp-edges;
-    }
-
-    .wiki-sprite {
-      width: 28px;
-      height: 28px;
-      object-fit: contain;
-      image-rendering: pixelated;
-      image-rendering: crisp-edges;
-      vertical-align: middle;
-      flex-shrink: 0;
-    }
-
-    .wiki-nav-tabs .wiki-sprite {
-      width: 20px;
-      height: 20px;
-    }
-
-    .wiki-sprite-inline {
-      width: 32px;
-      height: 32px;
-      object-fit: contain;
-      image-rendering: pixelated;
-      image-rendering: crisp-edges;
-      vertical-align: middle;
-      margin-right: 8px;
-    }
-
-    .markdown-section table td .wiki-sprite-inline {
-      width: 34px;
-      height: 34px;
-    }
-
-    /* ==================== SLIM TOP STUDIO UTILITY BAR ==================== */
-    .wiki-utilbar {
-      position: sticky;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 38px;
-      background: rgba(16, 11, 9, 0.94);
-      backdrop-filter: blur(6px);
-      border-bottom: 1px solid #3a2b23;
-      z-index: 250;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0 1.25rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      color: #d6c7b8;
-    }
-
-    .wiki-util-left,
-    .wiki-util-right {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      min-width: 0;
-    }
-
-    .wiki-utilbar a {
-      color: #d6c7b8;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: color 0.15s ease;
-    }
-    .wiki-utilbar a:hover {
-      color: #fcd34d;
-    }
-
-    .wiki-util-sep {
-      color: #5c4538;
-      user-select: none;
-    }
-
-    .wiki-util-ver {
-      background: rgba(245, 158, 11, 0.15);
-      color: #fcd34d;
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      border-radius: 4px;
-      padding: 1px 7px;
-      font-size: 0.7rem;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    .wiki-util-ver:empty {
-      display: none;
-    }
-
-    .wiki-util-steam {
-      background: #8b5e3c;
-      border: 1px solid rgba(245, 158, 11, 0.55);
-      color: #faf6f1 !important;
-      font-weight: 600;
-      padding: 2px 9px;
-      border-radius: 4px;
-    }
-    .wiki-util-steam:hover {
-      background: #a47148;
-      color: #ffffff !important;
-    }
-
-    @media (max-width: 680px) {
-      .wiki-util-hide-sm {
-        display: none;
-      }
-    }
-
-    /* ==================== TERRARIA-STYLE MASTHEAD & NAVBAR ==================== */
-    .wiki-shell-header {
-      max-width: 1180px;
-      margin: 1.25rem auto 0;
-      padding: 0 1rem;
-      position: relative;
-      z-index: 120;
-    }
-
-    .wiki-masthead {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.25rem;
-      padding: 0.35rem 0.25rem 0.95rem;
-    }
-
-    .wiki-masthead-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.9rem;
-      text-decoration: none;
-      min-width: 0;
-    }
-
-    .wiki-masthead-logo {
-      height: 52px;
-      width: auto;
-      max-width: 100%;
-      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.75));
-    }
-
-    .wiki-masthead-badge {
-      font-family: 'Silkscreen', 'Space Grotesk', monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.06em;
-      color: #fcd34d;
-      background: rgba(26, 19, 16, 0.9);
-      border: 1.5px solid #6b4a33;
-      border-radius: 5px;
-      padding: 0.28rem 0.6rem;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
-      white-space: nowrap;
-    }
-
-    .wiki-banner-search {
-      width: 310px;
-      max-width: 100%;
-      position: relative;
-      flex-shrink: 0;
-    }
-
-    @media (max-width: 780px) {
-      .wiki-masthead {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.75rem;
-      }
-      .wiki-masthead-logo {
-        height: 42px;
-      }
-      .wiki-banner-search {
-        width: 100%;
-      }
-    }
-
-    .wiki-navbar {
-      position: static !important;
-      margin: 0 !important;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      padding: 0.45rem 0.75rem;
-      background: linear-gradient(180deg, #35251c 0%, #261a14 100%);
-      border: 2px solid #6b4a33;
-      border-bottom: 2px solid #8b5e3c;
-      border-radius: 8px 8px 0 0;
-      box-shadow: 0 -2px 18px rgba(0, 0, 0, 0.45);
-    }
-
-    .wiki-navbar-left {
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-      min-width: 0;
-      overflow-x: auto;
-    }
-
-    .wiki-drawer-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: #fcd34d;
-      background: #1a1310;
-      border: 1.5px solid #6b4a33;
-      border-radius: 5px;
-      padding: 0.38rem 0.65rem;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-    .wiki-drawer-btn:hover {
-      border-color: #f59e0b;
-      background: #241b16;
-    }
-
-    .wiki-nav-tabs {
-      display: flex;
-      align-items: center;
-      gap: 0.25rem;
-    }
-
-    .wiki-nav-tabs a {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.42rem;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: #e2d5c7;
-      text-decoration: none;
-      padding: 0.38rem 0.72rem;
-      border-radius: 5px;
-      border: 1px solid transparent;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-    .wiki-nav-tabs a:hover {
-      background-color: rgba(26, 19, 16, 0.75);
-      border-color: #5c402e;
-      color: #ffffff;
-    }
-    .wiki-nav-tabs a.is-active {
-      background-color: #18120f;
-      border-color: #f59e0b;
-      color: #fcd34d;
-      box-shadow: inset 0 -2px 0 #f59e0b;
-    }
-
-    .wiki-nav-quick {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      flex-shrink: 0;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-    }
-    .wiki-nav-quick a {
-      color: #c7b6a5;
-      text-decoration: none;
-      padding: 0.25rem 0.45rem;
-      border-radius: 4px;
-      white-space: nowrap;
-    }
-    .wiki-nav-quick a:hover {
-      color: #fcd34d;
-      background: rgba(245, 158, 11, 0.12);
-    }
-
-    @media (max-width: 980px) {
-      .wiki-nav-quick {
-        display: none;
-      }
-    }
-
-    /* ==================== DOCSIFY SHELL OVERRIDES & DRAWER ==================== */
-    main {
-      display: block !important;
-      position: static !important;
-    }
-
-    .content {
-      position: static !important;
-      left: 0 !important;
-      right: 0 !important;
-      top: 0 !important;
-      padding: 0 1rem 3.5rem !important;
-      background: transparent !important;
-    }
-
-    .sidebar-toggle {
-      display: none !important;
-    }
-
-    .sidebar {
-      position: fixed !important;
-      top: 38px !important;
-      left: 0 !important;
-      bottom: 0 !important;
-      width: 280px !important;
-      background-color: #16100d !important;
-      border-right: 2px solid #6b4a33 !important;
-      color: #e2d5c7;
-      padding-top: 0.75rem;
-      transform: translateX(-105%) !important;
-      transition: transform 0.2s ease !important;
-      z-index: 420 !important;
-      box-shadow: 6px 0 28px rgba(0, 0, 0, 0.75);
-    }
-    body.wiki-drawer-open .sidebar {
-      transform: translateX(0) !important;
-    }
-    .sidebar .app-name {
-      display: none;
-    }
-
-    .wiki-drawer-backdrop {
-      display: none;
-      position: fixed;
-      inset: 38px 0 0 0;
-      background: rgba(0, 0, 0, 0.62);
-      z-index: 410;
-    }
-    body.wiki-drawer-open .wiki-drawer-backdrop {
-      display: block;
-    }
-
-    /* ==================== SEARCH IN BANNER & SIDEBAR ==================== */
-    #wiki-banner-search .search {
-      border-bottom: 0 !important;
-      margin: 0 !important;
-      padding: 0 !important;
-      position: relative;
-    }
-    #wiki-banner-search .search .input-wrap {
-      background: rgba(20, 14, 12, 0.94);
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-    }
-    #wiki-banner-search .search input {
-      width: 100%;
-      background-color: rgba(20, 14, 12, 0.94) !important;
-      border: 2px solid #6b4a33 !important;
-      border-radius: 6px !important;
-      color: #f5ede4 !important;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.86rem;
-      padding: 0.5rem 2rem 0.5rem 0.75rem;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
-    }
-    #wiki-banner-search .search input::placeholder {
-      color: #9c8879;
-    }
-    #wiki-banner-search .search input:focus {
-      border-color: #f59e0b !important;
-      outline: none;
-    }
-    #wiki-banner-search .search .clear-button svg {
-      fill: #d6c8ba;
-    }
-    #wiki-banner-search .search .results-panel {
-      display: none;
-      position: absolute;
-      top: calc(100% + 6px);
-      right: 0;
-      width: 340px;
-      max-width: calc(100vw - 2rem);
-      max-height: 420px;
-      overflow-y: auto;
-      z-index: 300;
-      background-color: #1c1410 !important;
-      border: 2px solid #8b5e3c;
-      border-radius: 6px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75);
-      color: #efe6dc;
-      padding: 0.35rem 0.6rem;
-    }
-    #wiki-banner-search .search .results-panel.show {
-      display: block;
-    }
-
-    .search .matching-post {
-      border-bottom: 1px solid #2e221b !important;
-      padding: 0.5rem 0;
-    }
-    .search .matching-post:last-child {
-      border-bottom: 0 !important;
-    }
-    .search .matching-post a {
-      color: #e2d5c7 !important;
-      text-decoration: none;
-    }
-    .search .matching-post h2 {
-      color: #fcd34d !important;
-      font-size: 0.92rem !important;
-      margin: 0 0 0.2rem !important;
-    }
-    .search .matching-post p {
-      font-size: 0.8rem !important;
-      margin: 0 !important;
-      color: #cbbba9;
-    }
-    .search .search-keyword {
-      color: #f59e0b !important;
-      font-weight: 700;
-    }
-
-    .sidebar-nav {
-      padding: 0 0.75rem 2.5rem;
-    }
-    .sidebar-nav > ul > li {
-      margin: 0.75rem 0 0.25rem;
-    }
-    .sidebar-nav > ul > li > p,
-    .sidebar-nav > ul > li > strong {
-      display: block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #c49a6c;
-      border-bottom: 1px solid #33261f;
-      padding-bottom: 0.25rem;
-      margin: 0.6rem 0 0.35rem;
-    }
-    .sidebar-nav ul li a {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.87rem;
-      font-weight: 500;
-      color: #e2d5c7 !important;
-      padding: 0.25rem 0.55rem;
-      border-left: 3px solid transparent;
-      border-radius: 0 5px 5px 0;
-    }
-    .sidebar-nav li.active > a {
-      color: #fcd34d !important;
-      background: rgba(245, 158, 11, 0.14);
-      border-left: 3px solid #f59e0b;
-      font-weight: 700;
-    }
-    .sidebar-nav ul li a:hover {
-      color: #fcd34d !important;
-      text-decoration: none;
-    }
-
-    /* ==================== CENTERED FRAMED WIKI SHEET ==================== */
-    .markdown-section {
-      background-color: rgba(24, 18, 15, 0.96);
-      color: #efe6dc;
-      border: 2px solid #6b4a33;
-      border-top: 0;
-      border-radius: 0 0 8px 8px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
-      max-width: 1180px;
-      margin: 0 auto !important;
-      padding: 1.75rem 2.25rem 2.75rem;
-    }
-
-    @media (max-width: 768px) {
-      .markdown-section {
-        padding: 1.2rem 1rem 2rem;
-      }
-    }
-
-    .markdown-section p,
-    .markdown-section li,
-    .markdown-section strong {
-      color: #efe6dc;
-    }
-    .markdown-section strong {
-      color: #ffffff;
-    }
-
-    .markdown-section h1,
-    .markdown-section h2,
-    .markdown-section h3,
-    .markdown-section h4 {
-      scroll-margin-top: 56px;
-    }
-
-    .markdown-section h1 {
-      font-family: 'Silkscreen', 'Space Grotesk', monospace;
-      font-size: 1.85rem;
-      color: #ffffff;
-      border-bottom: 2px solid #8b5e3c;
-      padding-bottom: 0.5rem;
-      margin-top: 0.2rem;
-      margin-bottom: 1.15rem;
-    }
-
-    .markdown-section h2 {
-      font-family: 'Space Grotesk', 'Inter', sans-serif;
-      font-size: 1.38rem;
-      font-weight: 700;
-      color: #faf6f1;
-      border-bottom: 1.5px solid #3a2b23;
-      padding-bottom: 0.35rem;
-      margin-top: 2rem;
-      clear: left;
-    }
-
-    .markdown-section h3 {
-      font-family: 'Space Grotesk', 'Inter', sans-serif;
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: #fcd34d;
-      margin-top: 1.35rem;
-    }
-
-    .markdown-section .anchor span {
-      color: inherit !important;
-    }
-
-    .markdown-section a {
-      color: #f59e0b;
-      font-weight: 500;
-      text-decoration-thickness: 1.5px;
-      text-underline-offset: 2px;
-    }
-    .markdown-section a:hover {
-      color: #fde68a;
-    }
-
-    .markdown-section hr {
-      border: 0;
-      border-top: 1.5px solid #3a2b23;
-      margin: 1.6rem 0;
-    }
-
-    /* Breadcrumbs */
-    .wiki-breadcrumbs {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      color: #b8a696;
-      margin-bottom: 0.5rem;
-    }
-    .wiki-breadcrumbs a {
-      color: #f59e0b;
-      text-decoration: none;
-    }
-    .wiki-breadcrumbs a:hover {
-      text-decoration: underline;
-    }
-
-    /* ==================== COLLAPSIBLE TOC ==================== */
-    .wiki-toc {
-      display: inline-block;
-      min-width: 250px;
-      max-width: 100%;
-      background-color: #221914;
-      border: 2px solid #4a372c;
-      border-radius: 6px;
-      padding: 0.75rem 1.1rem;
-      margin: 0.75rem 0 1.5rem;
-    }
-    .wiki-toc-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.25rem;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: #faf6f1;
-    }
-    .wiki-toc-toggle {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      font-weight: 500;
-      color: #f59e0b;
-      background: transparent;
-      border: 0;
-      padding: 0;
-      cursor: pointer;
-    }
-    .wiki-toc-toggle:hover {
-      text-decoration: underline;
-    }
-    .wiki-toc-list {
-      list-style: none !important;
-      margin: 0.55rem 0 0 !important;
-      padding: 0 !important;
-      font-size: 0.86rem;
-      line-height: 1.55;
-    }
-    .wiki-toc.is-collapsed .wiki-toc-list {
-      display: none;
-    }
-    .wiki-toc-list li {
-      margin: 0.15rem 0;
-    }
-    .wiki-toc-list li.toc-sub {
-      padding-left: 1.1rem;
-      font-size: 0.82rem;
-    }
-    .wiki-toc-num {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
-      color: #b8a696;
-      margin-right: 0.35rem;
-    }
-
-    /* ==================== INFOBOX ==================== */
-    .wiki-infobox {
-      float: right;
-      width: 292px;
-      margin: 0.25rem 0 1.25rem 1.75rem;
-      border: 2px solid #6b4a33;
-      border-radius: 6px;
-      overflow: hidden;
-      background-color: #221914;
-      box-shadow: 3px 3px 0 0 rgba(0, 0, 0, 0.45);
-      font-size: 0.85rem;
-    }
-    .wiki-portal-side .wiki-infobox {
-      float: none;
-      width: 100%;
-      margin: 0 0 1.25rem;
-    }
-    @media (max-width: 820px) {
-      .wiki-infobox {
-        float: none;
-        width: 100%;
-        margin: 1rem 0 1.5rem;
-      }
-    }
-    .infobox-title {
-      background: linear-gradient(180deg, #3a291f 0%, #2b1e17 100%);
-      color: #fcd34d;
-      font-family: 'Silkscreen', 'Space Grotesk', monospace;
-      font-size: 0.92rem;
-      font-weight: 700;
-      text-align: center;
-      padding: 0.6rem 0.75rem;
-      border-bottom: 2px solid #8b5e3c;
-    }
-    .infobox-media {
-      background-color: #120d0b;
-      padding: 0.75rem;
-      text-align: center;
-      border-bottom: 1.5px solid #3a2b23;
-    }
-    .infobox-media img {
-      display: block;
-      margin: 0 auto;
-      max-width: 100%;
-      border-radius: 4px;
-    }
-    .infobox-sprite-strip {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      padding: 0.35rem 0;
-    }
-    .infobox-sprite-strip img {
-      display: inline-block;
-      margin: 0;
-      width: 26px;
-      height: 26px;
-      object-fit: contain;
-    }
-    .infobox-caption {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: #c7b6a5;
-      margin-top: 0.45rem;
-    }
-    .infobox-section {
-      background-color: #2c2019;
-      color: #f59e0b;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      text-align: center;
-      padding: 0.32rem 0.6rem;
-      border-top: 1px solid #3a2b23;
-      border-bottom: 1px solid #3a2b23;
-    }
-    .infobox-row {
-      display: grid;
-      grid-template-columns: 42% 58%;
-      border-top: 1px solid #33261f;
-    }
-    .infobox-row:first-of-type {
-      border-top: 0;
-    }
-    .infobox-label {
-      padding: 0.42rem 0.6rem;
-      font-weight: 600;
-      color: #d6c7b8;
-      background-color: #1b1410;
-      border-right: 1px solid #33261f;
-    }
-    .infobox-value {
-      padding: 0.42rem 0.6rem;
-      color: #f5ede4;
-      word-break: break-word;
-    }
-
-    /* ==================== TERRARIA-STYLE MAIN PAGE PORTAL ==================== */
-    .wiki-welcome-banner {
-      display: grid;
-      grid-template-columns: 64px minmax(0, 1fr) 64px;
-      align-items: center;
-      gap: 1rem;
-      background: linear-gradient(180deg, #2b1e17 0%, #1c1410 100%);
-      border: 2px solid #6b4a33;
-      border-radius: 8px;
-      padding: 1rem 1.25rem;
-      margin-bottom: 1.35rem;
-      text-align: center;
-      box-shadow: inset 0 1px 0 rgba(252, 211, 77, 0.12), 0 4px 16px rgba(0, 0, 0, 0.35);
-    }
-    .wiki-welcome-sprite {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 72px;
-    }
-    .wiki-welcome-sprite img {
-      height: 64px;
-      width: auto;
-      object-fit: contain;
-      image-rendering: pixelated;
-      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.65));
-    }
-    .wiki-welcome-center h1 {
-      border-bottom: 0 !important;
-      margin: 0 0 0.25rem !important;
-      padding: 0 !important;
-      font-size: 1.6rem !important;
-      color: #fcd34d !important;
-    }
-    .wiki-welcome-center p {
-      margin: 0 0 0.7rem;
-      font-size: 0.92rem;
-      color: #d6c7b8;
-    }
-    .wiki-stats-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.45rem;
-      margin: 0;
-    }
-    .wiki-stat-chip {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.73rem;
-      font-weight: 600;
-      background-color: #16100d;
-      border: 1.5px solid #4a372c;
-      border-radius: 4px;
-      padding: 0.2rem 0.55rem;
-      color: #f5ede4;
-    }
-    .wiki-stat-chip.is-amber {
-      background-color: rgba(217, 119, 6, 0.2);
-      border-color: rgba(245, 158, 11, 0.55);
-      color: #fcd34d;
-    }
-
-    @media (max-width: 640px) {
-      .wiki-welcome-banner {
-        grid-template-columns: 1fr;
-        padding: 0.9rem;
-      }
-      .wiki-welcome-sprite {
-        display: none;
-      }
-    }
-
-    .wiki-portal {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 310px;
-      gap: 1.5rem;
-      align-items: start;
-    }
-    @media (max-width: 920px) {
-      .wiki-portal {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .wiki-box {
-      border: 2px solid #5a3e2c;
-      border-radius: 6px;
-      background-color: #201713;
-      margin-bottom: 1.25rem;
-      overflow: hidden;
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3);
-    }
-    .wiki-box-header {
-      background: linear-gradient(180deg, #35251c 0%, #281c15 100%);
-      color: #fcd34d;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.94rem;
-      font-weight: 700;
-      padding: 0.5rem 0.9rem;
-      border-bottom: 2px solid #8b5e3c;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .wiki-box-body {
-      padding: 0.9rem 1rem;
-    }
-    .wiki-box-body p:last-child,
-    .wiki-box-body ul:last-child,
-    .wiki-box-body ol:last-child {
-      margin-bottom: 0;
-    }
-
-    .wiki-dir-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.55rem;
-    }
-    @media (max-width: 760px) {
-      .wiki-dir-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-    @media (max-width: 480px) {
-      .wiki-dir-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .wiki-dir-item {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      padding: 0.48rem 0.65rem;
-      background-color: #16100d;
-      border: 1.5px solid #3a2b23;
-      border-radius: 5px;
-      text-decoration: none !important;
-      color: #efe6dc !important;
-      font-size: 0.84rem;
-      font-weight: 600;
-      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
-    }
-    .wiki-dir-item:hover {
-      border-color: #f59e0b;
-      background-color: #261c17;
-      color: #fcd34d !important;
-      transform: translateY(-1px);
-    }
-
-    .wiki-featured-boss {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-    .wiki-boss-pedestal {
-      width: 76px;
-      height: 88px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at center, rgba(185, 28, 28, 0.22) 0%, #140e0c 72%);
-      border: 1.5px solid #5c3a2b;
-      border-radius: 6px;
-    }
-    .wiki-boss-pedestal img {
-      height: 76px;
-      width: auto;
-      image-rendering: pixelated;
-    }
-    @media (max-width: 520px) {
-      .wiki-featured-boss {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-
-    /* ==================== ITEM RARITY, GALLERIES & QUICK SEARCH ==================== */
-    .wiki-rarity {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 2px 7px;
-      border-radius: 4px;
-      margin-top: 0.45rem;
-      border: 1px solid currentColor;
-    }
-    .rarity-common { color: #d6c7b8; background: rgba(214, 199, 184, 0.12); }
-    .rarity-uncommon { color: #86efac; background: rgba(34, 197, 94, 0.14); }
-    .rarity-rare { color: #67e8f9; background: rgba(6, 182, 212, 0.14); }
-    .rarity-epic { color: #d8b4fe; background: rgba(168, 85, 247, 0.16); }
-    .rarity-legendary { color: #fcd34d; background: rgba(245, 158, 11, 0.18); }
-
-    .wiki-item-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-      gap: 0.5rem;
-      margin: 0.75rem 0 1.4rem;
-    }
-
-    .wiki-quick-matches {
-      border-bottom: 1.5px solid #5a3e2c;
-      margin-bottom: 0.35rem;
-      padding-bottom: 0.35rem;
-    }
-    .wiki-quick-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.66rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #c49a6c;
-      padding: 0.2rem 0.35rem 0.25rem;
-    }
-    .wiki-quick-match {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      padding: 0.35rem 0.45rem;
-      border-radius: 4px;
-      text-decoration: none !important;
-      color: #f5ede4 !important;
-      font-size: 0.84rem;
-      font-weight: 600;
-    }
-    .wiki-quick-match:hover {
-      background: #2c2019;
-      color: #fcd34d !important;
-    }
-    .wiki-quick-match-left {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      min-width: 0;
-    }
-    .wiki-quick-match-left span {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .wiki-quick-cat {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      color: #b8a696;
-      flex-shrink: 0;
-    }
-
-    /* ==================== TABLES, CALLOUTS, CODE ==================== */
-    .markdown-section table {
-      display: table;
-      width: 100%;
-      border-collapse: separate;
-      border-spacing: 0;
-      border: 2px solid #4a372c;
-      border-radius: 6px;
-      overflow: hidden;
-      box-shadow: 2px 2px 0 0 rgba(0, 0, 0, 0.35);
-      margin: 1.1rem 0 1.6rem;
-    }
-    .markdown-section table thead th {
-      background-color: #2c2019;
-      color: #fcd34d;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      border: 0;
-      border-bottom: 2px solid #8b5e3c;
-      padding: 0.55rem 0.75rem;
-      text-align: left;
-    }
-    .markdown-section table td {
-      border: 0;
-      border-top: 1px solid #33261f;
-      border-right: 1px solid #2e221b;
-      padding: 0.5rem 0.75rem;
-      font-size: 0.9rem;
-      color: #efe6dc;
-      vertical-align: middle;
-    }
-    .markdown-section table td:last-child {
-      border-right: 0;
-    }
-    .markdown-section table tr {
-      background-color: #1e1612;
-    }
-    .markdown-section table tr:nth-child(2n) {
-      background-color: #241b16;
-    }
-    .markdown-section table tbody tr:hover {
-      background-color: #2e221b;
-    }
-
-    .markdown-section blockquote {
-      border-left: 4px solid #f59e0b;
-      background-color: rgba(217, 119, 6, 0.12);
-      color: #f5ede4;
-      border-radius: 0 6px 6px 0;
-      padding: 0.75rem 1.05rem;
-      margin: 1.1rem 0;
-    }
-    .markdown-section blockquote p {
-      margin: 0;
-    }
-
-    .markdown-section code {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.84em;
-      background-color: #2b201a;
-      color: #fcd34d;
-      border: 1px solid #4a372c;
-      border-radius: 4px;
-      padding: 1px 5px;
-    }
-    .markdown-section pre {
-      font-family: 'JetBrains Mono', monospace;
-      background-color: #120d0b !important;
-      color: #f5ede4 !important;
-      border: 2px solid #3a2b23;
-      border-radius: 6px;
-      padding: 0.9rem 1.1rem;
-    }
-    .markdown-section pre > code {
-      background-color: transparent !important;
-      color: #f5ede4 !important;
-      border: 0;
-      padding: 0;
-      font-size: 0.84rem;
-    }
-
-    /* ==================== BOTTOM NAVBOX ==================== */
-    .wiki-navbox {
-      clear: both;
-      margin-top: 2.25rem;
-      border: 2px solid #5a3e2c;
-      border-radius: 6px;
-      overflow: hidden;
-      background-color: #201713;
-      font-size: 0.82rem;
-    }
-    .wiki-navbox-header {
-      background: linear-gradient(180deg, #35251c 0%, #281c15 100%);
-      color: #fcd34d;
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
-      padding: 0.45rem 0.85rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 2px solid #8b5e3c;
-    }
-    .wiki-navbox-header a {
-      color: #fcd34d !important;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      text-decoration: none;
-    }
-    .wiki-navbox-row {
-      display: grid;
-      grid-template-columns: 140px 1fr;
-      border-top: 1px solid #33261f;
-    }
-    .wiki-navbox-row:first-of-type {
-      border-top: 0;
-    }
-    @media (max-width: 600px) {
-      .wiki-navbox-row {
-        grid-template-columns: 1fr;
-      }
-    }
-    .wiki-navbox-label {
-      background-color: #19120f;
-      color: #d6c7b8;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 0.45rem 0.75rem;
-      border-right: 1px solid #33261f;
-    }
-    .wiki-navbox-links {
-      padding: 0.45rem 0.75rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem 0.65rem;
-    }
-    .wiki-navbox-links a {
-      text-decoration: none;
-    }
-    .wiki-navbox-links a:hover {
-      text-decoration: underline;
-    }
-  </style>
+  <link rel="stylesheet" href="../css/fonts.css" />
+  <link rel="stylesheet" href="wiki.css" />
+  <script>
+    (function () {
+      var h = window.location.hash || '';
+      if (h.indexOf('#/') !== 0) return;
+      var raw = h.slice(1);
+      var qIdx = raw.indexOf('?');
+      var path = qIdx === -1 ? raw : raw.slice(0, qIdx);
+      var query = qIdx === -1 ? '' : raw.slice(qIdx + 1);
+      var idMatch = query.match(/(?:^|&)id=([^&]+)/);
+      var anchor = idMatch ? '#' + idMatch[1] : '';
+      var clean = path.replace(/^\/+|\/+$/g, '');
+      var dest = clean ? clean + '/' + anchor : anchor;
+      if (dest) window.location.replace(dest);
+    })();
+  </script>
 </head>
-<body>
+<body id="top" data-wiki-root="">
   <div class="wiki-utilbar">
     <div class="wiki-util-left">
       <a href="../index.html">&larr; KanKan Studios</a>
@@ -1178,7 +45,7 @@
       <a href="../deepbound.html#updates" class="wiki-util-hide-sm">Patch Notes</a>
     </div>
     <div class="wiki-util-right">
-      <span id="wiki-topbar-version" class="wiki-util-ver"></span>
+      <span id="wiki-topbar-version" class="wiki-util-ver">Demo v0.1.4</span>
       <a href="https://discord.com/invite/9TdPZskxCu" target="_blank" rel="noopener noreferrer" class="wiki-util-hide-sm">Discord</a>
       <a href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer" class="wiki-util-steam">Steam Demo &nearr;</a>
     </div>
@@ -1186,458 +53,212 @@
 
   <header class="wiki-shell-header">
     <div class="wiki-masthead">
-      <a href="#/" class="wiki-masthead-brand">
+      <a href="./" class="wiki-masthead-brand">
         <img src="../images/deepbound-logo.png" alt="Deepbound" class="wiki-masthead-logo pixel-art" />
         <span class="wiki-masthead-badge">OFFICIAL WIKI</span>
       </a>
-      <div id="wiki-banner-search" class="wiki-banner-search"></div>
+      <div id="wiki-banner-search" class="wiki-banner-search">
+        <div class="search">
+          <div class="input-wrap">
+            <input type="search" aria-label="Search Deepbound Wiki" placeholder="Search Deepbound Wiki..." autocomplete="off" />
+            <button type="button" class="clear-button" aria-label="Clear search">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          <div class="results-panel"></div>
+        </div>
+      </div>
     </div>
 
     <div class="wiki-navbar" role="navigation" aria-label="Wiki navigation">
       <div class="wiki-navbar-left">
         <button type="button" id="wiki-drawer-btn" class="wiki-drawer-btn" aria-label="Toggle wiki index">&#9776; Index</button>
         <div class="wiki-nav-tabs">
-          <a href="#/" data-wiki-tab="/">
-            <img src="_media/sprites/ach-deepbound.png" alt="" class="wiki-sprite" />
-            <span>Main Page</span>
-          </a>
-          <a href="#/getting-started" data-wiki-tab="/getting-started">
-            <img src="_media/sprites/guide-icon.png" alt="" class="wiki-sprite" />
-            <span>Getting Started</span>
-          </a>
-          <a href="#/mechanics" data-wiki-tab="/mechanics">
-            <img src="_media/sprites/torch.png" alt="" class="wiki-sprite" />
-            <span>Mechanics</span>
-          </a>
-          <a href="#/crafting" data-wiki-tab="/crafting">
-            <img src="_media/sprites/crafting.png" alt="" class="wiki-sprite" />
-            <span>Crafting</span>
-          </a>
-          <a href="#/items" data-wiki-tab="/items">
-            <img src="_media/sprites/inventory.png" alt="" class="wiki-sprite" />
-            <span>Items</span>
-          </a>
+          <a href="./" class="is-active"><img src="_media/sprites/ach-deepbound.png" alt="" class="wiki-sprite" /><span>Main Page</span></a>
+          <a href="getting-started/"><img src="_media/sprites/guide-icon.png" alt="" class="wiki-sprite" /><span>Getting Started</span></a>
+          <a href="mechanics/"><img src="_media/sprites/torch.png" alt="" class="wiki-sprite" /><span>Mechanics</span></a>
+          <a href="crafting/"><img src="_media/sprites/crafting.png" alt="" class="wiki-sprite" /><span>Crafting</span></a>
+          <a href="items/"><img src="_media/sprites/inventory.png" alt="" class="wiki-sprite" /><span>Items</span></a>
         </div>
       </div>
       <div class="wiki-nav-quick">
-        <a href="#/mechanics?id=dracula">Bosses</a>
-        <a href="#/mechanics?id=world-and-biomes">Biomes</a>
-        <a href="#/mechanics?id=achievements">Achievements</a>
+        <a href="bosses/dracula/">Bosses</a>
+        <a href="mechanics/#world-and-biomes">Biomes</a>
+        <a href="mechanics/#achievements">Achievements</a>
       </div>
     </div>
   </header>
 
   <div id="wiki-drawer-backdrop" class="wiki-drawer-backdrop"></div>
-  <div id="app"></div>
+  <aside class="sidebar" aria-label="Wiki index">
+    <div class="sidebar-nav">
+      <ul>
+<li><p>Wiki Portal</p><ul>
+<li class="active"><a href="./">Main Page</a></li>
+</ul></li>
+<li><p>Guides</p><ul>
+<li><a href="getting-started/">Getting Started</a></li>
+<li><a href="getting-started/#controls">Controls &amp; Keybinds</a></li>
+<li><a href="getting-started/#first-steps-follow-the-guide">14-Step Guide</a></li>
+</ul></li>
+<li><p>World &amp; Gameplay</p><ul>
+<li><a href="mechanics/">Mechanics Overview</a></li>
+<li><a href="mechanics/#world-and-biomes">Biomes &amp; Ore Depth</a></li>
+<li><a href="mechanics/#enemies">Enemies &amp; Drops</a></li>
+<li><a href="bosses/dracula/">Dracula Boss</a></li>
+<li><a href="mechanics/#fishing-and-fluids">Fishing &amp; Fluids</a></li>
+<li><a href="mechanics/#achievements">Achievements</a></li>
+</ul></li>
+<li><p>Crafting &amp; Items</p><ul>
+<li><a href="crafting/">Crafting Recipes</a></li>
+<li><a href="items/">Items Reference</a></li>
+<li><a href="items/#blocks">Blocks &amp; Walls</a></li>
+<li><a href="items/#weapons">Weapons &amp; Armor</a></li>
+<li><a href="items/#accessories">Accessories &amp; Potions</a></li>
+</ul></li>
+<li><p>KanKan Studios</p><ul>
+<li><a href="https://kankangames.com/" target="_blank" rel="noopener noreferrer">← Main Site</a></li>
+<li><a href="https://kankangames.com/deepbound.html" target="_blank" rel="noopener noreferrer">Deepbound Game Page</a></li>
+<li><a href="https://kankangames.com/deepbound.html#updates" target="_blank" rel="noopener noreferrer">Patch Notes</a></li>
+<li><a href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer">Steam Store</a></li>
+</ul></li>
+</ul>
+    </div>
+  </aside>
 
-  <script>
-    var wikiVars = { version: '' };
+  <main>
+    <section class="content">
+      <article class="markdown-section">
+        <div class="wiki-welcome-banner">
+<div class="wiki-welcome-sprite"><img src="_media/sprites/guide-npc.png" alt="Deepbound Guide" class="pixel-art" /></div>
+<div class="wiki-welcome-center">
+<h1>Welcome to the Deepbound Wiki</h1>
+<p>The official community reference for <strong>Deepbound</strong>, a 2D co-op survival &amp; crafting sandbox by <a href="https://kankangames.com/">KanKan Studios</a>.</p>
+<div class="wiki-stats-bar">
+<span class="wiki-stat-chip is-amber">Demo v0.1.4</span>
+<span class="wiki-stat-chip">1–4 Player Co-op</span>
+<span class="wiki-stat-chip">7 Biomes</span>
+<span class="wiki-stat-chip">5 Bosses</span>
+<span class="wiki-stat-chip">9 Achievements</span>
+</div>
+</div>
+<div class="wiki-welcome-sprite"><img src="_media/sprites/dracula.png" alt="Dracula Boss" class="pixel-art" /></div>
+</div>
 
-    // Fetched in parallel with docsify; pages wait for it only at render time (see beforeEach).
-    var wikiVarsReady = fetch('../data/deepbound.json')
-      .then(function (res) { return res.json(); })
-      .then(function (data) {
-        wikiVars.version = data.version || '';
-        var badge = document.getElementById('wiki-topbar-version');
-        if (badge && wikiVars.version) badge.textContent = 'Demo v' + wikiVars.version;
-      })
-      .catch(function (err) { console.error('Failed to load deepbound.json', err); });
-    var wikiSearchIndex = null;
-    var wikiSearchIndexPromise = null;
+<div class="wiki-portal">
+<div class="wiki-portal-main">
+<div class="wiki-box">
+<div class="wiki-box-header"><img src="_media/sprites/guide-icon.png" alt="" class="wiki-sprite" /><span>Gameplay &amp; Progression</span></div>
+<div class="wiki-box-body">
+<div class="wiki-dir-grid">
+<a class="wiki-dir-item" href="getting-started/"><img src="_media/sprites/guide-icon.png" alt="" class="wiki-sprite" /><span>Getting Started</span></a>
+<a class="wiki-dir-item" href="getting-started/#controls"><img src="_media/sprites/keybindings.png" alt="" class="wiki-sprite" /><span>Controls &amp; Gamepad</span></a>
+<a class="wiki-dir-item" href="getting-started/#first-steps-follow-the-guide"><img src="_media/sprites/info.png" alt="" class="wiki-sprite" /><span>14-Step Guide</span></a>
+<a class="wiki-dir-item" href="mechanics/#block-breaking"><img src="_media/sprites/ach-master-miner.png" alt="" class="wiki-sprite" /><span>Block Breaking</span></a>
+<a class="wiki-dir-item" href="mechanics/#lighting-and-tree-felling"><img src="_media/sprites/torch.png" alt="" class="wiki-sprite" /><span>Lighting &amp; Caves</span></a>
+<a class="wiki-dir-item" href="mechanics/#combat"><img src="_media/sprites/health.png" alt="" class="wiki-sprite" /><span>Combat &amp; Health</span></a>
+<a class="wiki-dir-item" href="mechanics/#dash"><img src="_media/sprites/stamina.png" alt="" class="wiki-sprite" /><span>Dash &amp; Stamina</span></a>
+<a class="wiki-dir-item" href="mechanics/#character"><img src="_media/sprites/mana.png" alt="" class="wiki-sprite" /><span>Mana &amp; Classes 🔒</span></a>
+<a class="wiki-dir-item" href="mechanics/#achievements"><img src="_media/sprites/achievement.png" alt="" class="wiki-sprite" /><span>Achievements</span></a>
+</div>
+</div>
+</div>
+<div class="wiki-box">
+<div class="wiki-box-header"><img src="_media/sprites/crafting.png" alt="" class="wiki-sprite" /><span>Items, Equipment &amp; Crafting</span></div>
+<div class="wiki-box-body">
+<div class="wiki-dir-grid">
+<a class="wiki-dir-item" href="crafting/#crafting-stations"><img src="_media/sprites/crafting.png" alt="" class="wiki-sprite" /><span>Crafting Stations</span></a>
+<a class="wiki-dir-item" href="crafting/#recipes"><img src="_media/sprites/ach-easy-crafting.png" alt="" class="wiki-sprite" /><span>All Recipes</span></a>
+<a class="wiki-dir-item" href="items/#blocks"><img src="_media/sprites/inventory.png" alt="" class="wiki-sprite" /><span>Blocks &amp; Walls</span></a>
+<a class="wiki-dir-item" href="items/#tools"><img src="_media/sprites/ach-master-miner.png" alt="" class="wiki-sprite" /><span>Pickaxes &amp; Tools</span></a>
+<a class="wiki-dir-item" href="items/#weapons"><img src="_media/sprites/ach-first-blood.png" alt="" class="wiki-sprite" /><span>Weapons</span></a>
+<a class="wiki-dir-item" href="items/#armor"><img src="_media/sprites/armor.png" alt="" class="wiki-sprite" /><span>Armor Sets</span></a>
+<a class="wiki-dir-item" href="items/#materials-and-metals"><img src="_media/sprites/ach-jewelers-apprentice.png" alt="" class="wiki-sprite" /><span>Ores &amp; Materials</span></a>
+<a class="wiki-dir-item" href="items/#consumables-and-potions"><img src="_media/sprites/arrow.png" alt="" class="wiki-sprite" /><span>Ammo &amp; Potions</span></a>
+<a class="wiki-dir-item" href="crafting/#alchemy-table"><img src="_media/sprites/summon.png" alt="" class="wiki-sprite" /><span>Boss Summons</span></a>
+</div>
+</div>
+</div>
+<div class="wiki-box">
+<div class="wiki-box-header"><img src="_media/sprites/ach-columbiome.png" alt="" class="wiki-sprite" /><span>World, Enemies &amp; Bosses</span></div>
+<div class="wiki-box-body">
+<div class="wiki-dir-grid">
+<a class="wiki-dir-item" href="mechanics/#world-and-biomes"><img src="_media/sprites/ach-columbiome.png" alt="" class="wiki-sprite" /><span>Biomes &amp; Ore Depth</span></a>
+<a class="wiki-dir-item" href="enemies/slime/"><img src="_media/sprites/slime-green.png" alt="" class="wiki-sprite" /><span>Slimes</span></a>
+<a class="wiki-dir-item" href="enemies/bat/"><img src="_media/sprites/bat.png" alt="" class="wiki-sprite" /><span>Cave Bats</span></a>
+<a class="wiki-dir-item" href="enemies/boar/"><img src="_media/sprites/boar.png" alt="" class="wiki-sprite" /><span>Boar</span></a>
+<a class="wiki-dir-item" href="enemies/creature/"><img src="_media/sprites/creature.png" alt="" class="wiki-sprite" /><span>Creature</span></a>
+<a class="wiki-dir-item" href="enemies/phoenix/"><img src="_media/sprites/phoenix.png" alt="" class="wiki-sprite" /><span>Phoenix</span></a>
+<a class="wiki-dir-item" href="bosses/dracula/"><img src="_media/sprites/dracula.png" alt="" class="wiki-sprite" /><span>Dracula Boss</span></a>
+<a class="wiki-dir-item" href="enemies/cactus_man/"><img src="_media/sprites/cactus-man.png" alt="" class="wiki-sprite" /><span>Desert Mobs 🔒</span></a>
+<a class="wiki-dir-item" href="enemies/gingerbread_man/"><img src="_media/sprites/gingerbread-man.png" alt="" class="wiki-sprite" /><span>Snow Mobs 🔒</span></a>
+</div>
+</div>
+</div>
+<div class="wiki-box">
+<div class="wiki-box-header"><img src="_media/sprites/ach-dracula.png" alt="" class="wiki-sprite" /><span>Featured Boss: Dracula (Lord of the Night)</span></div>
+<div class="wiki-box-body">
+<div class="wiki-featured-boss">
+<div class="wiki-boss-pedestal"><img src="_media/sprites/dracula.png" alt="Dracula sprite" class="pixel-art" /></div>
+<div>
+<p style="margin-top:0;">Deep beneath the surface inside the <strong>Castle Ruins</strong> waits <strong>Dracula</strong> — the final challenge of the Deepbound demo. Craft a <strong>Dracula Pendant</strong> at an Alchemy Table, locate the ruins with a <strong>Blood Compass</strong>, and interact with the Vampire Altar.</p>
+<p style="font-size:0.86rem;margin-bottom:0;"><strong>Phase 1:</strong> 2,000 base HP (+60% per extra player), summons Bats. &nbsp;|&nbsp; <strong>Phase 2 (&le;50% HP):</strong> Fast 4-dash chains and a 4-block Drain Aura. <a href="bosses/dracula/">Read the full boss guide &rarr;</a></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<aside class="wiki-portal-side">
+<div class="wiki-infobox">
+<div class="infobox-title">DEEPBOUND</div>
+<div class="infobox-media">
+<img src="../images/deepbound-logo.png" alt="Deepbound logo" class="pixel-art" style="height:40px;margin-bottom:0.55rem;" />
+<img src="../images/press/screenshot2.webp" alt="Deepbound castle base building" class="pixel-art" />
+<div class="infobox-caption">Base building &amp; crafting in Deepbound</div>
+</div>
+<div class="infobox-section">Game Info</div>
+<div class="infobox-row"><div class="infobox-label">Developer</div><div class="infobox-value"><a href="https://kankangames.com/" target="_blank" rel="noopener noreferrer">KanKan Studios</a></div></div>
+<div class="infobox-row"><div class="infobox-label">Engine</div><div class="infobox-value">KanKan Engine (C++20)</div></div>
+<div class="infobox-row"><div class="infobox-label">Demo Version</div><div class="infobox-value">v0.1.4</div></div>
+<div class="infobox-row"><div class="infobox-label">Genre</div><div class="infobox-value">2D Survival Sandbox</div></div>
+<div class="infobox-row"><div class="infobox-label">Players</div><div class="infobox-value">1–4 (Singleplayer / Co-op)</div></div>
+<div class="infobox-row"><div class="infobox-label">Platform</div><div class="infobox-value">PC (<a href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer">Steam</a>)</div></div>
+<div class="infobox-section">Links</div>
+<div class="infobox-row"><div class="infobox-label">Store</div><div class="infobox-value"><a href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer">Play Free Demo</a></div></div>
+<div class="infobox-row"><div class="infobox-label">Website</div><div class="infobox-value"><a href="../deepbound.html">Game Page</a></div></div>
+<div class="infobox-row"><div class="infobox-label">Community</div><div class="infobox-value"><a href="https://discord.com/invite/9TdPZskxCu" target="_blank" rel="noopener noreferrer">Discord</a></div></div>
+</div>
+<div class="wiki-box">
+<div class="wiki-box-header"><img src="_media/sprites/torch.png" alt="" class="wiki-sprite" /><span>Latest Updates (v0.1.4)</span></div>
+<div class="wiki-box-body" style="font-size:0.84rem;">
+<ul style="margin:0 0 0.65rem;padding-left:1.15rem;">
+<li>Tile-based lighting &amp; dark caves</li>
+<li>Natural cave entrances &amp; backdrops</li>
+<li>Full-tree felling &amp; pickup feed</li>
+<li>Minimap status panel &amp; Shift-click equip</li>
+</ul>
+<a href="https://kankangames.com/deepbound.html#updates" target="_blank" rel="noopener noreferrer">Full Patch Notes &rarr;</a>
+</div>
+</div>
+<div class="wiki-box">
+<div class="wiki-box-header"><img src="_media/sprites/info.png" alt="" class="wiki-sprite" /><span>Quick Progression Path</span></div>
+<div class="wiki-box-body" style="font-size:0.84rem;">
+<ol style="margin:0;padding-left:1.15rem;">
+<li><strong>Chop a Tree</strong> &rarr; Craft a <strong>Workbench</strong> (<code>C</code>).</li>
+<li><strong>Smelt Iron</strong> &rarr; Craft Pickaxe &amp; Armor.</li>
+<li><strong>Mine Gold &amp; Diamond</strong> &rarr; Craft <strong>Alchemy Table</strong>.</li>
+<li><strong>Forge Dracula Pendant</strong> &rarr; Challenge Dracula!</li>
+</ol>
+</div>
+</div>
+</aside>
+</div>
 
-    var WIKI_FOLDER_META = {
-      blocks: { tab: '/items', parentLabel: 'Items', parentHref: '#/items', sectionLabel: 'Blocks', sectionHref: '#/items?id=blocks' },
-      walls: { tab: '/items', parentLabel: 'Items', parentHref: '#/items', sectionLabel: 'Walls', sectionHref: '#/items?id=walls' },
-      tools: { tab: '/items', parentLabel: 'Items', parentHref: '#/items', sectionLabel: 'Tools', sectionHref: '#/items?id=tools' },
-      weapons: { tab: '/items', parentLabel: 'Items', parentHref: '#/items', sectionLabel: 'Weapons', sectionHref: '#/items?id=weapons' },
-      armor: { tab: '/items', parentLabel: 'Items', parentHref: '#/items', sectionLabel: 'Armor', sectionHref: '#/items?id=armor' },
-      accessories: { tab: '/items', parentLabel: 'Items', parentHref: '#/items', sectionLabel: 'Accessories', sectionHref: '#/items?id=accessories' },
-      consumables: { tab: '/items', parentLabel: 'Items', parentHref: '#/items', sectionLabel: 'Consumables', sectionHref: '#/items?id=consumables-and-potions' },
-      materials: { tab: '/items', parentLabel: 'Items', parentHref: '#/items', sectionLabel: 'Materials', sectionHref: '#/items?id=materials-and-metals' },
-      special: { tab: '/items', parentLabel: 'Items', parentHref: '#/items', sectionLabel: 'Special Items', sectionHref: '#/items?id=special-items' },
-      enemies: { tab: '/mechanics', parentLabel: 'Mechanics', parentHref: '#/mechanics', sectionLabel: 'Enemies', sectionHref: '#/mechanics?id=enemies' },
-      bosses: { tab: '/mechanics', parentLabel: 'Mechanics', parentHref: '#/mechanics', sectionLabel: 'Bosses', sectionHref: '#/mechanics?id=dracula' }
-    };
+<div class="wiki-navbox"><div class="wiki-navbox-header"><span>Deepbound Wiki Navigation</span><a href="#top">Top &uarr;</a></div><div class="wiki-navbox-row"><div class="wiki-navbox-label">Guides</div><div class="wiki-navbox-links"><a href="./">Main Page</a><a href="getting-started/">Getting Started</a><a href="getting-started/#controls">Controls</a><a href="getting-started/#first-steps-follow-the-guide">14-Step Guide</a></div></div><div class="wiki-navbox-row"><div class="wiki-navbox-label">World &amp; Combat</div><div class="wiki-navbox-links"><a href="mechanics/">Mechanics</a><a href="mechanics/#world-and-biomes">Biomes &amp; Ores</a><a href="mechanics/#enemies">Enemies &amp; Drops</a><a href="bosses/dracula/">Dracula &amp; Bosses</a><a href="mechanics/#fishing-and-fluids">Fishing &amp; Fluids</a><a href="mechanics/#achievements">Achievements</a></div></div><div class="wiki-navbox-row"><div class="wiki-navbox-label">Crafting &amp; Items</div><div class="wiki-navbox-links"><a href="crafting/">All Recipes</a><a href="items/">Items Reference</a><a href="items/#weapons">Weapons &amp; Armor</a><a href="items/#accessories">Accessories &amp; Potions</a></div></div><div class="wiki-navbox-row"><div class="wiki-navbox-label">KanKan Studios</div><div class="wiki-navbox-links"><a href="../deepbound.html">Game Page</a><a href="../deepbound.html#updates">Patch Notes</a><a href="../index.html">Studio Home</a><a href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer">Steam Demo</a></div></div></div>
+      </article>
+    </section>
+  </main>
 
-    function replaceWikiVars(str) {
-      return String(str).replace(/\{\{(\w+)\}\}/g, function (match, key) {
-        return key in wikiVars ? wikiVars[key] : match;
-      });
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function scrollToQueryId(id) {
-      if (!id) return;
-      var decoded = id;
-      try { decoded = decodeURIComponent(id); } catch (e) {}
-      var target = document.getElementById(decoded);
-      if (!target) {
-        var norm = decoded.toLowerCase();
-        target = document.getElementById(norm);
-      }
-      if (target) {
-        var top = Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - WIKI_SCROLL_OFFSET));
-        if (Math.abs(window.scrollY - top) > 1) {
-          window.scrollTo({ top: top, behavior: 'auto' });
-        }
-      }
-    }
-
-    // Offset below the sticky utility bar (38px) plus breathing room. Shared with docsify's topMargin.
-    var WIKI_SCROLL_OFFSET = 52;
-    var wikiScrollState = { token: 0, userMoved: false };
-    ['wheel', 'touchstart', 'keydown'].forEach(function (evt) {
-      window.addEventListener(evt, function () { wikiScrollState.userMoved = true; }, { passive: true });
-    });
-
-    function loadWikiSearchIndex() {
-      if (wikiSearchIndexPromise) return wikiSearchIndexPromise;
-      wikiSearchIndexPromise = fetch('_media/wiki-index.json')
-        .then(function (res) { return res.ok ? res.json() : []; })
-        .then(function (data) {
-          wikiSearchIndex = Array.isArray(data) ? data : [];
-          return wikiSearchIndex;
-        })
-        .catch(function () {
-          wikiSearchIndex = [];
-          return wikiSearchIndex;
-        });
-      return wikiSearchIndexPromise;
-    }
-
-    function renderQuickSearchMatches(panel, query) {
-      if (!panel) return;
-      var existing = panel.querySelector('.wiki-quick-matches');
-      if (existing) existing.remove();
-
-      var q = String(query || '').trim().toLowerCase();
-      if (q.length < 2 || !wikiSearchIndex || !wikiSearchIndex.length) {
-        if (!panel.querySelector('.matching-post') && !panel.textContent.trim()) {
-          panel.classList.remove('show');
-        }
-        return;
-      }
-
-      var prefix = [];
-      var contains = [];
-      for (var i = 0; i < wikiSearchIndex.length; i++) {
-        var item = wikiSearchIndex[i];
-        var nameLower = item.name.toLowerCase();
-        var catLower = (item.category || '').toLowerCase();
-        if (nameLower.indexOf(q) === 0) {
-          prefix.push(item);
-        } else if (nameLower.indexOf(q) !== -1 || catLower.indexOf(q) !== -1) {
-          contains.push(item);
-        }
-      }
-      var matches = prefix.concat(contains).slice(0, 8);
-      if (!matches.length) return;
-
-      var wrap = document.createElement('div');
-      wrap.className = 'wiki-quick-matches';
-      var html = '<div class="wiki-quick-label">Direct Pages</div>';
-      matches.forEach(function (m) {
-        var iconHtml = m.icon ? '<img src="' + escapeHtml(m.icon) + '" alt="" class="wiki-sprite" />' : '';
-        html +=
-          '<a class="wiki-quick-match" href="#' + escapeHtml(m.route) + '">' +
-            '<span class="wiki-quick-match-left">' + iconHtml + '<span>' + escapeHtml(m.name) + '</span></span>' +
-            '<span class="wiki-quick-cat">' + escapeHtml(m.category) + (m.fullOnly ? ' 🔒' : '') + '</span>' +
-          '</a>';
-      });
-      wrap.innerHTML = html;
-      panel.insertBefore(wrap, panel.firstChild);
-      panel.classList.add('show');
-    }
-
-    function mountBannerSearch() {
-      var slot = document.getElementById('wiki-banner-search');
-      if (!slot) return false;
-      if (!slot.querySelector('.search')) {
-        var searchBox = document.querySelector('.sidebar .search');
-        if (!searchBox) return false;
-        slot.appendChild(searchBox);
-      }
-      var input = slot.querySelector('input');
-      var panel = slot.querySelector('.results-panel');
-      if (input && !input.dataset.quickBound) {
-        input.dataset.quickBound = '1';
-        input.addEventListener('focus', function () {
-          loadWikiSearchIndex();
-        });
-        input.addEventListener('input', function () {
-          var val = input.value;
-          loadWikiSearchIndex().then(function () {
-            renderQuickSearchMatches(panel, val);
-          });
-        });
-      }
-      if (panel && !panel.dataset.quickClickBound) {
-        panel.dataset.quickClickBound = '1';
-        panel.addEventListener('click', function (e) {
-          if (e.target.closest('a')) {
-            panel.classList.remove('show');
-          }
-        });
-      }
-      return true;
-    }
-
-    (function () {
-      var btn = document.getElementById('wiki-drawer-btn');
-      var backdrop = document.getElementById('wiki-drawer-backdrop');
-      if (btn) {
-        btn.addEventListener('click', function () {
-          document.body.classList.toggle('wiki-drawer-open');
-        });
-      }
-      if (backdrop) {
-        backdrop.addEventListener('click', function () {
-          document.body.classList.remove('wiki-drawer-open');
-        });
-      }
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-          document.body.classList.remove('wiki-drawer-open');
-        }
-      });
-      document.addEventListener('click', function (e) {
-        var link = e.target.closest('a[href]');
-        if (!link) return;
-        var href = link.getAttribute('href') || '';
-        var match = href.match(/^#(\/[^?]*)\?id=([^&]+)$/);
-        if (!match) return;
-        // Same link clicked again: the hash does not change, so docsify won't scroll. Do it ourselves.
-        if ((window.location.hash || '#/') === href) {
-          setTimeout(function () { scrollToQueryId(match[2]); }, 0);
-        }
-      });
-      document.addEventListener('click', function (e) {
-        var toggleBtn = e.target.closest('.wiki-toc-toggle');
-        if (!toggleBtn) return;
-        var toc = toggleBtn.closest('.wiki-toc');
-        if (!toc) return;
-        var collapsed = toc.classList.toggle('is-collapsed');
-        toggleBtn.textContent = collapsed ? '[show]' : '[hide]';
-      });
-    })();
-
-    // Injects breadcrumbs, TOC and navbox. Runs on the HTML *before* docsify mounts it, so that
-    // docsify's own ?id= scroll measures the final layout instead of a layout that later shifts.
-    function decorateWikiContent(container, route) {
-      var path = (route && route.path) || '/';
-      var isHome = path === '/' || (route && route.file === 'README.md');
-      var folder = path.replace(/^\//, '').split('/')[0] || '';
-      var folderMeta = WIKI_FOLDER_META[folder] || null;
-
-      container.querySelectorAll('.wiki-breadcrumbs, .wiki-toc, .wiki-navbox').forEach(function (n) { n.remove(); });
-
-      if (!isHome) {
-        var h1 = container.querySelector('h1');
-        if (h1) {
-          var crumbs = document.createElement('div');
-          crumbs.className = 'wiki-breadcrumbs';
-          if (folderMeta) {
-            crumbs.innerHTML =
-              '<a href="#/">Deepbound Wiki</a> &rsaquo; ' +
-              '<a href="' + folderMeta.parentHref + '">' + folderMeta.parentLabel + '</a> &rsaquo; ' +
-              '<a href="' + folderMeta.sectionHref + '">' + folderMeta.sectionLabel + '</a> &rsaquo; ' +
-              '<span>' + escapeHtml(h1.textContent.trim()) + '</span>';
-          } else {
-            crumbs.innerHTML = '<a href="#/">Deepbound Wiki</a> &rsaquo; <span>' + escapeHtml(h1.textContent.trim()) + '</span>';
-          }
-          h1.parentNode.insertBefore(crumbs, h1);
-        }
-
-        var headings = Array.prototype.slice.call(container.querySelectorAll('h2, h3'));
-        if (headings.length >= 2) {
-          var toc = document.createElement('div');
-          toc.className = 'wiki-toc';
-          toc.setAttribute('role', 'navigation');
-          toc.setAttribute('aria-label', 'Table of contents');
-
-          var header = document.createElement('div');
-          header.className = 'wiki-toc-header';
-          header.innerHTML = '<span>Contents</span><button type="button" class="wiki-toc-toggle">[hide]</button>';
-          toc.appendChild(header);
-
-          var list = document.createElement('ul');
-          list.className = 'wiki-toc-list';
-          var h2Count = 0;
-          var h3Count = 0;
-
-          headings.forEach(function (hd) {
-            var link = hd.querySelector('a.anchor');
-            if (!link) return;
-            var li = document.createElement('li');
-            var numText = '';
-            if (hd.tagName === 'H2') {
-              h2Count++;
-              h3Count = 0;
-              numText = String(h2Count);
-            } else {
-              h3Count++;
-              numText = h2Count + '.' + h3Count;
-              li.className = 'toc-sub';
-            }
-            var a = document.createElement('a');
-            a.setAttribute('href', link.getAttribute('href'));
-            a.innerHTML = '<span class="wiki-toc-num">' + numText + '</span>' + escapeHtml(hd.textContent.trim());
-            li.appendChild(a);
-            list.appendChild(li);
-          });
-
-          toc.appendChild(list);
-
-          var firstH2 = container.querySelector('h2');
-          if (firstH2) {
-            firstH2.parentNode.insertBefore(toc, firstH2);
-          }
-        }
-      }
-
-      var navbox = document.createElement('div');
-      navbox.className = 'wiki-navbox';
-      navbox.innerHTML =
-        '<div class="wiki-navbox-header"><span>Deepbound Wiki Navigation</span><a href="#' + path + '">Top &uarr;</a></div>' +
-        '<div class="wiki-navbox-row"><div class="wiki-navbox-label">Guides</div><div class="wiki-navbox-links">' +
-          '<a href="#/">Main Page</a>' +
-          '<a href="#/getting-started">Getting Started</a>' +
-          '<a href="#/getting-started?id=controls">Controls</a>' +
-          '<a href="#/getting-started?id=first-steps-follow-the-guide">14-Step Guide</a>' +
-        '</div></div>' +
-        '<div class="wiki-navbox-row"><div class="wiki-navbox-label">World &amp; Combat</div><div class="wiki-navbox-links">' +
-          '<a href="#/mechanics">Mechanics</a>' +
-          '<a href="#/mechanics?id=world-and-biomes">Biomes &amp; Ores</a>' +
-          '<a href="#/mechanics?id=enemies">Enemies &amp; Drops</a>' +
-          '<a href="#/bosses/dracula">Dracula &amp; Bosses</a>' +
-          '<a href="#/mechanics?id=fishing-and-fluids">Fishing &amp; Fluids</a>' +
-          '<a href="#/mechanics?id=achievements">Achievements</a>' +
-        '</div></div>' +
-        '<div class="wiki-navbox-row"><div class="wiki-navbox-label">Crafting &amp; Items</div><div class="wiki-navbox-links">' +
-          '<a href="#/crafting">All Recipes</a>' +
-          '<a href="#/items">Items Reference</a>' +
-          '<a href="#/items?id=weapons">Weapons &amp; Armor</a>' +
-          '<a href="#/items?id=accessories">Accessories &amp; Potions</a>' +
-        '</div></div>' +
-        '<div class="wiki-navbox-row"><div class="wiki-navbox-label">KanKan Studios</div><div class="wiki-navbox-links">' +
-          '<a href="../deepbound.html">Game Page</a>' +
-          '<a href="../deepbound.html#updates">Patch Notes</a>' +
-          '<a href="../index.html">Studio Home</a>' +
-          '<a href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer">Steam Demo</a>' +
-        '</div></div>';
-      container.appendChild(navbox);
-    }
-
-    function wikiEnhancerPlugin(hook, vm) {
-      hook.beforeEach(function (content, next) {
-        wikiVarsReady.then(function () {
-          next(replaceWikiVars(content).replace(/\]\(#\//g, '](/'));
-        });
-      });
-
-      // Decorate the rendered HTML before docsify mounts it and runs its ?id= scroll.
-      hook.afterEach(function (html, next) {
-        try {
-          var tpl = document.createElement('div');
-          tpl.innerHTML = html;
-          decorateWikiContent(tpl, vm.route);
-          next(tpl.innerHTML);
-        } catch (e) {
-          console.error('Wiki decorate failed', e);
-          next(html);
-        }
-      });
-
-      hook.ready(function () {
-        loadWikiSearchIndex();
-        if (mountBannerSearch()) return;
-        var tries = 0;
-        var timer = setInterval(function () {
-          tries++;
-          if (mountBannerSearch() || tries >= 20) {
-            clearInterval(timer);
-          }
-        }, 100);
-      });
-
-      hook.doneEach(function () {
-        document.body.classList.remove('wiki-drawer-open');
-        mountBannerSearch();
-
-        var path = (vm.route && vm.route.path) || '/';
-        var isHome = path === '/' || (vm.route && vm.route.file === 'README.md');
-        var folder = path.replace(/^\//, '').split('/')[0] || '';
-        var folderMeta = WIKI_FOLDER_META[folder] || null;
-        var activeTabPath = folderMeta ? folderMeta.tab : path;
-
-        document.querySelectorAll('[data-wiki-tab]').forEach(function (el) {
-          var target = el.getAttribute('data-wiki-tab');
-          el.classList.toggle('is-active', target === activeTabPath || (isHome && target === '/'));
-        });
-
-        // Docsify already started a 500ms smooth scroll to ?id=. Images (sprites, screenshots) can
-        // still shift the layout while/after it runs, so re-align once it has finished and whenever
-        // an image inside the page finishes loading — unless the user has started scrolling.
-        var targetId = vm.route && vm.route.query && vm.route.query.id;
-        var token = ++wikiScrollState.token;
-        wikiScrollState.userMoved = false;
-        if (!targetId) return;
-
-        var realign = function () {
-          if (token !== wikiScrollState.token || wikiScrollState.userMoved) return;
-          scrollToQueryId(targetId);
-        };
-        setTimeout(realign, 600);
-        setTimeout(realign, 1200);
-
-        var container = document.querySelector('.markdown-section');
-        if (container) {
-          container.querySelectorAll('img').forEach(function (img) {
-            if (!img.complete) {
-              img.addEventListener('load', function () { setTimeout(realign, 0); }, { once: true });
-            }
-          });
-        }
-      });
-    }
-
-    window.$docsify = {
-      name: 'Deepbound Wiki',
-      markdown: {
-        renderer: {
-          text: function (text) {
-            return replaceWikiVars(text);
-          }
-        }
-      },
-      nameLink: '#/',
-      loadSidebar: true,
-      loadNavbar: false,
-      coverpage: false,
-      subMaxLevel: 2,
-      auto2top: true,
-      topMargin: WIKI_SCROLL_OFFSET,
-      alias: {
-        '/.*/_sidebar.md': '/_sidebar.md'
-      },
-      search: {
-        maxAge: 86400000,
-        paths: 'auto',
-        placeholder: 'Search Deepbound Wiki...',
-        noData: 'No results found.',
-        depth: 3
-      },
-      plugins: [wikiEnhancerPlugin]
-    };
-  </script>
-  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/docsify.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js" defer></script>
+  <script src="wiki.js" defer></script>
 </body>
 </html>

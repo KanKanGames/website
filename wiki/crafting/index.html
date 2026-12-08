@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Crafting — Deepbound Wiki | KanKan Studios</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+  <meta name="description" content="Workbench &amp;amp; Inventory UI Stations &amp;amp; Controls Hand Craft C Use Station Right Click Stations Hand, Workbench, Furnace, Alchemy Table Tags Any..." />
+  <link rel="icon" href="../../images/icon.png" />
+  <link rel="canonical" href="https://kankangames.com/wiki/crafting/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KanKan Studios" />
+  <meta property="og:title" content="Crafting — Deepbound Wiki | KanKan Studios" />
+  <meta property="og:description" content="Workbench &amp;amp; Inventory UI Stations &amp;amp; Controls Hand Craft C Use Station Right Click Stations Hand, Workbench, Furnace, Alchemy Table Tags Any..." />
+  <meta property="og:url" content="https://kankangames.com/wiki/crafting/" />
+  <meta property="og:image" content="https://kankangames.com/images/og-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Crafting — Deepbound Wiki | KanKan Studios" />
+  <meta name="twitter:description" content="Workbench &amp;amp; Inventory UI Stations &amp;amp; Controls Hand Craft C Use Station Right Click Stations Hand, Workbench, Furnace, Alchemy Table Tags Any..." />
+  <meta name="twitter:image" content="https://kankangames.com/images/og-cover.jpg" />
+  <link rel="stylesheet" href="../../css/fonts.css" />
+  <link rel="stylesheet" href="../wiki.css" />
+  
+</head>
+<body id="top" data-wiki-root="../">
+  <div class="wiki-utilbar">
+    <div class="wiki-util-left">
+      <a href="../../index.html">&larr; KanKan Studios</a>
+      <span class="wiki-util-sep wiki-util-hide-sm">&bull;</span>
+      <a href="../../deepbound.html" class="wiki-util-hide-sm">Game Page</a>
+      <span class="wiki-util-sep wiki-util-hide-sm">&bull;</span>
+      <a href="../../deepbound.html#updates" class="wiki-util-hide-sm">Patch Notes</a>
+    </div>
+    <div class="wiki-util-right">
+      <span id="wiki-topbar-version" class="wiki-util-ver">Demo v0.1.4</span>
+      <a href="https://discord.com/invite/9TdPZskxCu" target="_blank" rel="noopener noreferrer" class="wiki-util-hide-sm">Discord</a>
+      <a href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer" class="wiki-util-steam">Steam Demo &nearr;</a>
+    </div>
+  </div>
+
+  <header class="wiki-shell-header">
+    <div class="wiki-masthead">
+      <a href="../" class="wiki-masthead-brand">
+        <img src="../../images/deepbound-logo.png" alt="Deepbound" class="wiki-masthead-logo pixel-art" />
+        <span class="wiki-masthead-badge">OFFICIAL WIKI</span>
+      </a>
+      <div id="wiki-banner-search" class="wiki-banner-search">
+        <div class="search">
+          <div class="input-wrap">
+            <input type="search" aria-label="Search Deepbound Wiki" placeholder="Search Deepbound Wiki..." autocomplete="off" />
+            <button type="button" class="clear-button" aria-label="Clear search">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          <div class="results-panel"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wiki-navbar" role="navigation" aria-label="Wiki navigation">
+      <div class="wiki-navbar-left">
+        <button type="button" id="wiki-drawer-btn" class="wiki-drawer-btn" aria-label="Toggle wiki index">&#9776; Index</button>
+        <div class="wiki-nav-tabs">
+          <a href="../"><img src="../_media/sprites/ach-deepbound.png" alt="" class="wiki-sprite" /><span>Main Page</span></a>
+          <a href="../getting-started/"><img src="../_media/sprites/guide-icon.png" alt="" class="wiki-sprite" /><span>Getting Started</span></a>
+          <a href="../mechanics/"><img src="../_media/sprites/torch.png" alt="" class="wiki-sprite" /><span>Mechanics</span></a>
+          <a href="../crafting/" class="is-active"><img src="../_media/sprites/crafting.png" alt="" class="wiki-sprite" /><span>Crafting</span></a>
+          <a href="../items/"><img src="../_media/sprites/inventory.png" alt="" class="wiki-sprite" /><span>Items</span></a>
+        </div>
+      </div>
+      <div class="wiki-nav-quick">
+        <a href="../bosses/dracula/">Bosses</a>
+        <a href="../mechanics/#world-and-biomes">Biomes</a>
+        <a href="../mechanics/#achievements">Achievements</a>
+      </div>
+    </div>
+  </header>
+
+  <div id="wiki-drawer-backdrop" class="wiki-drawer-backdrop"></div>
+  <aside class="sidebar" aria-label="Wiki index">
+    <div class="sidebar-nav">
+      <ul>
+<li><p>Wiki Portal</p><ul>
+<li><a href="../">Main Page</a></li>
+</ul></li>
+<li><p>Guides</p><ul>
+<li><a href="../getting-started/">Getting Started</a></li>
+<li><a href="../getting-started/#controls">Controls &amp; Keybinds</a></li>
+<li><a href="../getting-started/#first-steps-follow-the-guide">14-Step Guide</a></li>
+</ul></li>
+<li><p>World &amp; Gameplay</p><ul>
+<li><a href="../mechanics/">Mechanics Overview</a></li>
+<li><a href="../mechanics/#world-and-biomes">Biomes &amp; Ore Depth</a></li>
+<li><a href="../mechanics/#enemies">Enemies &amp; Drops</a></li>
+<li><a href="../bosses/dracula/">Dracula Boss</a></li>
+<li><a href="../mechanics/#fishing-and-fluids">Fishing &amp; Fluids</a></li>
+<li><a href="../mechanics/#achievements">Achievements</a></li>
+</ul></li>
+<li><p>Crafting &amp; Items</p><ul>
+<li class="active"><a href="../crafting/">Crafting Recipes</a></li>
+<li><a href="../items/">Items Reference</a></li>
+<li><a href="../items/#blocks">Blocks &amp; Walls</a></li>
+<li><a href="../items/#weapons">Weapons &amp; Armor</a></li>
+<li><a href="../items/#accessories">Accessories &amp; Potions</a></li>
+</ul></li>
+<li><p>KanKan Studios</p><ul>
+<li><a href="https://kankangames.com/" target="_blank" rel="noopener noreferrer">← Main Site</a></li>
+<li><a href="https://kankangames.com/deepbound.html" target="_blank" rel="noopener noreferrer">Deepbound Game Page</a></li>
+<li><a href="https://kankangames.com/deepbound.html#updates" target="_blank" rel="noopener noreferrer">Patch Notes</a></li>
+<li><a href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer">Steam Store</a></li>
+</ul></li>
+</ul>
+    </div>
+  </aside>
+
+  <main>
+    <section class="content">
+      <article class="markdown-section">
+        <div class="wiki-breadcrumbs"><a href="../">Deepbound Wiki</a> &rsaquo; <span>Crafting</span></div><h1 id="crafting"><a class="anchor" href="#crafting"><span>Crafting</span></a></h1>
+<div class="wiki-infobox">
+<div class="infobox-title">Crafting Overview</div>
+<div class="infobox-media">
+<img src="../../images/press/screenshot8.webp" alt="Deepbound Workbench UI" class="pixel-art" />
+<div class="infobox-caption">Workbench &amp; Inventory UI</div>
+</div>
+<div class="infobox-section">Stations &amp; Controls</div>
+<div class="infobox-row"><div class="infobox-label">Hand Craft</div><div class="infobox-value"><code>C</code></div></div>
+<div class="infobox-row"><div class="infobox-label">Use Station</div><div class="infobox-value"><code>Right Click</code></div></div>
+<div class="infobox-row"><div class="infobox-label">Stations</div><div class="infobox-value">Hand, Workbench, Furnace, Alchemy Table</div></div>
+<div class="infobox-row"><div class="infobox-label">Tags</div><div class="infobox-value">Any Wood, Any Plank, Any Stone, Any Fish</div></div>
+</div>
+
+<p>Most items in Deepbound are made with <strong>recipes</strong>. A recipe consumes specific ingredients at a specific <strong>station</strong> and gives you a new item.</p>
+<blockquote>
+<p>🔒 = Full version only. These recipes do not exist in the demo.</p>
+</blockquote>
+<hr>
+<div class="wiki-toc" role="navigation" aria-label="Table of contents"><div class="wiki-toc-header"><span>Contents</span><button type="button" class="wiki-toc-toggle">[hide]</button></div><ul class="wiki-toc-list"><li><a href="#how-to-craft"><span class="wiki-toc-num">1</span>How to craft</a></li><li><a href="#crafting-stations"><span class="wiki-toc-num">2</span>Crafting stations</a></li><li><a href="#ingredient-tags-any"><span class="wiki-toc-num">3</span>Ingredient tags (&quot;Any ...&quot;)</a></li><li><a href="#recipes"><span class="wiki-toc-num">4</span>Recipes</a></li><li class="toc-sub"><a href="#hand-crafting"><span class="wiki-toc-num">4.1</span>Hand Crafting</a></li><li class="toc-sub"><a href="#workbench"><span class="wiki-toc-num">4.2</span>Workbench</a></li><li class="toc-sub"><a href="#furnace"><span class="wiki-toc-num">4.3</span>Furnace</a></li><li class="toc-sub"><a href="#alchemy-table"><span class="wiki-toc-num">4.4</span>Alchemy Table</a></li><li><a href="#progression-chain"><span class="wiki-toc-num">5</span>Progression chain</a></li><li><a href="#tips"><span class="wiki-toc-num">6</span>Tips</a></li></ul></div>
+<h2 id="how-to-craft"><a class="anchor" href="#how-to-craft"><span>How to craft</span></a></h2>
+<ol>
+<li><strong>Hand crafting:</strong> press <code>C</code> to open the crafting panel. Recipes that don&#39;t need a station appear here.</li>
+<li><strong>Station crafting:</strong> place a Workbench, Furnace or Alchemy Table in the world and <strong>right-click</strong> it (Secondary Use). The station&#39;s recipe list opens.</li>
+<li>A recipe becomes available when you have the ingredients in your inventory. You can craft several at once by choosing a quantity.</li>
+<li>The result goes into your inventory. <strong>If your inventory is full, the item drops on the ground</strong> and you can pick it up again.</li>
+</ol>
+<hr>
+<h2 id="crafting-stations"><a class="anchor" href="#crafting-stations"><span>Crafting stations</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>Station</th>
+<th>How to get it</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="../_media/sprites/ach-easy-crafting.png" alt="" class="wiki-sprite-inline" /><strong>Hand</strong></td>
+<td>Always available</td>
+<td>Planks, Workbench, Torches</td>
+</tr>
+<tr>
+<td><img src="../_media/sprites/crafting.png" alt="" class="wiki-sprite-inline" /><strong>Workbench</strong></td>
+<td>Hand-craft: 4× Any Plank</td>
+<td>Tools, weapons, armor, furniture, ammo, other stations</td>
+</tr>
+<tr>
+<td><img src="../_media/sprites/torch.png" alt="" class="wiki-sprite-inline" /><strong>Furnace</strong></td>
+<td>Workbench: 6× Any Plank + 10× Any Stone</td>
+<td>Smelting ore, refining stone</td>
+</tr>
+<tr>
+<td><img src="../_media/sprites/summon.png" alt="" class="wiki-sprite-inline" /><strong>Alchemy Table</strong></td>
+<td>Workbench: 5× Diamond + 10× Any Stone + 6× Any Plank</td>
+<td>Potions, Blood Compass, Dracula Pendant</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="ingredient-tags-any"><a class="anchor" href="#ingredient-tags-any"><span>Ingredient tags (&quot;Any ...&quot;)</span></a></h2>
+<p>Some recipes ask for a <strong>tag</strong> instead of a specific item. Any item that carries that tag can be used.</p>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Accepted items (Demo + Full)</th>
+<th>Full version only 🔒</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Any Wood</strong></td>
+<td>Wood</td>
+<td>Mesquite Wood, Glacierore Wood, Charred Wood</td>
+</tr>
+<tr>
+<td><strong>Any Plank</strong></td>
+<td>Plank</td>
+<td>Mesquite Plank, Glacierore Plank</td>
+</tr>
+<tr>
+<td><strong>Any Stone</strong></td>
+<td>Stone</td>
+<td>Stone Sand, Stone Snow</td>
+</tr>
+<tr>
+<td><strong>Any Fish</strong></td>
+<td>Minnow, River Bass, Golden Carp, Cave Blindfish, Glowfin</td>
+<td>Frost Trout, Sand Eel, Abyss Angler, Magma Koi</td>
+</tr>
+</tbody></table>
+<p>Example: a recipe that needs <code>10× Any Stone</code> accepts, for instance, 4 Stone + 6 Stone Sand.</p>
+<hr>
+<h2 id="recipes"><a class="anchor" href="#recipes"><span>Recipes</span></a></h2>
+<h3 id="hand-crafting"><a class="anchor" href="#hand-crafting"><span>Hand Crafting</span></a></h3>
+<p>Press <code>C</code> anytime to hand-craft these essentials:</p>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Ingredients</th>
+<th>Available in</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>4× Plank</strong></td>
+<td>1× Wood</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>1× Workbench</strong></td>
+<td>4× Any Plank</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>10× Torch</strong></td>
+<td>1× Any Plank + 1× Coal</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>4× Glacierore Plank</strong></td>
+<td>1× Glacierore Wood</td>
+<td>Full version only</td>
+</tr>
+<tr>
+<td><strong>4× Mesquite Plank</strong></td>
+<td>1× Mesquite Wood</td>
+<td>Full version only</td>
+</tr>
+</tbody></table>
+<h3 id="workbench"><a class="anchor" href="#workbench"><span>Workbench</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Ingredients</th>
+<th>Available in</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1× Furnace</strong></td>
+<td>6× Any Plank + 10× Any Stone</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>4× Wood Wall</strong></td>
+<td>1× Plank</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>1× Stone Wall</strong></td>
+<td>1× Stone</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>1× Stone Brick Wall</strong></td>
+<td>1× Smooth Stone</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>3× Wood Ladder</strong></td>
+<td>7× Any Plank</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>1× Bucket</strong></td>
+<td>3× Iron Ingot</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>1× Wooden Fishing Rod</strong></td>
+<td>8× Any Plank + 3× Slime Gel</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>1× Iron Fishing Rod</strong></td>
+<td>6× Iron Ingot + 3× Slime Gel</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>1× Chest</strong></td>
+<td>8× Any Plank</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>1× Bed</strong></td>
+<td>8× Any Plank + 6× Phoenix Feather</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>1× Dart Launcher</strong></td>
+<td>10× Any Plank + 5× Any Stone</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>3× Dart</strong></td>
+<td>1× Any Plank + 1× Any Stone</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>1× Wooden Sword</strong></td>
+<td>4× Any Wood + 10× Any Plank</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>1× Wooden Pickaxe</strong></td>
+<td>2× Any Wood + 5× Any Plank</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>1× Stone Sword</strong></td>
+<td>10× Any Stone + 10× Any Plank</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>1× Stone Pickaxe</strong></td>
+<td>5× Any Stone + 10× Any Plank</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>1× Iron Sword</strong></td>
+<td>10× Iron Ingot + 10× Any Plank</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>1× Iron Pickaxe</strong></td>
+<td>5× Iron Ingot + 10× Any Plank</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>1× Iron Chisel</strong></td>
+<td>2× Iron Ingot + 5× Any Plank</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>1× Iron Helmet</strong></td>
+<td>10× Iron Ingot</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>1× Iron Chestplate</strong></td>
+<td>20× Iron Ingot</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>1× Iron Pants</strong></td>
+<td>15× Iron Ingot</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>10× Arrow</strong></td>
+<td>1× Any Plank + 1× Any Stone + 1× Phoenix Feather</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>1× Gold Sword</strong></td>
+<td>10× Gold Ingot + 10× Any Plank</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>1× Gold Pickaxe</strong></td>
+<td>5× Gold Ingot + 10× Any Plank</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>1× Gold Helmet</strong></td>
+<td>10× Gold Ingot</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>1× Gold Chestplate</strong></td>
+<td>20× Gold Ingot</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>1× Gold Pants</strong></td>
+<td>15× Gold Ingot</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>1× Diamond Sword</strong></td>
+<td>10× Diamond + 10× Any Plank</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>1× Diamond Pickaxe</strong></td>
+<td>5× Diamond + 10× Any Plank</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>1× Diamond Helmet</strong></td>
+<td>10× Diamond</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>1× Diamond Chestplate</strong></td>
+<td>20× Diamond</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>1× Diamond Pants</strong></td>
+<td>15× Diamond</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>1× Alchemy Table</strong></td>
+<td>5× Diamond + 10× Any Stone + 6× Any Plank</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>4× Glacierore Wood Wall</strong></td>
+<td>1× Glacierore Plank</td>
+<td>Full version only</td>
+</tr>
+<tr>
+<td><strong>4× Mesquite Wood Wall</strong></td>
+<td>1× Mesquite Plank</td>
+<td>Full version only</td>
+</tr>
+</tbody></table>
+<h3 id="furnace"><a class="anchor" href="#furnace"><span>Furnace</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Ingredients</th>
+<th>Available in</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>10× Smooth Stone</strong></td>
+<td>10× Any Stone + 1× Coal</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>2× Iron Ingot</strong></td>
+<td>2× Iron (Raw) + 1× Coal</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>2× Gold Ingot</strong></td>
+<td>2× Gold (Raw) + 1× Coal</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>1× Cooked Fish</strong></td>
+<td>1× Any Fish</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>2× Bottle</strong></td>
+<td>1× Sand</td>
+<td>Full version only</td>
+</tr>
+</tbody></table>
+<h3 id="alchemy-table"><a class="anchor" href="#alchemy-table"><span>Alchemy Table</span></a></h3>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Ingredients</th>
+<th>Available in</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>5× Healing Potion</strong></td>
+<td>5× Bottle + 25× Slime Gel + 1× Phoenix Meat</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>1× Dracula Pendant</strong></td>
+<td>1× Dracula Pendant Fragment + 3× Bat Wing + 2× Gold Ingot + 1× Diamond</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>1× Blood Compass</strong></td>
+<td>5× Bat Wing + 5× Iron Ingot + 5× Gold Ingot + 1× Diamond</td>
+<td>Demo + Full</td>
+</tr>
+<tr>
+<td><strong>1× Speed Potion</strong></td>
+<td>1× Bottle + 10× Phoenix Elder Feather + 5× Boar Tooth</td>
+<td>Full version only</td>
+</tr>
+<tr>
+<td><strong>1× Jump Boost Potion</strong></td>
+<td>1× Bottle + 25× Slime Gel + 5× Cactus Fiber</td>
+<td>Full version only</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="progression-chain"><a class="anchor" href="#progression-chain"><span>Progression chain</span></a></h2>
+<pre><code class="language-text">Chop tree ──► Wood ──(Hand)──► Plank ──(Hand)──► Workbench
+                                                    │
+        ┌───────────────────────────────────────────┤
+        ▼                      ▼                    ▼
+  Wood / Stone Pickaxe   Furnace (Plank+Stone)   Chest, Bed, Ladder, Walls...
+        │                      │
+        ▼                      ▼
+  Coal, Iron Ore ──► Iron Ingot ──► Iron Pickaxe / Sword / Armor
+        │
+        ▼
+  Gold Ore (Iron Pickaxe) ──► Gold Ingot ──► Gold set
+        │
+        ▼
+  Diamond (Gold Pickaxe) ──► Diamond set + Alchemy Table ──► Dracula Pendant
+</code></pre>
+<hr>
+<h2 id="tips"><a class="anchor" href="#tips"><span>Tips</span></a></h2>
+<ul>
+<li>The Stone → Smooth Stone recipe and the ore smelting recipes at the Furnace each use <strong>1× Coal</strong>. Stock up on Coal first.</li>
+<li>One Torch craft gives <strong>10 torches</strong> (1× Any Plank + 1× Coal).</li>
+<li>The Arrow recipe needs 1× Phoenix Feather and makes 10 arrows. Phoenix Feathers drop from Phoenixes, which appear at night. The Dart recipe doesn&#39;t need a feather.</li>
+<li>To craft the Dracula Pendant you must find a Pendant Fragment in <strong>underground chests</strong> (see <a href="../mechanics/">Mechanics</a>).</li>
+<li>The full version adds late-game recipes 🔒 for <strong>Cobalt</strong> and <strong>Iridium</strong> gear, <strong>Daggers</strong>, <strong>Guns &amp; Bullets</strong>, <strong>Magic Staves</strong>, <strong>Summon items</strong>, and <strong>Boss summon artifacts</strong> (<em>Spore Heart</em>, <em>Frozen Heart</em>, <em>Ancient Mainspring</em>, <em>Molten Core</em>).</li>
+</ul>
+
+<div class="wiki-navbox"><div class="wiki-navbox-header"><span>Deepbound Wiki Navigation</span><a href="#top">Top &uarr;</a></div><div class="wiki-navbox-row"><div class="wiki-navbox-label">Guides</div><div class="wiki-navbox-links"><a href="../">Main Page</a><a href="../getting-started/">Getting Started</a><a href="../getting-started/#controls">Controls</a><a href="../getting-started/#first-steps-follow-the-guide">14-Step Guide</a></div></div><div class="wiki-navbox-row"><div class="wiki-navbox-label">World &amp; Combat</div><div class="wiki-navbox-links"><a href="../mechanics/">Mechanics</a><a href="../mechanics/#world-and-biomes">Biomes &amp; Ores</a><a href="../mechanics/#enemies">Enemies &amp; Drops</a><a href="../bosses/dracula/">Dracula &amp; Bosses</a><a href="../mechanics/#fishing-and-fluids">Fishing &amp; Fluids</a><a href="../mechanics/#achievements">Achievements</a></div></div><div class="wiki-navbox-row"><div class="wiki-navbox-label">Crafting &amp; Items</div><div class="wiki-navbox-links"><a href="../crafting/">All Recipes</a><a href="../items/">Items Reference</a><a href="../items/#weapons">Weapons &amp; Armor</a><a href="../items/#accessories">Accessories &amp; Potions</a></div></div><div class="wiki-navbox-row"><div class="wiki-navbox-label">KanKan Studios</div><div class="wiki-navbox-links"><a href="../../deepbound.html">Game Page</a><a href="../../deepbound.html#updates">Patch Notes</a><a href="../../index.html">Studio Home</a><a href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer">Steam Demo</a></div></div></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="../wiki.js" defer></script>
+</body>
+</html>
