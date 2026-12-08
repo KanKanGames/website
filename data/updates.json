@@ -1,0 +1,116 @@
+{
+  "game": "Deepbound",
+  "latestVersion": "0.1.4",
+  "entries": [
+    {
+      "version": "0.1.4",
+      "date": "2026-09-29",
+      "displayDate": "Sep 29, 2026",
+      "title": "Demo Update — Lighting, Caves & New HUD",
+      "subtitle": "Tile-based lighting, cave entrances, tree felling, and a new status panel",
+      "highlights": [
+        "New tile-based lighting system: caves are truly dark while torches, furnaces, and players light the way",
+        "Natural cave entrances and underground backdrops added to world generation",
+        "Chopping a tree's trunk now fells the whole tree above it, and trees no longer block movement",
+        "Status panel under the minimap with day/time, depth, Guide tracker, plus Shift-click armor swapping"
+      ],
+      "changes": [
+        "Added a new tile-based lighting system: caves are now truly dark, and torches, furnaces and players light up their surroundings",
+        "Day and night now affect the surface lighting",
+        "Added natural backdrops behind underground areas (dirt, sand or snow near the surface, stone deeper down)",
+        "Added cave entrances to world generation",
+        "Breaking a tree's trunk now fells the whole tree above it; trees no longer block movement",
+        "Added a status panel under the minimap showing the day and time, your depth and your current Guide task (click it to open the Guide)",
+        "Added a pickup feed in the bottom-left corner showing collected items",
+        "Added a warning when you try to break an unbreakable block or a block that needs a better pickaxe",
+        "Armor and accessories can now be equipped directly with Shift-click; equipped armor is swapped automatically",
+        "Pickaxes now deal melee damage, and you can hit enemies with your bare hands",
+        "Improved hit flash and blood particle effects, and added a new visual for draining auras",
+        "Pillows are now thrown in an arc and enemies aim them accordingly",
+        "Fixed an error when dealing damage to targets without armor",
+        "Performance and stability improvements"
+      ]
+    },
+    {
+      "version": "0.1.3",
+      "date": "2026-09-22",
+      "displayDate": "Sep 22, 2026",
+      "title": "Demo Update — Guide & Wiki Improvements",
+      "subtitle": "New wall recipes, wiki links in the Guide, and small fixes",
+      "highlights": [
+        "Added crafting recipes for stone wall and stone brick wall",
+        "Added an \"Open Wiki\" button to the settings menu and a wiki link inside the Guide",
+        "Updated alchemy table recipe requirements and Mine Stone guide stage"
+      ],
+      "changes": [
+        "Added crafting recipes for stone wall and stone brick wall",
+        "Updated the alchemy table crafting recipe's resource requirements",
+        "Added smooth stone as a locked material for the Mine Stone guide stage",
+        "Added an \"Open Wiki\" button to the settings menu",
+        "Added a wiki link to the tree chopping guide stage description",
+        "Updated the tree chopping stage description to mention defeating Dracula as the goal"
+      ]
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-09-15",
+      "displayDate": "Sep 15, 2026",
+      "title": "Demo Update — New HUD, Crafting Tools & Tutorial",
+      "subtitle": "Buff timers, armor & accessory HUD, a new controls tutorial, and multiplayer fixes",
+      "highlights": [
+        "Added an in-game Patch Notes panel, New Controls tutorial, and hotkey-accessible Guide",
+        "Added Buff Timer HUD, equipped armor & accessory slots, and player indicator toggle",
+        "Added crafting quantity selector, recipe filters, trash slot, and Blood Compass alchemy recipe",
+        "Fixed multiplayer item pickup duplication/rejection and player name syncing"
+      ],
+      "changes": [
+        "Added a Patch Notes panel so you can check what's new right from the game",
+        "Added a New Controls tutorial to help new players get up to speed",
+        "Added an in-game Guide, accessible with its own hotkey",
+        "Added a Buff Timer HUD showing remaining time on active potion buffs and your healing cooldown",
+        "Added HUD elements showing your equipped armor and accessories",
+        "Added a Player Indicator setting to make other players easier to spot",
+        "Added key binding conflict detection with an on-screen warning",
+        "Added the ability to throw items from your inventory",
+        "Added a trash slot to the inventory for quickly discarding items",
+        "Added a crafting quantity selector and recipe availability filters to the crafting menu",
+        "Added a new cave pocket structure with guaranteed Dracula Fragment chest loot, and rebalanced structure spawn rates across biomes",
+        "Added a Blood Compass alchemy recipe and rebalanced the Dracula fight",
+        "Added sound effects for button hover and press interactions",
+        "Improved floating damage and healing text visuals",
+        "Improved break block interaction to better detect your currently held target",
+        "Fixed player names sometimes not showing or updating correctly when a player joins",
+        "Fixed item pickup issues that could occasionally reject or duplicate items in multiplayer"
+      ]
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-09-08",
+      "displayDate": "Sep 8, 2026",
+      "title": "Demo Update — Bug Fixes & Improvements",
+      "subtitle": "Guaranteed loot, fixed visuals, and smoother multiplayer",
+      "highlights": [
+        "Added cave pocket structures with a guaranteed Dracula Pendant Fragment chest",
+        "Summon items are no longer consumed in the demo so you can retry Dracula freely",
+        "Minimap pan/zoom improvements, entity tracking, FPS & ping HUD, and keybind hotbar labels",
+        "Auto-detects system language on first launch and checks save compatibility"
+      ],
+      "changes": [
+        "Added new cave pocket structures with a guaranteed Dracula Pendant Fragment chest — no more relying purely on luck",
+        "Fixed crafting slot tooltip positioning",
+        "Fixed a visual bug where the chestplate was drawn on helmets",
+        "Summon items no longer get consumed in the demo, so you can retry the Dracula fight freely",
+        "Balanced structure placement across biomes",
+        "Added detection for corrupted or incompatible save files",
+        "Fixed an issue where mismatched builds (demo/full game) could attempt to connect to each other",
+        "Language now auto-detects based on your system settings on first launch",
+        "Minimap improvements: better pan/zoom, entity tracking, and faster chunk discovery",
+        "Added FPS and ping display to the HUD",
+        "Balanced enemy spawn rates and conditions",
+        "Added tooltips to the world creation screen",
+        "Added keybind labels to hotbar slots",
+        "Increased scroll sensitivity"
+      ]
+    }
+  ]
+}

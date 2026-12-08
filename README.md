@@ -16,7 +16,8 @@ Portfolio and studio website for **KanKan Studios** — a performance-first game
 ```bash
 git clone https://github.com/Tikky1/KanKanGames-Website.git
 cd KanKanGames-Website
-# Open index.html in your browser — no build step needed
+# Serve locally (fetch() calls don't work from file://), e.g.:
+npx serve .
 ```
 
 ### 2. Email contact form (EmailJS)
@@ -74,7 +75,13 @@ All external links are stored in one file: `data/links.json`. Edit it and push �
 }
 ```
 
-The site fetches this on page load. Empty strings (`""`) leave the link as `#`. When `projects.deepbound.steam` is filled, the "Coming Soon" badge on the Deepbound card is automatically removed.
+After editing `links.json` or anything in `partials/`, run:
+
+```bash
+node scripts/build-partials.mjs
+```
+
+This bakes the navbar/footer into every page (between `<!-- @partial ... -->` / `<!-- @end ... -->` markers — don't hand-edit inside them) and writes the `links.json` URLs into every `data-link` href. The site still fetches `links.json` on page load as a fallback. Empty strings (`""`) leave the link as `#`. When `projects.deepbound.steam` is filled, the "Coming Soon" badge on the Deepbound card is automatically removed.
 
 ### 4. Deepbound version
 

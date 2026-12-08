@@ -4,8 +4,6 @@ This page explains how the game works: character stats, block breaking, combat, 
 
 > 🔒 = Full version only.
 
-**Contents:** [Character](mechanics.md?id=character) · [Inventory and equipment](mechanics.md?id=inventory-and-equipment) · [Block breaking](mechanics.md?id=block-breaking) · [Combat](mechanics.md?id=combat) · [Time and day cycle](mechanics.md?id=time-and-day-cycle) · [World and biomes](mechanics.md?id=world-and-biomes) · [Enemies](mechanics.md?id=enemies) · [Chests and loot](mechanics.md?id=chests-and-loot) · [Dracula](mechanics.md?id=dracula) · [Death and respawn](mechanics.md?id=death-and-respawn) · [Multiplayer and saving](mechanics.md?id=multiplayer-and-saving) · [Achievements](mechanics.md?id=achievements)
-
 ---
 
 ## Character
@@ -19,9 +17,11 @@ This page explains how the game works: character stats, block breaking, combat, 
 | Climb speed (ladders) | 5 |
 | Critical hit rate | 10% |
 | Critical damage multiplier | ×1.5 |
-| Base damage | 0 (damage comes from the weapon) |
+| Base damage | Bare-hand hits &amp; pickaxes deal melee damage (`v0.1.4`); weapons deal higher damage |
 | Stamina | 100 |
 | Stamina regeneration | 10 per second (after a 1 s delay) |
+| Mana | 40 base max (`4/s` regen) — used by Magic &amp; Summon weapons 🔒 |
+| Breath | 10 s underwater breath pool |
 | Health regeneration | 3 per second (3.5 s after combat) |
 | Respawn time | 10 s |
 
@@ -46,9 +46,10 @@ Press `Left Shift` to dash quickly in your movement direction.
 
 - Press `1`–`9` to select a hotbar slot; the selected item is the one in your hand.
 - Press `Tab` to open the inventory. You can pick items up with the cursor and move or swap them.
-- Press `T` to **throw** (drop) the item in your hand.
+- Press `T` to **throw** (drop) the item in your hand, or `Ctrl + T` to throw the whole stack.
 - If your inventory is full, picked-up or crafted items drop on the ground.
-- **Shift + Left Click** quickly transfers an item between inventory and a chest/crafting UI.
+- **Shift + Left Click** quickly transfers items between your inventory and a chest/crafting UI, or directly equips/swaps armor and accessories (`v0.1.4`).
+- A **pickup feed** in the bottom-left corner shows recently collected items.
 - The inventory has a **trash slot**. Dropping an item on it replaces whatever was there before — even if it's the same item type, the old stack is discarded and only the new one remains (e.g. drop 10 Wood, then drop 1 Wood: only 1 Wood remains in the trash slot). Items in the trash slot can still be retrieved by dragging them back out.
 ---
 
@@ -109,6 +110,13 @@ If your tool **tier** is lower than the block's required tier, **the block canno
 - Block and wall placement range is **5 blocks**.
 - The **Iron Chisel** breaks walls and reshapes some blocks.
 - Some blocks (Workbench, Furnace, Chest, Bed…) cannot be reshaped.
+- Trying to break an unbreakable block or one above your pickaxe tier shows an on-screen warning.
+
+### Lighting and tree felling
+
+- **Tile-based lighting (`v0.1.4`):** Underground caves are truly dark. Torches, furnaces, and players emit light around them, and day/night affects surface lighting.
+- **Natural cave entrances &amp; backdrops:** Caves have natural openings and dirt/sand/snow/stone backdrops underground.
+- **Tree felling:** Breaking a tree's trunk fells the entire tree above it, and trees do not block movement.
 
 ---
 
@@ -131,8 +139,10 @@ Equipment and accessories raise your defense (e.g. Shield +10). Some attackers c
 
 - A hit target is **knocked back**. There is a short cooldown, so you can't be chain-knocked-back.
 - Being hit interrupts health regeneration (the combat cooldown restarts).
+- Since `v0.1.4`, **pickaxes deal melee damage** and you can hit enemies with your bare hands.
+- The full version adds **4 combat classes** (Melee, Ranged, Magic, and Summon) alongside dedicated accessories and Mana management 🔒.
 
-For weapon damage values see [Items → Weapons](items.md?id=weapons).
+For weapon damage values see [Items → Weapons](/items?id=weapons).
 
 ---
 
@@ -153,7 +163,7 @@ At night **more and more dangerous enemies** spawn on the surface. The backgroun
 |---|---|---|
 | Size | 300 × 200 blocks | 800 × 500 blocks |
 | Surface level | ~85% of world height | ~90% of world height |
-| Biomes | Forest (100%) | Desert (33%), Forest (33%), Snow (34%) |
+| Biomes | Forest (100%) | 7 biomes: Forest, Desert, Snow, Spore Marsh, Ashen Steppe, Crystal Caves, Magma Depths |
 | Cave pockets | 15–20 | 60–70 |
 | Castle Ruins | 1 | 1 |
 
@@ -214,18 +224,18 @@ Percentages are computed from spawn weights (one enemy is picked per spawn).
 
 | Enemy | Health | Contact damage | Behavior |
 |---|---|---|---|
-| **Slime** | 30 | 5 | Hops along; attacks if it notices you within 10 blocks. |
-| **Green Slime** | 40 | 7 | A tougher Slime. |
-| **Yellow Slime** 🔒 | 35 | 6 | Desert; a bit faster than the Slime. |
-| **Orange Slime** 🔒 | 50 | 9 | Desert; slow but hits hard. |
-| **Purple Slime** 🔒 | 45 | 8 | Snow. |
-| **Bat** | 20 | 4 | Flies erratically; 12-block vision. |
-| **Boar** | 80 | 12 | **Charges** when it sees you (0.8 s wind-up, 1.2 s recovery). |
-| **Creature** | 30 | 5 | Throws **Pillows** from range (10 damage), 10-block attack range. |
-| **Phoenix** | 60 | 5 | Hovers above you and **drops eggs** (20 damage). |
-| **Cactus Man** 🔒 | 30 | 13 | Throws cactus spines from range (20 damage). |
-| **Gingerbread Man** 🔒 | 30 | 12 | Throws cookies from range (20 damage). |
-| **Elder Phoenix** 🔒 | 120 | 10 | A stronger Phoenix; its eggs deal 30 damage. |
+| <img src="_media/sprites/slime-blue.png" alt="" class="wiki-sprite-inline" />[**Slime**](/enemies/slime) | 30 | 5 | Hops along; attacks if it notices you within 10 blocks. |
+| <img src="_media/sprites/slime-green.png" alt="" class="wiki-sprite-inline" />[**Green Slime**](/enemies/green_slime) | 40 | 7 | A tougher Slime. |
+| <img src="_media/sprites/slime-yellow.png" alt="" class="wiki-sprite-inline" />[**Yellow Slime**](/enemies/yellow_slime) 🔒 | 35 | 6 | Desert; a bit faster than the Slime. |
+| <img src="_media/sprites/slime-orange.png" alt="" class="wiki-sprite-inline" />[**Orange Slime**](/enemies/orange_slime) 🔒 | 50 | 9 | Desert; slow but hits hard. |
+| <img src="_media/sprites/slime-purple.png" alt="" class="wiki-sprite-inline" />[**Purple Slime**](/enemies/purple_slime) 🔒 | 45 | 8 | Snow. |
+| <img src="_media/sprites/bat.png" alt="" class="wiki-sprite-inline" />[**Bat**](/enemies/bat) | 20 | 4 | Flies erratically; 12-block vision. |
+| <img src="_media/sprites/boar.png" alt="" class="wiki-sprite-inline" />[**Boar**](/enemies/boar) | 80 | 12 | **Charges** when it sees you (0.8 s wind-up, 1.2 s recovery). |
+| <img src="_media/sprites/creature.png" alt="" class="wiki-sprite-inline" />[**Creature**](/enemies/creature) | 30 | 5 | Throws **Pillows** from range (10 damage), 10-block attack range. |
+| <img src="_media/sprites/phoenix.png" alt="" class="wiki-sprite-inline" />[**Phoenix**](/enemies/phoenix) | 60 | 5 | Hovers above you and **drops eggs** (20 damage). |
+| <img src="_media/sprites/cactus-man.png" alt="" class="wiki-sprite-inline" />[**Cactus Man**](/enemies/cactus_man) 🔒 | 30 | 13 | Throws cactus spines from range (20 damage). |
+| <img src="_media/sprites/gingerbread-man.png" alt="" class="wiki-sprite-inline" />[**Gingerbread Man**](/enemies/gingerbread_man) 🔒 | 30 | 12 | Throws cookies from range (20 damage). |
+| <img src="_media/sprites/phoenix-elder.png" alt="" class="wiki-sprite-inline" />[**Elder Phoenix**](/enemies/elder_phoenix) 🔒 | 120 | 10 | A stronger Phoenix; its eggs deal 30 damage. |
 
 ### Enemy drops
 
@@ -286,7 +296,23 @@ Percentages are computed from spawn weights (one enemy is picked per spawn).
 
 ## Dracula
 
-The game's first big boss, and the last step of the Guide.
+<div class="wiki-infobox">
+<div class="infobox-title">Dracula</div>
+<div class="infobox-media">
+<img src="_media/sprites/dracula.png" alt="Dracula sprite" class="pixel-art" style="height:68px;margin-bottom:0.55rem;" />
+<img src="../images/press/screenshot7.webp" alt="Dracula boss fight underground" class="pixel-art" />
+<div class="infobox-caption">Lord of the Night</div>
+</div>
+<div class="infobox-section">Boss Stats</div>
+<div class="infobox-row"><div class="infobox-label">Base HP</div><div class="infobox-value">2,000 (+60% / extra player)</div></div>
+<div class="infobox-row"><div class="infobox-label">Armor</div><div class="infobox-value">8 (Phase 1) / 2 (Phase 2)</div></div>
+<div class="infobox-row"><div class="infobox-label">Damage</div><div class="infobox-value">15</div></div>
+<div class="infobox-row"><div class="infobox-label">Location</div><div class="infobox-value">Castle Ruins</div></div>
+<div class="infobox-row"><div class="infobox-label">Summon</div><div class="infobox-value">Dracula Pendant</div></div>
+<div class="infobox-row"><div class="infobox-label">Drops</div><div class="infobox-value">Heart, Cape, or Teeth</div></div>
+</div>
+
+The game's first big boss, and the last step of the Guide. See also the dedicated [Dracula Boss Page](/bosses/dracula).
 
 ### Summoning
 
@@ -324,6 +350,24 @@ The Pendant is crafted at an Alchemy Table: 1× Pendant Fragment + 3× Bat Wing 
 
 When Dracula dies he drops one of **Heart, Cape or Teeth**. They are currently **not usable in the demo**. In the demo, defeating Dracula opens the **Demo Completed** screen.
 
+### Other bosses 🔒
+
+In the full version, each major biome region has its own boss encounter &amp; side quest:
+
+| Boss | Biome / Region | Summon item &amp; station |
+|---|---|---|
+| **Fungal Mother** *(Queen of the Rot)* | Spore Marsh | Spore Heart at the Spore Shrine |
+| **Rime Wyvern** *(Wings of the White Silence)* | Snow | Frozen Heart at the Frost Altar |
+| **Clockwork Guardian** *(Keeper of the Buried Hour)* | Desert | Ancient Mainspring at the Hourglass Shrine |
+| **Forge Giant** *(Heart of the Deep Forge)* | Magma Depths | Molten Core at the Forge Anvil |
+
+---
+
+## Fishing and fluids
+
+- Craft a **Wooden Fishing Rod** or **Iron Fishing Rod** at a Workbench, cast into water, and use again when the bobber dips. Cook any fish at a **Furnace** to make **Cooked Fish** (restores health).
+- Craft a **Bucket** (3× Iron Ingot) to scoop and pour **Water** or **Lava**. Where lava meets water, **Obsidian** 🔒 forms.
+
 ---
 
 ## Death and respawn
@@ -351,11 +395,12 @@ When Dracula dies he drops one of **Heart, Cape or Teeth**. They are currently *
 
 | Achievement | How to earn it |
 |---|---|
-| **Easy Crafting** | Craft your first item. |
-| **First Blood** | Slay your first enemy. |
-| **Monster Slayer** | Slay every type of enemy. |
-| **Master Miner** | Break 100 blocks. |
-| **Jeweler's Apprentice** | Break a diamond ore. |
-| **Christopher Columbiome** | Visit every type of biome. |
-| **Deepbound** | Visit the deepest area in the world. |
-| **Lord Of The Vampires** | Defeat the Vampire King, Dracula. |
+| <img src="_media/sprites/ach-easy-crafting.png" alt="" class="wiki-sprite-inline" />**Easy Crafting** | Craft your first item. |
+| <img src="_media/sprites/ach-first-blood.png" alt="" class="wiki-sprite-inline" />**First Blood** | Slay your first enemy. |
+| <img src="_media/sprites/ach-monster-slayer.png" alt="" class="wiki-sprite-inline" />**Monster Slayer** | Slay every type of enemy. |
+| <img src="_media/sprites/ach-master-miner.png" alt="" class="wiki-sprite-inline" />**Master Miner** | Break 100 blocks. |
+| <img src="_media/sprites/ach-jewelers-apprentice.png" alt="" class="wiki-sprite-inline" />**Jeweler's Apprentice** | Break a diamond ore. |
+| <img src="_media/sprites/ach-columbiome.png" alt="" class="wiki-sprite-inline" />**Christopher Columbiome** | Visit every type of biome. |
+| <img src="_media/sprites/ach-deepbound.png" alt="" class="wiki-sprite-inline" />**Deepbound** | Visit the deepest area in the world. |
+| <img src="_media/sprites/ach-dracula.png" alt="" class="wiki-sprite-inline" />**Lord Of The Vampires** | Defeat the Vampire King, Dracula. |
+| <img src="_media/sprites/ach-celebiome.png" alt="" class="wiki-sprite-inline" />**Evliya Çelebiome** 🔒 | Visit all seven biomes. |

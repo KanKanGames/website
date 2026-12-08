@@ -227,6 +227,20 @@
   transform: translateX(0);
 }
 
+/* Accessible FAQ accordion */
+.faq-item summary {
+  list-style: none;
+}
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item .faq-chevron {
+  transition: transform 0.2s ease;
+}
+.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+
 /* Accessible keyboard focus ring */
 a:focus-visible,
 button:focus-visible,

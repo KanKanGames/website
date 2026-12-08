@@ -1,6 +1,24 @@
-- [← Back to KanKan Studios](https://kankangames.com/ ":ignore")
-- [Home](/)
-- [Getting Started](getting-started.md)
-- [Mechanics](mechanics.md)
-- [Crafting](crafting.md)
-- [Items](items.md)
+- **Wiki Portal**
+  - [Main Page](/)
+- **Guides**
+  - [Getting Started](/getting-started)
+  - [Controls & Keybinds](/getting-started?id=controls)
+  - [14-Step Guide](/getting-started?id=first-steps-follow-the-guide)
+- **World & Gameplay**
+  - [Mechanics Overview](/mechanics)
+  - [Biomes & Ore Depth](/mechanics?id=world-and-biomes)
+  - [Enemies & Drops](/mechanics?id=enemies)
+  - [Dracula Boss](/bosses/dracula)
+  - [Fishing & Fluids](/mechanics?id=fishing-and-fluids)
+  - [Achievements](/mechanics?id=achievements)
+- **Crafting & Items**
+  - [Crafting Recipes](/crafting)
+  - [Items Reference](/items)
+  - [Blocks & Walls](/items?id=blocks)
+  - [Weapons & Armor](/items?id=weapons)
+  - [Accessories & Potions](/items?id=accessories)
+- **KanKan Studios**
+  - [← Main Site](https://kankangames.com/ ":ignore")
+  - [Deepbound Game Page](https://kankangames.com/deepbound.html ":ignore")
+  - [Patch Notes](https://kankangames.com/deepbound.html#updates ":ignore")
+  - [Steam Store](https://store.steampowered.com/app/4508390/Deepbound/ ":ignore")

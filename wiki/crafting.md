@@ -1,5 +1,18 @@
 # Crafting
 
+<div class="wiki-infobox">
+<div class="infobox-title">Crafting Overview</div>
+<div class="infobox-media">
+<img src="../images/press/screenshot8.webp" alt="Deepbound Workbench UI" class="pixel-art" />
+<div class="infobox-caption">Workbench &amp; Inventory UI</div>
+</div>
+<div class="infobox-section">Stations &amp; Controls</div>
+<div class="infobox-row"><div class="infobox-label">Hand Craft</div><div class="infobox-value"><code>C</code></div></div>
+<div class="infobox-row"><div class="infobox-label">Use Station</div><div class="infobox-value"><code>Right Click</code></div></div>
+<div class="infobox-row"><div class="infobox-label">Stations</div><div class="infobox-value">Hand, Workbench, Furnace, Alchemy Table</div></div>
+<div class="infobox-row"><div class="infobox-label">Tags</div><div class="infobox-value">Any Wood, Any Plank, Any Stone, Any Fish</div></div>
+</div>
+
 Most items in Deepbound are made with **recipes**. A recipe consumes specific ingredients at a specific **station** and gives you a new item.
 
 > 🔒 = Full version only. These recipes do not exist in the demo.
@@ -19,10 +32,10 @@ Most items in Deepbound are made with **recipes**. A recipe consumes specific in
 
 | Station | How to get it | Used for |
 |---|---|---|
-| **Hand** | Always available | Planks, Workbench, Torches |
-| **Workbench** | Hand-craft: 4× Any Plank | Tools, weapons, armor, furniture, ammo, other stations |
-| **Furnace** | Workbench: 6× Any Plank + 10× Any Stone | Smelting ore, refining stone |
-| **Alchemy Table** | Workbench: 5× Diamond + 10× Any Stone + 6× Any Plank | Potions, Blood Compass, Dracula Pendant |
+| <img src="_media/sprites/ach-easy-crafting.png" alt="" class="wiki-sprite-inline" />**Hand** | Always available | Planks, Workbench, Torches |
+| <img src="_media/sprites/crafting.png" alt="" class="wiki-sprite-inline" />**Workbench** | Hand-craft: 4× Any Plank | Tools, weapons, armor, furniture, ammo, other stations |
+| <img src="_media/sprites/torch.png" alt="" class="wiki-sprite-inline" />**Furnace** | Workbench: 6× Any Plank + 10× Any Stone | Smelting ore, refining stone |
+| <img src="_media/sprites/summon.png" alt="" class="wiki-sprite-inline" />**Alchemy Table** | Workbench: 5× Diamond + 10× Any Stone + 6× Any Plank | Potions, Blood Compass, Dracula Pendant |
 
 ---
 
@@ -32,9 +45,10 @@ Some recipes ask for a **tag** instead of a specific item. Any item that carries
 
 | Tag | Accepted items (Demo + Full) | Full version only 🔒 |
 |---|---|---|
-| **Any Wood** | Wood | Mesquite Wood, Glacierore Wood |
+| **Any Wood** | Wood | Mesquite Wood, Glacierore Wood, Charred Wood |
 | **Any Plank** | Plank | Mesquite Plank, Glacierore Plank |
 | **Any Stone** | Stone | Stone Sand, Stone Snow |
+| **Any Fish** | Minnow, River Bass, Golden Carp, Cave Blindfish, Glowfin | Frost Trout, Sand Eel, Abyss Angler, Magma Koi |
 
 Example: a recipe that needs `10× Any Stone` accepts, for instance, 4 Stone + 6 Stone Sand.
 
@@ -42,7 +56,9 @@ Example: a recipe that needs `10× Any Stone` accepts, for instance, 4 Stone + 6
 
 ## Recipes
 
-### Hand Crafting (`C`)
+### Hand Crafting
+
+Press `C` anytime to hand-craft these essentials:
 
 | Result | Ingredients | Available in |
 |---|---|---|
@@ -58,7 +74,12 @@ Example: a recipe that needs `10× Any Stone` accepts, for instance, 4 Stone + 6
 |---|---|---|
 | **1× Furnace** | 6× Any Plank + 10× Any Stone | Demo + Full |
 | **4× Wood Wall** | 1× Plank | Demo + Full |
+| **1× Stone Wall** | 1× Stone | Demo + Full |
+| **1× Stone Brick Wall** | 1× Smooth Stone | Demo + Full |
 | **3× Wood Ladder** | 7× Any Plank | Demo + Full |
+| **1× Bucket** | 3× Iron Ingot | Demo + Full |
+| **1× Wooden Fishing Rod** | 8× Any Plank + 3× Slime Gel | Demo + Full |
+| **1× Iron Fishing Rod** | 6× Iron Ingot + 3× Slime Gel | Demo + Full |
 | **1× Chest** | 8× Any Plank | Demo + Full |
 | **1× Bed** | 8× Any Plank + 6× Phoenix Feather | Demo + Full |
 | **1× Dart Launcher** | 10× Any Plank + 5× Any Stone | Demo + Full |
@@ -84,7 +105,7 @@ Example: a recipe that needs `10× Any Stone` accepts, for instance, 4 Stone + 6
 | **1× Diamond Helmet** | 10× Diamond | Demo + Full |
 | **1× Diamond Chestplate** | 20× Diamond | Demo + Full |
 | **1× Diamond Pants** | 15× Diamond | Demo + Full |
-| **1× Alchemy Table** | 5× Diamond + 10× Stone + 6× Any Plank | Demo + Full |
+| **1× Alchemy Table** | 5× Diamond + 10× Any Stone + 6× Any Plank | Demo + Full |
 | **4× Glacierore Wood Wall** | 1× Glacierore Plank | Full version only |
 | **4× Mesquite Wood Wall** | 1× Mesquite Plank | Full version only |
 
@@ -95,6 +116,7 @@ Example: a recipe that needs `10× Any Stone` accepts, for instance, 4 Stone + 6
 | **10× Smooth Stone** | 10× Any Stone + 1× Coal | Demo + Full |
 | **2× Iron Ingot** | 2× Iron (Raw) + 1× Coal | Demo + Full |
 | **2× Gold Ingot** | 2× Gold (Raw) + 1× Coal | Demo + Full |
+| **1× Cooked Fish** | 1× Any Fish | Demo + Full |
 | **2× Bottle** | 1× Sand | Full version only |
 
 ### Alchemy Table
@@ -135,4 +157,5 @@ Chop tree ──► Wood ──(Hand)──► Plank ──(Hand)──► Workb
 - The Stone → Smooth Stone recipe and the ore smelting recipes at the Furnace each use **1× Coal**. Stock up on Coal first.
 - One Torch craft gives **10 torches** (1× Any Plank + 1× Coal).
 - The Arrow recipe needs 1× Phoenix Feather and makes 10 arrows. Phoenix Feathers drop from Phoenixes, which appear at night. The Dart recipe doesn't need a feather.
-- To craft the Dracula Pendant you must find a Pendant Fragment in **underground chests** (see [Mechanics](mechanics.md)).
+- To craft the Dracula Pendant you must find a Pendant Fragment in **underground chests** (see [Mechanics](/mechanics)).
+- The full version adds late-game recipes 🔒 for **Cobalt** and **Iridium** gear, **Daggers**, **Guns &amp; Bullets**, **Magic Staves**, **Summon items**, and **Boss summon artifacts** (*Spore Heart*, *Frozen Heart*, *Ancient Mainspring*, *Molten Core*).

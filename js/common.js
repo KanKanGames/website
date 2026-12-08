@@ -1,7 +1,9 @@
 /*
   common.js
   ---------
-  - Loads partials/navbar.html and partials/footer.html into their placeholders
+  - Navbar/footer are normally baked into each page by `node scripts/build-partials.mjs`.
+    As a fallback, any page that still has an empty #navbar-placeholder /
+    #footer-placeholder gets partials/navbar.html / footer.html fetched at runtime.
   - Handles navbar scroll state, mobile menu toggle, and active-link highlighting
   - Loads data/links.json and applies it to any [data-link] element site-wide
   - Exposes window.renderFooterSocials(extraLinks) so pages like press.html can
@@ -27,7 +29,7 @@
   // Cleared automatically when the tab is closed; bump PARTIALS_CACHE_VERSION
   // if you edit navbar.html/footer.html and want to force a refresh for
   // users mid-session (not usually needed -- a hard refresh / new tab is enough).
-  var PARTIALS_CACHE_VERSION = 'v4';
+  var PARTIALS_CACHE_VERSION = 'v5';
 
   function loadPartial(placeholderId, url) {
     return new Promise(function (resolve) {
