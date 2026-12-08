@@ -27,7 +27,7 @@
   // Cleared automatically when the tab is closed; bump PARTIALS_CACHE_VERSION
   // if you edit navbar.html/footer.html and want to force a refresh for
   // users mid-session (not usually needed -- a hard refresh / new tab is enough).
-  var PARTIALS_CACHE_VERSION = 'v1';
+  var PARTIALS_CACHE_VERSION = 'v4';
 
   function loadPartial(placeholderId, url) {
     return new Promise(function (resolve) {
@@ -87,20 +87,31 @@
       setSolid(solidFromStart || window.scrollY > 50);
     });
 
+    function closeMobileMenu() {
+      if (!mobileMenu || !menuBtn) return;
+      mobileMenu.classList.add('hidden');
+      menuIcon.classList.remove('hidden');
+      closeIcon.classList.add('hidden');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }
+
     if (menuBtn && mobileMenu) {
       menuBtn.addEventListener('click', function () {
-        mobileMenu.classList.toggle('hidden');
+        var isHidden = mobileMenu.classList.toggle('hidden');
         menuIcon.classList.toggle('hidden');
         closeIcon.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
       });
     }
 
     document.querySelectorAll('.mobile-link').forEach(function (link) {
-      link.addEventListener('click', function () {
-        mobileMenu.classList.add('hidden');
-        menuIcon.classList.remove('hidden');
-        closeIcon.classList.add('hidden');
-      });
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && mobileMenu && !mobileMenu.classList.contains('hidden')) {
+        closeMobileMenu();
+      }
     });
 
     // Active link highlight: <body data-nav-active="press"> etc.
@@ -127,18 +138,26 @@
   var FOOTER_LABELS = { github: 'GitHub', linkedin: 'LinkedIn', twitter: 'Twitter / X', instagram: 'Instagram', youtube: 'YouTube', tiktok: 'TikTok', discord: 'Discord', bluesky: 'Bluesky' };
   var FOOTER_ORDER = ['github', 'linkedin', 'twitter', 'instagram', 'youtube', 'tiktok', 'discord', 'bluesky'];
 
+  // ---- Shared site links fetch (single request per page load) ----
+  var linksPromise = null;
+  function getSiteLinks() {
+    if (!linksPromise) {
+      linksPromise = fetch('data/links.json').then(function (res) { return res.json(); });
+    }
+    return linksPromise;
+  }
+
   function renderFooterSocials(extraLinks) {
     var el = document.getElementById('footer-socials');
     if (!el) return;
-    fetch('data/links.json')
-      .then(function (res) { return res.json(); })
+    getSiteLinks()
       .then(function (siteLinks) {
         var merged = Object.assign({}, (siteLinks && siteLinks.social) || {}, extraLinks || {});
         el.innerHTML = FOOTER_ORDER
           .filter(function (k) { return merged[k]; })
           .map(function (k) {
             return '<a href="' + merged[k] + '" target="_blank" rel="noopener noreferrer" ' +
-              'class="w-9 h-9 rounded-xl bg-secondary border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/30 transition-all" ' +
+              'class="w-9 h-9 rounded-md bg-secondary border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 transition-all" ' +
               'aria-label="' + (FOOTER_LABELS[k] || k) + '">' + (FOOTER_ICONS[k] || '') + '</a>';
           })
           .join('');
@@ -149,8 +168,7 @@
 
   // ---- Site-wide [data-link] resolution (steam url, discord invite, etc.) ----
   function initLinks() {
-    fetch('data/links.json')
-      .then(function (res) { return res.json(); })
+    getSiteLinks()
       .then(function (siteLinks) {
         window.siteLinks = siteLinks;
 
@@ -190,5 +208,5 @@
 
   window.partialsReady = Promise.all([navbarLoaded, footerLoaded]);
 
-  initLinks();
+  window.partialsReady.then(initLinks);
 })();

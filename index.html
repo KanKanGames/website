@@ -4,12 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#faf6f1" />
-  <title>KankanGames | Indie Game Studio</title>
-  <meta name="description" content="KankanGames - Independent game studio. Creators of Deepbound, a 2D sandbox with P2P multiplayer, and Shadow of Roles. Performance-first game development." />
+  <title>KanKan Studios | Indie Game Studio</title>
+  <meta name="description" content="KanKan Studios — Independent game studio crafting Deepbound, a 2D co-op survival sandbox, and Shadow of Roles, a social deduction RPG." />
+  <link rel="icon" type="image/png" href="images/icon.png" />
+  <link rel="apple-touch-icon" href="images/icon.png" />
+  <link rel="canonical" href="https://kankangames.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KanKan Studios" />
+  <meta property="og:title" content="KanKan Studios | Indie Game Studio" />
+  <meta property="og:description" content="KanKan Studios — Independent game studio crafting Deepbound, a 2D co-op survival sandbox, and Shadow of Roles, a social deduction RPG." />
+  <meta property="og:url" content="https://kankangames.com/" />
+  <meta property="og:image" content="https://kankangames.com/images/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KanKan Studios | Indie Game Studio" />
+  <meta name="twitter:description" content="KanKan Studios — Independent game studio crafting Deepbound, a 2D co-op survival sandbox, and Shadow of Roles, a social deduction RPG." />
+  <meta name="twitter:image" content="https://kankangames.com/images/og-cover.jpg" />
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -24,7 +39,8 @@
         extend: {
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
-            mono: ['Space Grotesk', 'monospace'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
             pixel: ['Silkscreen', 'monospace'],
           },
           colors: {
@@ -37,10 +53,15 @@
             secondary: '#f0e6da',
             'secondary-foreground': '#2c1810',
             muted: '#f0e6da',
-            'muted-foreground': '#8c7a6b',
+            'muted-foreground': '#68574b',
             accent: '#c49a6c',
             'accent-foreground': '#2c1810',
             border: '#ddd0c3',
+            torch: '#d97706',
+            'torch-soft': '#f59e0b',
+            cavern: '#1a1310',
+            'cavern-card': '#241b16',
+            'cavern-border': '#3a2b23',
           },
           borderRadius: {
             '2xl': '1rem',
@@ -53,153 +74,156 @@
   <style>
     html { scroll-behavior: smooth; }
     body { background-color: #faf6f1; color: #2c1810; }
-
-    @keyframes fade-up {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes glow-pulse {
-      0%, 100% { opacity: 0.4; }
-      50% { opacity: 1; }
-    }
-    .animate-fade-up { animation: fade-up 0.8s ease-out forwards; }
-    .animate-glow-pulse { animation: glow-pulse 3s ease-in-out infinite; }
-
-    .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
-    .fade-in.visible { opacity: 1; transform: translateY(0); }
-
-    .slide-left { opacity: 0; transform: translateX(-40px); transition: opacity 1s ease-out, transform 1s ease-out; }
-    .slide-left.visible { opacity: 1; transform: translateX(0); }
-
-    .slide-right { opacity: 0; transform: translateX(40px); transition: opacity 1s ease-out, transform 1s ease-out; }
-    .slide-right.visible { opacity: 1; transform: translateX(0); }
-
-    .teknik-not {
-      display: block;
-      margin-top: 12px;
-      font-size: 10px;
-      font-family: 'Space Grotesk', monospace;
-      color: #a89080;
-      letter-spacing: 0.05em;
-    }
   </style>
 </head>
-<body class="font-sans antialiased">
+<body class="font-sans antialiased" data-nav-active="home">
 
   <!-- ==================== NAVBAR (loaded from partials/navbar.html) ==================== -->
   <div id="navbar-placeholder"></div>
 
   <main>
     <!-- ==================== HERO ==================== -->
-    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
-      <!-- Background Image -->
+    <section class="relative min-h-[88vh] flex items-center overflow-hidden pb-16 pt-28 lg:pt-32 lg:pb-24">
+      <!-- Background Pixel Landscape -->
       <div class="absolute inset-0">
-        <img src="images/hero-bg.jpg" alt="" class="w-full h-full object-cover" />
-        <div class="absolute inset-0 bg-background/70"></div>
-        <div class="absolute inset-0 bg-gradient-to-b from-background/50 via-background/20 to-background"></div>
+        <img src="images/hero-bg.webp" alt="" class="w-full h-full object-cover pixel-art" />
+        <div class="absolute inset-0 bg-background/80 lg:bg-gradient-to-r lg:from-background/95 lg:via-background/82 lg:to-background/35"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-background/40 via-transparent to-background"></div>
       </div>
 
-      <!-- Grid Pattern -->
-      <div class="absolute inset-0 opacity-[0.04]" style="background-image: linear-gradient(#c49a6c 1px, transparent 1px), linear-gradient(90deg, #c49a6c 1px, transparent 1px); background-size: 60px 60px;"></div>
+      <!-- Subtle Pixel Grid Pattern -->
+      <div class="absolute inset-0 opacity-[0.04]" style="background-image: linear-gradient(#8b5e3c 1px, transparent 1px), linear-gradient(90deg, #8b5e3c 1px, transparent 1px); background-size: 48px 48px;"></div>
 
-      <!-- Content -->
-      <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
-        <div id="hero-content">
-          <p class="font-mono text-primary text-sm tracking-[0.3em] uppercase mb-6 fade-in">Performance-First Game Development</p>
+      <!-- Split Hero Content -->
+      <div class="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-8">
+        <div id="hero-content" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
-          <h1 class="font-pixel text-4xl md:text-6xl lg:text-7xl font-bold leading-[1.15] tracking-tight text-foreground fade-in" style="transition-delay: 200ms;">
-            DEEP<span class="text-primary">BOUND</span>
-          </h1>
+          <!-- Left Column: Pitch & CTAs -->
+          <div class="lg:col-span-6 text-center lg:text-left">
+            <p class="inline-flex items-center gap-2 font-mono text-primary text-xs sm:text-sm tracking-[0.22em] uppercase mb-5 fade-in">
+              <span class="w-2 h-2 bg-torch inline-block" aria-hidden="true"></span>
+              Indie Game Studio &middot; Free Demo Live on Steam
+            </p>
 
-          <p class="mt-4 font-mono text-lg md:text-xl text-muted-foreground fade-in" style="transition-delay: 300ms;">
-            A 2D Modular Sandbox Engine & Game
-          </p>
+            <h1 class="font-pixel text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight text-foreground fade-in" style="transition-delay: 60ms;">
+              DEEP<span class="text-primary">BOUND</span>
+            </h1>
 
-          <div class="mt-8 flex flex-wrap items-center justify-center gap-3 fade-in" style="transition-delay: 400ms;">
-            <span class="inline-flex items-center px-4 py-2 rounded-full border border-border bg-card/80 backdrop-blur-sm text-xs font-mono text-foreground shadow-sm">No lag. No stutters.</span>
-            <span class="inline-flex items-center px-4 py-2 rounded-full border border-border bg-card/80 backdrop-blur-sm text-xs font-mono text-foreground shadow-sm">P2P Multiplayer</span>
-            <span class="inline-flex items-center px-4 py-2 rounded-full border border-border bg-card/80 backdrop-blur-sm text-xs font-mono text-foreground shadow-sm">Different Biomes</span>
+            <p class="mt-3 font-display text-lg md:text-xl font-semibold text-foreground/90 fade-in" style="transition-delay: 110ms;">
+              Dig Deep. Build Your Base. Survive Together.
+            </p>
+
+            <p class="mt-4 text-base text-muted-foreground max-w-xl mx-auto lg:mx-0 leading-relaxed fade-in" style="transition-delay: 160ms;">
+              Carve through procedurally generated worlds, craft gear at your workbench, and face dark underground bosses like Dracula — solo or with up to 4 friends in seamless online co-op.
+            </p>
+
+            <div class="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-2 fade-in" style="transition-delay: 200ms;">
+              <span class="tag-pixel">1–4 Player Co-op</span>
+              <span class="tag-pixel">Procedural Biomes</span>
+              <span class="tag-pixel">Boss Fights &amp; Crafting</span>
+            </div>
+
+            <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 fade-in" style="transition-delay: 240ms;">
+              <a data-link="projects.deepbound.steam" href="#" target="_blank" rel="noopener noreferrer" class="btn-pixel group relative inline-flex items-center justify-center gap-2.5 bg-primary text-primary-foreground px-7 py-3.5 font-display text-sm font-semibold tracking-wider hover:bg-primary/90 overflow-hidden w-full sm:w-auto">
+                <span class="absolute inset-0 bg-accent/10 animate-glow-pulse"></span>
+                <svg class="relative h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                <span class="relative">Play the Demo</span>
+              </a>
+              <a data-link="social.discord" href="#" target="_blank" rel="noopener noreferrer" class="btn-pixel-secondary inline-flex items-center justify-center gap-2.5 bg-card/90 text-foreground px-7 py-3.5 font-display text-sm font-semibold tracking-wider w-full sm:w-auto">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.015.043.03.056a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                Join Discord
+              </a>
+            </div>
+
+            <a data-link="projects.deepbound.steam" href="#" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-primary transition-colors fade-in" style="transition-delay: 280ms;">
+              Not ready to play? Wishlist on Steam instead &rarr;
+            </a>
           </div>
 
-          <p class="mt-8 text-base md:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed fade-in" style="transition-delay: 500ms;">
-            Dig, build, survive — and bring your friends. Deepbound is a 2D sandbox built for those who want to go deeper.
-          </p>
+          <!-- Right Column: Framed Interactive Gameplay Preview -->
+          <div class="lg:col-span-6 fade-in" style="transition-delay: 140ms;">
+            <div class="panel-pixel bg-cavern p-2.5 text-[#f5ede4]">
+              <!-- Frame Top Bar -->
+              <div class="flex items-center justify-between px-2 pb-2 border-b border-cavern-border mb-2.5">
+                <div class="flex items-center gap-1.5" aria-hidden="true">
+                  <span class="w-2.5 h-2.5 bg-[#ef4444]/80 inline-block"></span>
+                  <span class="w-2.5 h-2.5 bg-torch-soft/80 inline-block"></span>
+                  <span class="w-2.5 h-2.5 bg-[#22c55e]/80 inline-block"></span>
+                </div>
+                <span class="font-mono text-[11px] uppercase tracking-widest text-torch-soft font-semibold">Deepbound &mdash; Live Demo</span>
+              </div>
 
-          <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 fade-in" style="transition-delay: 700ms;">
-            <a data-link="projects.deepbound.steam" href="#" target="_blank" rel="noopener noreferrer" class="btn-pixel group relative inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-3.5 font-mono text-sm font-semibold tracking-wider hover:bg-primary/90 transition-colors overflow-hidden">
-              <span class="absolute inset-0 bg-accent/10 animate-glow-pulse rounded-xl"></span>
-              <svg class="relative h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-              <span class="relative">Play the Demo</span>
-            </a>
-            <a data-link="social.discord" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-border bg-card/80 text-foreground px-8 py-3.5 rounded-xl font-mono text-sm font-semibold tracking-wider hover:border-primary/40 hover:text-primary transition-colors shadow-sm">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.015.043.03.056a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
-              Join Discord
-            </a>
-            <a href="#projects" class="inline-flex items-center gap-2 border border-border bg-card/80 text-foreground px-8 py-3.5 rounded-xl font-mono text-sm font-semibold tracking-wider hover:border-primary/40 hover:text-primary transition-colors shadow-sm">
-              View Projects
-            </a>
+              <!-- Preview Viewport -->
+              <button type="button" id="hero-preview-btn" class="group relative block w-full aspect-video overflow-hidden rounded-[4px] border border-cavern-border bg-black cursor-pointer text-left" title="Click to enlarge screenshot">
+                <img id="hero-preview-img" src="images/press/screenshot2.webp" alt="Deepbound castle base building" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-[1.03]" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+                <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2">
+                  <span id="hero-preview-caption" class="font-mono text-xs text-white font-medium">Base Building &mdash; Castle &amp; Crafting</span>
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-white/80 bg-black/60 border border-white/20 px-2 py-0.5 rounded-[3px]">Click to zoom</span>
+                </div>
+              </button>
+
+              <!-- 4 Pixel Scene Switcher Tabs -->
+              <div id="hero-preview-tabs" class="mt-2.5 grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                <button type="button" data-hero-tab="0" class="hero-tab px-2.5 py-2 rounded-[4px] border border-torch-soft bg-cavern-card text-white font-mono text-[11px] font-semibold transition-colors cursor-pointer">Base Building</button>
+                <button type="button" data-hero-tab="2" class="hero-tab px-2.5 py-2 rounded-[4px] border border-cavern-border bg-cavern text-[#c7b6a5] hover:text-white hover:border-primary font-mono text-[11px] font-medium transition-colors cursor-pointer">Biomes &amp; Combat</button>
+                <button type="button" data-hero-tab="1" class="hero-tab px-2.5 py-2 rounded-[4px] border border-cavern-border bg-cavern text-[#c7b6a5] hover:text-white hover:border-primary font-mono text-[11px] font-medium transition-colors cursor-pointer">Cave Co-op</button>
+                <button type="button" data-hero-tab="3" class="hero-tab px-2.5 py-2 rounded-[4px] border border-cavern-border bg-cavern text-[#c7b6a5] hover:text-white hover:border-primary font-mono text-[11px] font-medium transition-colors cursor-pointer">Dracula Boss</button>
+              </div>
+            </div>
           </div>
-          <a data-link="projects.deepbound.steam" href="#" target="_blank" rel="noopener noreferrer" class="mt-4 inline-block text-xs font-mono text-muted-foreground hover:text-primary transition-colors fade-in" style="transition-delay: 800ms;">
-            Not ready to play? Wishlist on Steam instead
-          </a>
+
         </div>
       </div>
 
-      <!-- Scroll Indicator -->
-      <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
-        <svg class="h-6 w-6 text-muted-foreground" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
-      </div>
+      <!-- Stepped Pixel Terrain Divider -->
+      <svg class="absolute bottom-0 left-0 w-full h-6 text-background pointer-events-none" viewBox="0 0 1200 24" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">
+        <path fill="currentColor" d="M0,24 L0,16 L120,16 L120,8 L220,8 L220,16 L360,16 L360,12 L480,12 L480,20 L620,20 L620,8 L740,8 L740,16 L900,16 L900,10 L1040,10 L1040,16 L1200,16 L1200,24 Z" />
+      </svg>
     </section>
 
     <!-- ==================== PROJECTS ==================== -->
-    <section id="projects" class="relative py-24 lg:py-32">
+    <section id="projects" class="relative py-20 lg:py-28">
       <div class="mx-auto max-w-7xl px-6 lg:px-8">
         <!-- Section Header -->
-        <div class="text-center mb-16">
-          <p class="font-mono text-primary text-sm tracking-[0.3em] uppercase mb-4">Portfolio</p>
+        <div class="text-center mb-14">
+          <p class="font-mono text-primary text-xs tracking-[0.28em] uppercase mb-3">Portfolio</p>
           <h2 class="font-pixel text-3xl md:text-4xl lg:text-5xl font-bold text-foreground">PROJECTS</h2>
-          <p class="mt-4 text-muted-foreground max-w-xl mx-auto leading-relaxed">Crafted with performance in mind, every project is built to push technical boundaries.</p>
+          <p class="mt-4 text-muted-foreground max-w-xl mx-auto leading-relaxed">Handcrafted worlds made to explore, build, and play with friends.</p>
         </div>
 
         <!-- Project 1: Deepbound -->
         <div id="deepbound" class="mb-8 fade-in">
-          <div class="group relative overflow-hidden rounded-2xl border border-border bg-card shadow-sm hover:shadow-md transition-shadow">
+          <div class="panel-pixel group relative overflow-hidden bg-card">
             <div class="grid grid-cols-1 lg:grid-cols-2">
-              <div class="relative aspect-[16/10] lg:aspect-auto overflow-hidden">
-                <img src="images/deepbound.jpg" alt="Deepbound Engine & Game" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                <div class="absolute inset-0 bg-gradient-to-r from-transparent to-card/30 lg:from-transparent lg:to-card"></div>
-              </div>
-              <div class="p-8 lg:p-12 flex flex-col justify-center">
-                <div class="flex items-center gap-3 mb-4">
-                  <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-semibold bg-primary/10 text-primary border border-primary/20">Featured</span>
-                  <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-semibold bg-secondary text-secondary-foreground border border-border">Demo Available</span>
+              <button type="button" data-home-lb="6" class="group/img relative block w-full h-full aspect-[16/10] lg:aspect-auto overflow-hidden border-b-2 lg:border-b-0 lg:border-r-2 border-foreground/15 cursor-pointer text-left" title="Click to enlarge">
+                <img src="images/deepbound.webp" alt="Deepbound Engine &amp; Game" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover/img:scale-105" />
+                <span class="absolute bottom-3 right-3 font-mono text-[10px] uppercase tracking-wider text-white bg-black/65 border border-white/20 px-2 py-1 rounded-[3px] opacity-0 group-hover/img:opacity-100 transition-opacity">Click to zoom</span>
+              </button>
+              <div class="p-8 lg:p-11 flex flex-col justify-center">
+                <div class="flex flex-wrap items-center gap-2.5 mb-4">
+                  <span class="tag-pixel">Featured</span>
+                  <span class="badge-live"><span class="badge-live-dot" aria-hidden="true"></span>Demo Available</span>
                 </div>
-                <h3 class="font-pixel text-xl lg:text-2xl font-bold text-foreground mb-2">Deepbound</h3>
-                <p class="font-mono text-sm text-primary mb-4">2D Modular Sandbox Engine & Game</p>
-                <p class="text-muted-foreground leading-relaxed mb-6">Explore infinite underground worlds, build your base, and survive 
-against creatures lurking in the deep — alone or with friends via 
-seamless P2P multiplayer. Built on a custom engine for smooth, 
-stutter-free gameplay.</p>
-                <div class="flex flex-wrap gap-2 mb-8">
-                  <span class="px-3 py-1 rounded-md text-xs font-mono bg-secondary text-secondary-foreground border border-border">Sandbox</span>
-                  <span class="px-3 py-1 rounded-md text-xs font-mono bg-secondary text-secondary-foreground border border-border">P2P Multiplayer</span>
-                  <span class="px-3 py-1 rounded-md text-xs font-mono bg-secondary text-secondary-foreground border border-border">2D</span>
-                  <span class="px-3 py-1 rounded-md text-xs font-mono bg-secondary text-secondary-foreground border border-border">Custom Engine</span>
-                  <span class="px-3 py-1 rounded-md text-xs font-mono bg-secondary text-secondary-foreground border border-border">C#</span>
+                <h3 class="font-pixel text-2xl lg:text-3xl font-bold text-foreground mb-2">Deepbound</h3>
+                <p class="font-display text-sm font-semibold text-primary mb-4">2D Survival Craft &amp; Co-op Sandbox</p>
+                <p class="text-muted-foreground leading-relaxed mb-6">Explore procedurally generated worlds, build your base, craft weapons and armor, and survive creatures lurking in the dark — alone or with friends in seamless online co-op.</p>
+                <div class="flex flex-wrap gap-2 mb-7">
+                  <span class="tag-pixel">2D Sandbox</span>
+                  <span class="tag-pixel">Survival Craft</span>
+                  <span class="tag-pixel">Online Co-op</span>
+                  <span class="tag-pixel">Boss Fights</span>
+                  <span class="tag-pixel">PC (Steam)</span>
                 </div>
-                <div class="flex items-center gap-4 mb-6 flex-wrap">
-                  <a id="steam-link" data-link="projects.deepbound.steam" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-mono text-primary hover:gap-3 transition-all">
+                <div class="flex items-center gap-3.5 flex-wrap">
+                  <a id="steam-link" data-link="projects.deepbound.steam" href="#" target="_blank" rel="noopener noreferrer" class="btn-pixel inline-flex items-center gap-2 bg-primary text-primary-foreground px-5 py-2.5 font-display text-sm font-semibold tracking-wider hover:bg-primary/90">
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
                     Play the Demo
-                    <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7 7 7-7 7"/></svg>
                   </a>
-                  <a data-link="projects.deepbound.steam" href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-muted-foreground hover:text-primary transition-colors">
+                  <a data-link="projects.deepbound.steam" href="#" target="_blank" rel="noopener noreferrer" class="btn-pixel-secondary inline-flex items-center gap-2 bg-card text-foreground px-5 py-2.5 font-display text-sm font-semibold tracking-wider">
                     Wishlist on Steam
                   </a>
-                  <span id="steam-badge" class="px-2 py-0.5 text-xs font-mono bg-secondary text-muted-foreground border border-border rounded-md">Coming Soon</span>
-                </div>
-
-                <div class="steam-widget panel-pixel overflow-hidden">
-                  <iframe src="https://store.steampowered.com/widget/4508390/" title="Deepbound on Steam" loading="lazy"></iframe>
+                  <span id="steam-badge" class="tag-pixel text-muted-foreground">Coming Soon</span>
                 </div>
               </div>
             </div>
@@ -208,31 +232,33 @@ stutter-free gameplay.</p>
 
         <!-- Project 2: Shadow of Roles -->
         <div id="shadow-of-roles" class="fade-in">
-          <div class="group relative overflow-hidden rounded-2xl border border-border bg-card shadow-sm hover:shadow-md transition-shadow">
+          <div class="panel-pixel group relative overflow-hidden bg-card">
             <div class="grid grid-cols-1 lg:grid-cols-2">
-              <div class="relative aspect-[16/10] lg:aspect-auto overflow-hidden lg:order-2">
-                <img src="images/shadow-of-roles.jpg" alt="Shadow of Roles" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                <div class="absolute inset-0 bg-gradient-to-l from-transparent to-card/30 lg:from-transparent lg:to-card"></div>
-              </div>
-              <div class="p-8 lg:p-12 flex flex-col justify-center lg:order-1">
-                <div class="flex items-center gap-3 mb-4">
-                  <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-semibold bg-primary/10 text-primary border border-primary/20">Published</span>
-                  <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-semibold bg-secondary text-secondary-foreground border border-border">Google Play</span>
+              <button type="button" data-home-lb="7" class="group/img relative block w-full h-full aspect-[16/10] lg:aspect-auto overflow-hidden lg:order-2 border-b-2 lg:border-b-0 lg:border-l-2 border-foreground/15 cursor-pointer text-left" title="Click to enlarge">
+                <img src="images/shadow-of-roles.webp" alt="Shadow of Roles" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover/img:scale-105" />
+                <span class="absolute bottom-3 right-3 font-mono text-[10px] uppercase tracking-wider text-white bg-black/65 border border-white/20 px-2 py-1 rounded-[3px] opacity-0 group-hover/img:opacity-100 transition-opacity">Click to zoom</span>
+              </button>
+              <div class="p-8 lg:p-11 flex flex-col justify-center lg:order-1">
+                <div class="flex flex-wrap items-center gap-2.5 mb-4">
+                  <span class="badge-live"><span class="badge-live-dot" aria-hidden="true"></span>Published</span>
+                  <span class="tag-pixel">Google Play</span>
                 </div>
-                <h3 class="font-mono text-2xl lg:text-3xl font-bold text-foreground mb-2">Shadow of Roles</h3>
-                <p class="font-mono text-sm text-primary mb-4">Turn-Based Social Deduction RPG</p>
+                <h3 class="font-pixel text-2xl lg:text-3xl font-bold text-foreground mb-2">Shadow of Roles</h3>
+                <p class="font-display text-sm font-semibold text-primary mb-4">Turn-Based Social Deduction RPG</p>
                 <p class="text-muted-foreground leading-relaxed mb-6">A turn-based social deduction RPG where trust is your greatest weapon and betrayal lurks in every shadow. Published on Google Play Store, Shadow of Roles blends strategic card play with hidden role mechanics.</p>
-                <div class="flex flex-wrap gap-2 mb-8">
-                  <span class="px-3 py-1 rounded-md text-xs font-mono bg-secondary text-secondary-foreground border border-border">Turn-Based</span>
-                  <span class="px-3 py-1 rounded-md text-xs font-mono bg-secondary text-secondary-foreground border border-border">Social Deduction</span>
-                  <span class="px-3 py-1 rounded-md text-xs font-mono bg-secondary text-secondary-foreground border border-border">RPG</span>
-                  <span class="px-3 py-1 rounded-md text-xs font-mono bg-secondary text-secondary-foreground border border-border">Mobile</span>
-                  <span class="px-3 py-1 rounded-md text-xs font-mono bg-secondary text-secondary-foreground border border-border">Multiplayer</span>
+                <div class="flex flex-wrap gap-2 mb-7">
+                  <span class="tag-pixel">Turn-Based</span>
+                  <span class="tag-pixel">Social Deduction</span>
+                  <span class="tag-pixel">RPG</span>
+                  <span class="tag-pixel">Mobile</span>
+                  <span class="tag-pixel">Multiplayer</span>
                 </div>
-                <a data-link="projects.shadowOfRoles.playStore" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-mono text-primary hover:gap-3 transition-all">
-                  View on Google Play
-                  <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
-                </a>
+                <div>
+                  <a data-link="projects.shadowOfRoles.playStore" href="#" target="_blank" rel="noopener noreferrer" class="btn-pixel-secondary inline-flex items-center gap-2 bg-card text-foreground px-5 py-2.5 font-display text-sm font-semibold tracking-wider">
+                    View on Google Play
+                    <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -240,288 +266,379 @@ stutter-free gameplay.</p>
       </div>
     </section>
 
-    <!-- ==================== UNDER THE HOOD ==================== -->
-    <section id="tech" class="relative py-24 lg:py-32 bg-secondary/40">
-      <div class="mx-auto max-w-7xl px-6 lg:px-8">
-        <div class="text-center mb-16">
-          <p class="font-mono text-primary text-sm tracking-[0.3em] uppercase mb-4">Engineering</p>
-          <h2 class="font-pixel text-3xl md:text-4xl lg:text-5xl font-bold text-foreground">UNDER THE HOOD</h2>
-          <p class="mt-4 text-muted-foreground max-w-xl mx-auto leading-relaxed">Systems programming at its core. Every decision is driven by performance metrics and engineering excellence.</p>
+    <!-- ==================== UNDERGROUND CAVERN SHOWCASE (Trailer + Screenshots + Steam) ==================== -->
+    <section id="deepbound-showcase" class="relative bg-cavern text-[#f5ede4] cavern-glow overflow-hidden py-24 lg:py-32">
+      <!-- Top Stepped Terrain Edge (from #faf6f1 into cavern) -->
+      <svg class="absolute top-0 left-0 w-full h-6 text-background pointer-events-none" viewBox="0 0 1200 24" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">
+        <path fill="currentColor" d="M0,0 L1200,0 L1200,10 L1060,10 L1060,18 L920,18 L920,8 L760,8 L760,16 L600,16 L600,6 L440,6 L440,18 L280,18 L280,10 L140,10 L140,16 L0,16 Z" />
+      </svg>
+
+      <div class="mx-auto max-w-7xl px-6 lg:px-8 fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="font-mono text-torch-soft text-xs tracking-[0.25em] uppercase mb-2">See It In Action</p>
+            <h2 class="font-pixel text-2xl sm:text-3xl md:text-4xl font-bold text-white">TRAILER &amp; GAMEPLAY</h2>
+          </div>
+          <a href="press.html#section-screenshots" class="inline-flex items-center gap-2 text-xs font-mono text-torch-soft hover:underline">
+            Full Press Kit &amp; Screenshots
+            <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </a>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          <!-- Card 1 -->
-          <div class="fade-in group relative bg-card border border-border rounded-2xl p-8 shadow-sm hover:border-primary/30 hover:shadow-md transition-all duration-700">
-            <div class="absolute top-0 left-8 right-8 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-            <div class="w-12 h-12 rounded-xl bg-primary/10 border border-primary/15 flex items-center justify-center mb-6 group-hover:bg-primary/15 transition-colors">
-              <svg class="h-6 w-6 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+        <!-- Trailer -->
+        <div class="panel-cavern overflow-hidden aspect-video bg-black mb-8">
+          <iframe src="https://www.youtube.com/embed/P3bwZToHLn8" title="Deepbound Official Trailer" loading="lazy" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+
+        <!-- Screenshots Grid -->
+        <div id="home-screenshots-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-12">
+          <button type="button" data-home-lb="0" class="group relative aspect-video rounded-lg overflow-hidden border-2 border-cavern-border hover:border-torch-soft/75 bg-cavern-card text-left cursor-pointer transition-colors" title="Click to enlarge">
+            <img src="images/press/screenshot2.webp" alt="Deepbound castle base building" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+            <span class="absolute bottom-2.5 left-3 font-mono text-[11px] font-semibold text-white">Base Building</span>
+          </button>
+          <button type="button" data-home-lb="1" class="group relative aspect-video rounded-lg overflow-hidden border-2 border-cavern-border hover:border-torch-soft/75 bg-cavern-card text-left cursor-pointer transition-colors" title="Click to enlarge">
+            <img src="images/press/screenshot3.webp" alt="Deepbound underground P2P co-op" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+            <span class="absolute bottom-2.5 left-3 font-mono text-[11px] font-semibold text-white">Underground Co-op</span>
+          </button>
+          <button type="button" data-home-lb="2" class="group relative aspect-video rounded-lg overflow-hidden border-2 border-cavern-border hover:border-torch-soft/75 bg-cavern-card text-left cursor-pointer transition-colors" title="Click to enlarge">
+            <img src="images/press/screenshot6.webp" alt="Deepbound biomes and combat" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+            <span class="absolute bottom-2.5 left-3 font-mono text-[11px] font-semibold text-white">Biomes &amp; Combat</span>
+          </button>
+          <button type="button" data-home-lb="3" class="group relative aspect-video rounded-lg overflow-hidden border-2 border-cavern-border hover:border-torch-soft/75 bg-cavern-card text-left cursor-pointer transition-colors" title="Click to enlarge">
+            <img src="images/press/screenshot7.webp" alt="Deepbound Dracula boss fight" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+            <span class="absolute bottom-2.5 left-3 font-mono text-[11px] font-semibold text-white">Dracula Boss Fight</span>
+          </button>
+          <button type="button" data-home-lb="4" class="group relative aspect-video rounded-lg overflow-hidden border-2 border-cavern-border hover:border-torch-soft/75 bg-cavern-card text-left cursor-pointer transition-colors" title="Click to enlarge">
+            <img src="images/press/screenshot4.webp" alt="Deepbound snow biome" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+            <span class="absolute bottom-2.5 left-3 font-mono text-[11px] font-semibold text-white">Snow Biome</span>
+          </button>
+          <button type="button" data-home-lb="5" class="group relative aspect-video rounded-lg overflow-hidden border-2 border-cavern-border hover:border-torch-soft/75 bg-cavern-card text-left cursor-pointer transition-colors" title="Click to enlarge">
+            <img src="images/press/screenshot8.webp" alt="Deepbound crafting and inventory UI" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+            <span class="absolute bottom-2.5 left-3 font-mono text-[11px] font-semibold text-white">Crafting &amp; Inventory</span>
+          </button>
+        </div>
+
+        <!-- Native-feeling Steam Widget Strip -->
+        <div class="max-w-2xl mx-auto text-center">
+          <p class="font-mono text-torch-soft text-xs tracking-[0.25em] uppercase mb-3">Wishlist &amp; Play the Demo on Steam</p>
+          <div class="panel-cavern p-2.5">
+            <div class="steam-widget overflow-hidden rounded-[4px]">
+              <iframe src="https://store.steampowered.com/widget/4508390/" title="Deepbound on Steam" loading="lazy"></iframe>
             </div>
-            <h3 class="font-mono text-lg font-bold text-foreground mb-3">No Lag. Ever.</h3>
-            <p class="text-sm text-muted-foreground leading-relaxed">Custom engine architecture eliminates stutters even in massive worlds with hundreds of entities.</p>
-            <span class="teknik-not">Custom ECS · Zero-allocation · DOD</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Stepped Terrain Edge (from cavern into #features secondary/50) -->
+      <svg class="absolute bottom-0 left-0 w-full h-6 pointer-events-none" viewBox="0 0 1200 24" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">
+        <path fill="#f7f1ea" d="M0,24 L0,14 L180,14 L180,6 L340,6 L340,16 L520,16 L520,10 L700,10 L700,18 L860,18 L860,8 L1040,8 L1040,14 L1200,14 L1200,24 Z" />
+      </svg>
+    </section>
+
+    <!-- ==================== WHAT AWAITS BELOW (Bento Grid) ==================== -->
+    <section id="features" class="relative py-20 lg:py-28 bg-secondary/50">
+      <div class="mx-auto max-w-7xl px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+          <div>
+            <p class="font-mono text-primary text-xs tracking-[0.28em] uppercase mb-3">Gameplay</p>
+            <h2 class="font-pixel text-3xl md:text-4xl lg:text-5xl font-bold text-foreground">WHAT AWAITS BELOW</h2>
+          </div>
+          <p class="text-muted-foreground max-w-md leading-relaxed lg:text-right">From peaceful surface forests to torchlit boss lairs, every world is built for discovery and co-op chaos.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-6 gap-5">
+          <!-- Card 1 (Spotlight) -->
+          <div class="md:col-span-4 fade-in group relative bg-card border-2 border-border rounded-lg p-7 shadow-[3px_3px_0_0_rgba(44,24,16,0.08)] hover:border-primary/50 transition-all">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-6">
+              <div class="flex-1">
+                <div class="w-11 h-11 rounded-md bg-primary/10 border border-primary/20 flex items-center justify-center mb-5 group-hover:bg-primary/15 transition-colors">
+                  <svg class="h-5 w-5 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
+                </div>
+                <h3 class="font-display text-xl font-bold text-foreground mb-2">Explore Diverse Biomes</h3>
+                <p class="text-sm text-muted-foreground leading-relaxed max-w-lg">Roam the Ancient Grove, brave the frozen Snow peaks, and cross the scorching Desert — then tunnel deep into glowing caverns packed with rare ores and secrets.</p>
+              </div>
+              <div class="grid grid-cols-3 sm:grid-cols-1 gap-2 shrink-0 sm:w-40">
+                <div class="rounded-md bg-secondary/70 border border-border px-3 py-2 text-center sm:text-left">
+                  <p class="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Surface</p>
+                  <p class="font-mono text-xs font-bold text-foreground mt-0.5">Ancient Grove</p>
+                </div>
+                <div class="rounded-md bg-secondary/70 border border-border px-3 py-2 text-center sm:text-left">
+                  <p class="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Peaks</p>
+                  <p class="font-mono text-xs font-bold text-foreground mt-0.5">Frozen Snow</p>
+                </div>
+                <div class="rounded-md bg-secondary/70 border border-border px-3 py-2 text-center sm:text-left">
+                  <p class="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Dunes</p>
+                  <p class="font-mono text-xs font-bold text-foreground mt-0.5">Scorching Desert</p>
+                </div>
+              </div>
+            </div>
           </div>
 
           <!-- Card 2 -->
-          <div class="fade-in group relative bg-card border border-border rounded-2xl p-8 shadow-sm hover:border-primary/30 hover:shadow-md transition-all duration-700" style="transition-delay: 100ms;">
-            <div class="absolute top-0 left-8 right-8 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-            <div class="w-12 h-12 rounded-xl bg-primary/10 border border-primary/15 flex items-center justify-center mb-6 group-hover:bg-primary/15 transition-colors">
-              <svg class="h-6 w-6 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="22" x2="2" y1="12" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" x2="6.01" y1="16" y2="16"/><line x1="10" x2="10.01" y1="16" y2="16"/></svg>
+          <div class="md:col-span-2 fade-in group relative bg-card border-2 border-border rounded-lg p-7 shadow-[3px_3px_0_0_rgba(44,24,16,0.08)] hover:border-primary/50 transition-all" style="transition-delay: 60ms;">
+            <div class="w-11 h-11 rounded-md bg-primary/10 border border-primary/20 flex items-center justify-center mb-5 group-hover:bg-primary/15 transition-colors">
+              <svg class="h-5 w-5 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             </div>
-            <h3 class="font-mono text-lg font-bold text-foreground mb-3">Your World, Always Saved</h3>
-            <p class="text-sm text-muted-foreground leading-relaxed">Fast and reliable save system means your progress is never lost, load times are instant.</p>
-            <span class="teknik-not">Hybrid Serialization · Binary Format</span>
+            <h3 class="font-display text-lg font-bold text-foreground mb-2">Play With Friends, Anywhere</h3>
+            <p class="text-sm text-muted-foreground leading-relaxed">Drop-in online co-op powered by Steam. No dedicated server needed — host your world, invite friends, and dig together.</p>
           </div>
 
           <!-- Card 3 -->
-          <div class="fade-in group relative bg-card border border-border rounded-2xl p-8 shadow-sm hover:border-primary/30 hover:shadow-md transition-all duration-700" style="transition-delay: 200ms;">
-            <div class="absolute top-0 left-8 right-8 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-            <div class="w-12 h-12 rounded-xl bg-primary/10 border border-primary/15 flex items-center justify-center mb-6 group-hover:bg-primary/15 transition-colors">
-              <svg class="h-6 w-6 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <div class="md:col-span-2 fade-in group relative bg-card border-2 border-border rounded-lg p-7 shadow-[3px_3px_0_0_rgba(44,24,16,0.08)] hover:border-primary/50 transition-all">
+            <div class="w-11 h-11 rounded-md bg-primary/10 border border-primary/20 flex items-center justify-center mb-5 group-hover:bg-primary/15 transition-colors">
+              <svg class="h-5 w-5 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
             </div>
-            <h3 class="font-mono text-lg font-bold text-foreground mb-3">Play With Friends, Anywhere</h3>
-            <p class="text-sm text-muted-foreground leading-relaxed">Drop-in P2P multiplayer powered by Steam. No dedicated server needed — just invite and play.</p>
-            <span class="teknik-not">LiteNetLib · Steamworks · Client Prediction</span>
+            <h3 class="font-display text-lg font-bold text-foreground mb-2">Build &amp; Shape Your World</h3>
+            <p class="text-sm text-muted-foreground leading-relaxed">Break any block, light up tunnels with torches, and construct anything from a cozy starter shelter to a towering castle.</p>
           </div>
 
-          <!-- Card 4 -->
-          <div class="fade-in group relative bg-card border border-border rounded-2xl p-8 shadow-sm hover:border-primary/30 hover:shadow-md transition-all duration-700" style="transition-delay: 100ms;">
-            <div class="absolute top-0 left-8 right-8 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-            <div class="w-12 h-12 rounded-xl bg-primary/10 border border-primary/15 flex items-center justify-center mb-6 group-hover:bg-primary/15 transition-colors">
-              <svg class="h-6 w-6 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <!-- Card 4 (Spotlight) -->
+          <div class="md:col-span-4 fade-in group relative bg-card border-2 border-border rounded-lg p-7 shadow-[3px_3px_0_0_rgba(44,24,16,0.08)] hover:border-primary/50 transition-all" style="transition-delay: 60ms;">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+              <div class="flex-1">
+                <div class="w-11 h-11 rounded-md bg-primary/10 border border-primary/20 flex items-center justify-center mb-5 group-hover:bg-primary/15 transition-colors">
+                  <svg class="h-5 w-5 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                </div>
+                <h3 class="font-display text-xl font-bold text-foreground mb-2">Craft, Gear Up &amp; Fight Bosses</h3>
+                <p class="text-sm text-muted-foreground leading-relaxed max-w-lg">Smelt ores, forge weapons and armor at your workbench, and prepare for formidable underground bosses — starting with Dracula.</p>
+              </div>
+              <div class="shrink-0 sm:w-56 rounded-md bg-secondary/70 border border-border p-3.5">
+                <div class="flex items-center justify-between font-mono text-[11px] font-semibold text-foreground mb-2">
+                  <span>1. Mine</span>
+                  <span class="text-primary">&rarr;</span>
+                  <span>2. Craft</span>
+                  <span class="text-primary">&rarr;</span>
+                  <span>3. Conquer</span>
+                </div>
+                <div class="w-full h-2.5 rounded-[2px] bg-border overflow-hidden">
+                  <div class="h-full bg-torch w-[85%]"></div>
+                </div>
+                <p class="font-mono text-[10px] text-muted-foreground mt-2">Upgrade tools, armor &amp; potions before descending deeper.</p>
+              </div>
             </div>
-            <h3 class="font-mono text-lg font-bold text-foreground mb-3">Smooth as Butter</h3>
-            <p class="text-sm text-muted-foreground leading-relaxed">Consistent 60fps even in the most complex scenes. Built for performance from day one.</p>
-            <span class="teknik-not">SIMD · AVX · Data-Oriented Design</span>
           </div>
 
           <!-- Card 5 -->
-          <div class="fade-in group relative bg-card border border-border rounded-2xl p-8 shadow-sm hover:border-primary/30 hover:shadow-md transition-all duration-700 sm:col-span-2 lg:col-span-1" style="transition-delay: 200ms;">
-            <div class="absolute top-0 left-8 right-8 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-            <div class="w-12 h-12 rounded-xl bg-primary/10 border border-primary/15 flex items-center justify-center mb-6 group-hover:bg-primary/15 transition-colors">
-              <svg class="h-6 w-6 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
+          <div class="md:col-span-3 fade-in group relative bg-card border-2 border-border rounded-lg p-7 shadow-[3px_3px_0_0_rgba(44,24,16,0.08)] hover:border-primary/50 transition-all">
+            <div class="w-11 h-11 rounded-md bg-primary/10 border border-primary/20 flex items-center justify-center mb-5 group-hover:bg-primary/15 transition-colors">
+              <svg class="h-5 w-5 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg>
             </div>
-              <h3 class="font-mono text-lg font-bold text-foreground mb-3">A World Worth Exploring</h3>
-              <p>Handcrafted biomes, hidden caves and underground structures reward exploration at every depth.</p>
-              <span class="teknik-not">Biome System · Structure Placement · SfGrid2D</span>
+            <h3 class="font-display text-lg font-bold text-foreground mb-2">Smooth, Responsive Combat</h3>
+            <p class="text-sm text-muted-foreground leading-relaxed">Every swing, arrow, and dodge feels crisp and weighty — whether you're clearing cave creatures or dodging boss phases.</p>
           </div>
 
-          <!-- Card 6 (Combat Mechanics - Revised) -->
-          <div class="fade-in group relative bg-card border border-border rounded-2xl p-8 shadow-sm hover:border-primary/30 hover:shadow-md transition-all duration-700" style="transition-delay: 300ms;">
-            <div class="absolute top-0 left-8 right-8 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-            <div class="w-12 h-12 rounded-xl bg-primary/10 border border-primary/15 flex items-center justify-center mb-6 group-hover:bg-primary/15 transition-colors">
-              <svg class="h-6 w-6 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg>
+          <!-- Card 6 -->
+          <div class="md:col-span-3 fade-in group relative bg-card border-2 border-border rounded-lg p-7 shadow-[3px_3px_0_0_rgba(44,24,16,0.08)] hover:border-primary/50 transition-all" style="transition-delay: 60ms;">
+            <div class="w-11 h-11 rounded-md bg-primary/10 border border-primary/20 flex items-center justify-center mb-5 group-hover:bg-primary/15 transition-colors">
+              <svg class="h-5 w-5 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             </div>
-            <h3 class="font-mono text-lg font-bold text-foreground mb-3">Weighty & Responsive</h3>
-            <p class="text-sm text-muted-foreground leading-relaxed">Experience a combat system where every hit has weight. Custom collision logic ensures that your skill is the only thing that matters in a fight.</p>
-            <span class="teknik-not">Spatial Hashing · Discrete Collision · Predictor</span>
+            <h3 class="font-display text-lg font-bold text-foreground mb-2">Powered by KanKan Engine</h3>
+            <p class="text-sm text-muted-foreground leading-relaxed">Built on our own in-house C++20 engine so worlds load fast, saves stay safe, and co-op gameplay stays silky smooth at 60 FPS.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ==================== ABOUT ==================== -->
-    <section id="about" class="relative py-24 lg:py-32">
+    <section id="about" class="relative py-20 lg:py-28">
       <div class="mx-auto max-w-7xl px-6 lg:px-8">
 
         <!-- Part 1: Studio Story -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start mb-20">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start mb-16">
           <div class="slide-left">
-            <p class="font-mono text-primary text-sm tracking-[0.3em] uppercase mb-4">About the Studio</p>
+            <p class="font-mono text-primary text-xs tracking-[0.28em] uppercase mb-3">About the Studio</p>
             <h2 class="font-pixel text-2xl md:text-3xl lg:text-4xl font-bold text-foreground leading-tight">
-              PERFORMANCE-FIRST<span class="text-primary"> GAME DEV</span>
+              SMALL TEAM,<span class="text-primary"> BIG WORLDS</span>
             </h2>
             <p class="mt-6 text-muted-foreground leading-relaxed">
-              KankanGames is an independent game studio founded by three 
-              passionate developers, driven by a love for performance-first 
-              game development and systems programming.
+              KanKan Studios is an independent studio founded by three developers making replayable, multiplayer-first games we genuinely love to play with friends.
             </p>
             <p class="mt-4 text-muted-foreground leading-relaxed">
-              Every line of code is written with performance in mind. From custom engine architectures to low-level optimizations, the goal is always the same: build software that runs as fast as theoretically possible.
+              We build every game on our own in-house KanKan Engine, giving us full control over how our worlds look, feel, and run across PC and mobile.
             </p>
           </div>
 
           <div class="slide-right flex flex-col gap-5 lg:pt-4">
-            <div class="flex items-start gap-4 fade-in" style="transition-delay: 600ms;">
-              <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-primary/10 border border-primary/15 flex items-center justify-center">
-                <svg class="h-5 w-5 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16c0 1 2.5 3 6 3s6-2 6-3v-3.5"/></svg>
+            <div class="flex items-start gap-4 fade-in">
+              <div class="flex-shrink-0 w-10 h-10 rounded-md bg-primary/10 border border-primary/20 flex items-center justify-center">
+                <svg class="h-5 w-5 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16c0 1 2.5 3 6 3s6-2 6-3v-3.5"/></svg>
               </div>
               <div>
-                <p class="font-mono text-sm font-bold text-foreground">Independent Studio</p>
-                <p class="text-sm text-muted-foreground mt-0.5">
-                  Three developers building games from the ground up
-                </p>
+                <p class="font-display text-sm font-bold text-foreground">Three-Person Indie Studio</p>
+                <p class="text-sm text-muted-foreground mt-0.5">Small, focused team crafting games from the ground up</p>
               </div>
             </div>
 
-            <div class="flex items-start gap-4 fade-in" style="transition-delay: 750ms;">
-              <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-primary/10 border border-primary/15 flex items-center justify-center">
-                <svg class="h-5 w-5 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+            <div class="flex items-start gap-4 fade-in" style="transition-delay: 80ms;">
+              <div class="flex-shrink-0 w-10 h-10 rounded-md bg-primary/10 border border-primary/20 flex items-center justify-center">
+                <svg class="h-5 w-5 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
               </div>
               <div>
-                <p class="font-mono text-sm font-bold text-foreground">Performance Obsessed</p>
-                <p class="text-sm text-muted-foreground mt-0.5">Zero-allocation patterns, SIMD optimizations, data-oriented design</p>
+                <p class="font-display text-sm font-bold text-foreground">Co-op &amp; Multiplayer First</p>
+                <p class="text-sm text-muted-foreground mt-0.5">Built around sharing worlds, laughs, and boss fights with friends</p>
               </div>
             </div>
 
-            <div class="flex items-start gap-4 fade-in" style="transition-delay: 900ms;">
-              <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-primary/10 border border-primary/15 flex items-center justify-center">
-                <svg class="h-5 w-5 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+            <div class="flex items-start gap-4 fade-in" style="transition-delay: 160ms;">
+              <div class="flex-shrink-0 w-10 h-10 rounded-md bg-primary/10 border border-primary/20 flex items-center justify-center">
+                <svg class="h-5 w-5 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
               </div>
               <div>
-                <p class="font-mono text-sm font-bold text-foreground">Systems Programmer</p>
-                <p class="text-sm text-muted-foreground mt-0.5">Custom engines, low-level C# and C++, real-time systems</p>
+                <p class="font-display text-sm font-bold text-foreground">Powered by KanKan Engine</p>
+                <p class="text-sm text-muted-foreground mt-0.5">Our own C++20 engine tuned for crisp 2D worlds and smooth gameplay</p>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Part 2: Portfolio Shots -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 fade-in">
-          <!-- Deepbound -->
-          <div class="group relative aspect-square rounded-2xl overflow-hidden border border-border shadow-sm">
-            <img src="images/deepbound.jpg" alt="Deepbound Gameplay" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-            <div class="absolute inset-0 bg-gradient-to-t from-foreground/65 via-foreground/10 to-transparent"></div>
-            <div class="absolute bottom-0 left-0 right-0 p-5">
-              <p class="font-mono text-[10px] text-white/60 uppercase tracking-[0.2em] mb-1">Sandbox Engine</p>
-              <p class="font-mono text-base font-bold text-white">Deepbound</p>
+        <!-- Part 2: Fresh Studio & Gameplay Shots -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 fade-in">
+          <!-- Co-op Cave Lighting -->
+          <button type="button" data-home-lb="8" class="group relative block w-full aspect-[16/10] rounded-lg overflow-hidden border-2 border-border hover:border-primary/50 shadow-[3px_3px_0_0_rgba(44,24,16,0.08)] cursor-pointer text-left transition-colors" title="Click to enlarge">
+            <img src="images/press/screenshot1.webp" alt="Deepbound co-op cave mining with dynamic lighting" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4 flex items-end justify-between gap-2">
+              <div>
+                <p class="font-mono text-[10px] text-torch-soft uppercase tracking-[0.2em] mb-0.5">Co-op Mining</p>
+                <p class="font-display text-sm font-bold text-white">Dynamic Cave Lighting</p>
+              </div>
+              <span class="font-mono text-[10px] uppercase tracking-wider text-white/90 bg-black/60 border border-white/20 px-2 py-0.5 rounded-[3px] opacity-0 group-hover:opacity-100 transition-opacity">Zoom</span>
             </div>
-          </div>
+          </button>
 
-          <!-- Shadow of Roles -->
-          <div class="group relative aspect-square rounded-2xl overflow-hidden border border-border shadow-sm">
-            <img src="images/shadow-of-roles.jpg" alt="Shadow of Roles" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-            <div class="absolute inset-0 bg-gradient-to-t from-foreground/65 via-foreground/10 to-transparent"></div>
-            <div class="absolute bottom-0 left-0 right-0 p-5">
-              <p class="font-mono text-[10px] text-white/60 uppercase tracking-[0.2em] mb-1">Mobile RPG</p>
-              <p class="font-mono text-base font-bold text-white">Shadow of Roles</p>
+          <!-- Desert Biome & Boss -->
+          <button type="button" data-home-lb="9" class="group relative block w-full aspect-[16/10] rounded-lg overflow-hidden border-2 border-border hover:border-primary/50 shadow-[3px_3px_0_0_rgba(44,24,16,0.08)] cursor-pointer text-left transition-colors" title="Click to enlarge">
+            <img src="images/press/screenshot5.webp" alt="Deepbound desert biome and boss encounter" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4 flex items-end justify-between gap-2">
+              <div>
+                <p class="font-mono text-[10px] text-torch-soft uppercase tracking-[0.2em] mb-0.5">Biomes &amp; Bosses</p>
+                <p class="font-display text-sm font-bold text-white">Desert Encounters</p>
+              </div>
+              <span class="font-mono text-[10px] uppercase tracking-wider text-white/90 bg-black/60 border border-white/20 px-2 py-0.5 rounded-[3px] opacity-0 group-hover:opacity-100 transition-opacity">Zoom</span>
             </div>
-          </div>
+          </button>
 
-          <!-- Code -->
-          <div class="group relative aspect-square rounded-2xl overflow-hidden border border-border shadow-sm">
-            <img src="images/code.jpg" alt="Shadow of Roles" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-            <div class="absolute inset-0 bg-gradient-to-t from-foreground/65 via-foreground/10 to-transparent"></div>
-            <div class="absolute bottom-0 left-0 right-0 p-5">
-              <p class="font-mono text-[10px] text-white/60 uppercase tracking-[0.2em] mb-1">Systems Code</p>
-              <p class="font-mono text-base font-bold text-white">Custom Engine</p>
+          <!-- Torchlit Caverns -->
+          <button type="button" data-home-lb="10" class="group relative block w-full aspect-[16/10] rounded-lg overflow-hidden border-2 border-border hover:border-primary/50 shadow-[3px_3px_0_0_rgba(44,24,16,0.08)] cursor-pointer text-left transition-colors" title="Click to enlarge">
+            <img src="images/press/screenshot9.webp" alt="Deepbound torchlit underground caverns" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4 flex items-end justify-between gap-2">
+              <div>
+                <p class="font-mono text-[10px] text-torch-soft uppercase tracking-[0.2em] mb-0.5">Explore Deeper</p>
+                <p class="font-display text-sm font-bold text-white">Torchlit Caverns</p>
+              </div>
+              <span class="font-mono text-[10px] uppercase tracking-wider text-white/90 bg-black/60 border border-white/20 px-2 py-0.5 rounded-[3px] opacity-0 group-hover:opacity-100 transition-opacity">Zoom</span>
             </div>
-          </div>
-
+          </button>
         </div>
 
       </div>
     </section>
 
     <!-- ==================== CONTACT ==================== -->
-    <section id="contact" class="relative py-24 lg:py-32 bg-secondary/40">
+    <section id="contact" class="relative py-20 lg:py-28 bg-secondary/50 border-t-2 border-border">
       <div class="mx-auto max-w-7xl px-6 lg:px-8">
-        <div class="max-w-3xl mx-auto text-center">
-          <p class="font-mono text-primary text-sm tracking-[0.3em] uppercase mb-4">Get in Touch</p>
-          <h2 class="font-pixel text-2xl md:text-3xl lg:text-4xl font-bold text-foreground leading-tight">
-            LET'S BUILD<span class="text-primary"> SOMETHING</span> GREAT
-          </h2>
-          <p class="mt-6 text-muted-foreground leading-relaxed max-w-xl mx-auto">
-            Interested in collaboration, have a question about the engine, or just want to talk about game dev? Reach out through any of these channels.
-          </p>
-        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
 
-        <!-- Social Links Grid -->
-        <div class="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-4xl mx-auto">
-          <a data-link="social.github" href="#" target="_blank" rel="noopener noreferrer" class="group flex flex-col items-center text-center p-8 bg-card border border-border rounded-2xl shadow-sm hover:border-primary/30 hover:shadow-md transition-all fade-in">
-            <div class="w-14 h-14 rounded-full bg-primary/10 border border-primary/15 flex items-center justify-center mb-4 group-hover:bg-primary/15 group-hover:scale-105 transition-all">
-              <svg class="h-6 w-6 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-            </div>
-            <h3 class="font-mono text-base font-bold text-foreground mb-1">GitHub</h3>
-            <p class="text-xs text-muted-foreground leading-relaxed">Open source projects & engine code</p>
-          </a>
+          <!-- Left Column: Pitch + Discord + Copy Email + Compact Socials -->
+          <div class="lg:col-span-5 fade-in">
+            <p class="font-mono text-primary text-xs tracking-[0.28em] uppercase mb-3">Get in Touch</p>
+            <h2 class="font-pixel text-2xl md:text-3xl lg:text-4xl font-bold text-foreground leading-tight">
+              LET'S BUILD<span class="text-primary"> SOMETHING</span> GREAT
+            </h2>
+            <p class="mt-4 text-muted-foreground leading-relaxed">
+              Have feedback on the demo, found a bug, or want to collaborate? Reach out or drop by the community.
+            </p>
 
-          <a data-link="social.linkedin" href="#" target="_blank" rel="noopener noreferrer" class="group flex flex-col items-center text-center p-8 bg-card border border-border rounded-2xl shadow-sm hover:border-primary/30 hover:shadow-md transition-all fade-in" style="transition-delay: 100ms;">
-            <div class="w-14 h-14 rounded-full bg-primary/10 border border-primary/15 flex items-center justify-center mb-4 group-hover:bg-primary/15 group-hover:scale-105 transition-all">
-              <svg class="h-6 w-6 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-            </div>
-            <h3 class="font-mono text-base font-bold text-foreground mb-1">LinkedIn</h3>
-            <p class="text-xs text-muted-foreground leading-relaxed">Professional network & updates</p>
-          </a>
-
-          <a data-link="social.twitter" href="#" target="_blank" rel="noopener noreferrer" class="group flex flex-col items-center text-center p-8 bg-card border border-border rounded-2xl shadow-sm hover:border-primary/30 hover:shadow-md transition-all fade-in" style="transition-delay: 200ms;">
-            <div class="w-14 h-14 rounded-full bg-primary/10 border border-primary/15 flex items-center justify-center mb-4 group-hover:bg-primary/15 group-hover:scale-105 transition-all">
-              <svg class="h-6 w-6 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
-            </div>
-            <h3 class="font-mono text-base font-bold text-foreground mb-1">Twitter / X</h3>
-            <p class="text-xs text-muted-foreground leading-relaxed">Dev logs & game updates</p>
-          </a>
-
-          <a href="mailto:kankanstudios.support@gmail.com" class="group flex flex-col items-center text-center p-8 bg-card border border-border rounded-2xl shadow-sm hover:border-primary/30 hover:shadow-md transition-all fade-in" style="transition-delay: 300ms;">
-            <div class="w-14 h-14 rounded-full bg-primary/10 border border-primary/15 flex items-center justify-center mb-4 group-hover:bg-primary/15 group-hover:scale-105 transition-all">
-              <svg class="h-6 w-6 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            </div>
-            <h3 class="font-mono text-base font-bold text-foreground mb-1">Email</h3>
-            <p class="text-xs text-muted-foreground leading-relaxed">Business inquiries & collaboration</p>
-          </a>
-        </div>
-
-        <!-- Follow Section: Discord, Instagram, YouTube, TikTok -->
-        <div class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-5 max-w-4xl mx-auto">
-          <a data-link="social.discord" href="#" target="_blank" rel="noopener noreferrer" class="group flex flex-col items-center text-center p-6 bg-card border border-border rounded-2xl shadow-sm hover:border-primary/30 hover:shadow-md transition-all fade-in">
-            <div class="w-12 h-12 rounded-full bg-primary/10 border border-primary/15 flex items-center justify-center mb-3 group-hover:bg-primary/15 group-hover:scale-105 transition-all">
-              <svg class="h-5 w-5 text-primary" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.015.043.03.056a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
-            </div>
-            <h3 class="font-mono text-sm font-bold text-foreground mb-1">Discord</h3>
-            <p class="text-xs text-muted-foreground leading-relaxed">Join our community</p>
-          </a>
-
-          <a data-link="social.instagram" href="#" target="_blank" rel="noopener noreferrer" class="group flex flex-col items-center text-center p-6 bg-card border border-border rounded-2xl shadow-sm hover:border-primary/30 hover:shadow-md transition-all fade-in">
-            <div class="w-12 h-12 rounded-full bg-primary/10 border border-primary/15 flex items-center justify-center mb-3 group-hover:bg-primary/15 group-hover:scale-105 transition-all">
-              <svg class="h-5 w-5 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-            </div>
-            <h3 class="font-mono text-sm font-bold text-foreground mb-1">Instagram</h3>
-            <p class="text-xs text-muted-foreground leading-relaxed">Behind the scenes & visuals</p>
-          </a>
-
-          <a data-link="social.youtube" href="#" target="_blank" rel="noopener noreferrer" class="group flex flex-col items-center text-center p-6 bg-card border border-border rounded-2xl shadow-sm hover:border-primary/30 hover:shadow-md transition-all fade-in" style="transition-delay: 100ms;">
-            <div class="w-12 h-12 rounded-full bg-primary/10 border border-primary/15 flex items-center justify-center mb-3 group-hover:bg-primary/15 group-hover:scale-105 transition-all">
-              <svg class="h-5 w-5 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
-            </div>
-            <h3 class="font-mono text-sm font-bold text-foreground mb-1">YouTube</h3>
-            <p class="text-xs text-muted-foreground leading-relaxed">Devlogs & engine demos</p>
-          </a>
-
-          <a data-link="social.tiktok" href="#" target="_blank" rel="noopener noreferrer" class="group flex flex-col items-center text-center p-6 bg-card border border-border rounded-2xl shadow-sm hover:border-primary/30 hover:shadow-md transition-all fade-in" style="transition-delay: 200ms;">
-            <div class="w-12 h-12 rounded-full bg-primary/10 border border-primary/15 flex items-center justify-center mb-3 group-hover:bg-primary/15 group-hover:scale-105 transition-all">
-              <svg class="h-5 w-5 text-primary" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.95a8.24 8.24 0 0 0 4.84 1.56V6.97a4.85 4.85 0 0 1-1.07-.28z"/></svg>
-            </div>
-            <h3 class="font-mono text-sm font-bold text-foreground mb-1">TikTok</h3>
-            <p class="text-xs text-muted-foreground leading-relaxed">Quick clips & game highlights</p>
-          </a>
-        </div>
-
-        <!-- Contact Form -->
-        <div class="mt-16 max-w-2xl mx-auto">
-          <div class="bg-card border border-border rounded-2xl p-8 shadow-sm">
-            <h3 class="font-mono text-xl font-bold text-foreground mb-6 text-center">Send a Message</h3>
-            <form id="contact-form" class="flex flex-col gap-5">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div>
-                  <label for="name" class="block text-xs font-mono text-muted-foreground uppercase tracking-wider mb-2">Name</label>
-                  <input id="name" name="from_name" type="text" placeholder="Your name" required class="w-full bg-secondary/50 border border-border rounded-xl px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 focus:bg-card transition-colors" />
-                </div>
-                <div>
-                  <label for="email" class="block text-xs font-mono text-muted-foreground uppercase tracking-wider mb-2">Email</label>
-                  <input id="email" name="from_email" type="email" placeholder="your@email.com" required class="w-full bg-secondary/50 border border-border rounded-xl px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 focus:bg-card transition-colors" />
-                </div>
+            <!-- Featured Discord Card -->
+            <a data-link="social.discord" href="#" target="_blank" rel="noopener noreferrer" class="panel-pixel panel-pixel-hover mt-7 flex items-center gap-4 bg-card p-4">
+              <div class="w-11 h-11 rounded-md bg-primary text-primary-foreground flex items-center justify-center shrink-0">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.015.043.03.056a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
               </div>
-              <div>
-                <label for="subject" class="block text-xs font-mono text-muted-foreground uppercase tracking-wider mb-2">Subject</label>
-                <input id="subject" name="subject" type="text" placeholder="What is this about?" required class="w-full bg-secondary/50 border border-border rounded-xl px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 focus:bg-card transition-colors" />
+              <div class="min-w-0 flex-1">
+                <p class="font-display text-sm font-bold text-foreground">Join the Discord</p>
+                <p class="text-xs text-muted-foreground">Devlogs, playtests &amp; direct dev chat</p>
               </div>
-              <div>
-                <label for="message" class="block text-xs font-mono text-muted-foreground uppercase tracking-wider mb-2">Message</label>
-                <textarea id="message" name="message" rows="5" placeholder="Your message..." required class="w-full bg-secondary/50 border border-border rounded-xl px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 focus:bg-card transition-colors resize-none"></textarea>
+              <span class="font-mono text-xs text-primary font-semibold">&rarr;</span>
+            </a>
+
+            <!-- Direct Email + Copy Button -->
+            <div class="mt-3.5 flex items-center justify-between gap-3 rounded-lg border-2 border-border bg-card px-4 py-3">
+              <div class="min-w-0">
+                <p class="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Direct Email</p>
+                <a href="mailto:kankanstudios.support@gmail.com" class="text-xs sm:text-sm font-mono font-medium text-foreground hover:text-primary transition-colors truncate block">kankanstudios.support@gmail.com</a>
               </div>
-              <div id="form-status" class="hidden text-sm font-mono text-center px-4 py-3 rounded-xl"></div>
-              <button id="submit-btn" type="submit" class="w-full bg-primary text-primary-foreground px-6 py-3.5 rounded-xl font-mono text-sm font-semibold tracking-wider hover:bg-primary/90 transition-colors disabled:opacity-60 disabled:cursor-not-allowed">Send Message</button>
-            </form>
+              <button id="copy-email-btn" type="button" class="btn-pixel-secondary shrink-0 bg-secondary px-3 py-1.5 font-mono text-xs font-semibold text-foreground cursor-pointer">
+                Copy
+              </button>
+            </div>
+
+            <!-- Compact Social Grid -->
+            <div class="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <a data-link="social.github" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3 py-2.5 rounded-md border border-border bg-card text-xs font-mono font-medium text-foreground hover:border-primary/50 hover:text-primary transition-colors">
+                <svg class="h-4 w-4 text-primary shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                GitHub
+              </a>
+              <a data-link="social.linkedin" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3 py-2.5 rounded-md border border-border bg-card text-xs font-mono font-medium text-foreground hover:border-primary/50 hover:text-primary transition-colors">
+                <svg class="h-4 w-4 text-primary shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                LinkedIn
+              </a>
+              <a data-link="social.twitter" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3 py-2.5 rounded-md border border-border bg-card text-xs font-mono font-medium text-foreground hover:border-primary/50 hover:text-primary transition-colors">
+                <svg class="h-4 w-4 text-primary shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+                Twitter / X
+              </a>
+              <a data-link="social.instagram" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3 py-2.5 rounded-md border border-border bg-card text-xs font-mono font-medium text-foreground hover:border-primary/50 hover:text-primary transition-colors">
+                <svg class="h-4 w-4 text-primary shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                Instagram
+              </a>
+              <a data-link="social.youtube" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3 py-2.5 rounded-md border border-border bg-card text-xs font-mono font-medium text-foreground hover:border-primary/50 hover:text-primary transition-colors">
+                <svg class="h-4 w-4 text-primary shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+                YouTube
+              </a>
+              <a data-link="social.tiktok" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3 py-2.5 rounded-md border border-border bg-card text-xs font-mono font-medium text-foreground hover:border-primary/50 hover:text-primary transition-colors">
+                <svg class="h-4 w-4 text-primary shrink-0" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.95a8.24 8.24 0 0 0 4.84 1.56V6.97a4.85 4.85 0 0 1-1.07-.28z"/></svg>
+                TikTok
+              </a>
+            </div>
           </div>
+
+          <!-- Right Column: Contact Form -->
+          <div class="lg:col-span-7 fade-in" style="transition-delay: 80ms;">
+            <div class="panel-pixel bg-card p-6 sm:p-8">
+              <h3 class="font-display text-xl font-bold text-foreground mb-6">Send a Message</h3>
+              <form id="contact-form" class="flex flex-col gap-5">
+                <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="name" class="block text-xs font-mono text-muted-foreground uppercase tracking-wider mb-2">Name</label>
+                    <input id="name" name="from_name" type="text" placeholder="Your name" required class="w-full bg-secondary/50 border-2 border-border rounded-lg px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:bg-card transition-colors" />
+                  </div>
+                  <div>
+                    <label for="email" class="block text-xs font-mono text-muted-foreground uppercase tracking-wider mb-2">Email</label>
+                    <input id="email" name="from_email" type="email" placeholder="your@email.com" required class="w-full bg-secondary/50 border-2 border-border rounded-lg px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:bg-card transition-colors" />
+                  </div>
+                </div>
+                <div>
+                  <label for="subject" class="block text-xs font-mono text-muted-foreground uppercase tracking-wider mb-2">Subject</label>
+                  <input id="subject" name="subject" type="text" placeholder="What is this about?" required class="w-full bg-secondary/50 border-2 border-border rounded-lg px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:bg-card transition-colors" />
+                </div>
+                <div>
+                  <label for="message" class="block text-xs font-mono text-muted-foreground uppercase tracking-wider mb-2">Message</label>
+                  <textarea id="message" name="message" rows="5" placeholder="Your message..." required class="w-full bg-secondary/50 border-2 border-border rounded-lg px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:bg-card transition-colors resize-none"></textarea>
+                </div>
+                <div id="form-status" class="hidden text-sm font-mono text-center px-4 py-3 rounded-lg"></div>
+                <button id="submit-btn" type="submit" class="btn-pixel w-full bg-primary text-primary-foreground px-6 py-3.5 font-display text-sm font-semibold tracking-wider hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer">Send Message</button>
+              </form>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
@@ -530,13 +647,27 @@ stutter-free gameplay.</p>
   <!-- ==================== FOOTER (loaded from partials/footer.html) ==================== -->
   <div id="footer-placeholder"></div>
 
+  <!-- ==================== HOMEPAGE LIGHTBOX ==================== -->
+  <div id="home-lightbox" role="dialog" aria-modal="true" aria-label="Gameplay screenshot viewer" class="fixed inset-0 z-[200] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-200 bg-black/85 backdrop-blur-sm">
+    <button id="home-lb-close" type="button" aria-label="Close" class="absolute top-5 right-5 z-10 w-11 h-11 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+    <button id="home-lb-prev" type="button" aria-label="Previous screenshot" class="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-11 h-11 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+    </button>
+    <img id="home-lb-img" src="" alt="" class="max-w-[90vw] max-h-[82vh] object-contain rounded-lg shadow-2xl pixel-art" />
+    <button id="home-lb-next" type="button" aria-label="Next screenshot" class="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-11 h-11 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <div id="home-lb-caption" class="absolute bottom-5 left-1/2 -translate-x-1/2 font-mono text-xs text-white/85 bg-black/60 px-4 py-1.5 rounded-md"></div>
+  </div>
+
   <!-- ==================== SCRIPTS ==================== -->
-  <!-- Loads navbar + footer partials, site-wide [data-link] resolution, footer socials -->
   <script src="js/common.js"></script>
 
   <script>
     // Intersection Observer for scroll animations
-    const observerOptions = { threshold: 0.12 };
+    const observerOptions = { threshold: 0.1 };
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -550,12 +681,17 @@ stutter-free gameplay.</p>
       observer.observe(el);
     });
 
-    // Trigger hero animations on load
-    window.addEventListener('load', () => {
+    // Trigger hero animations immediately on DOM ready (do not wait for iframes/images)
+    function revealHero() {
       document.querySelectorAll('#hero-content .fade-in').forEach(el => {
         el.classList.add('visible');
       });
-    });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', revealHero);
+    } else {
+      revealHero();
+    }
 
     const EMAILJS_SERVICE_ID  = 'service_r9xn32w';
     const EMAILJS_TEMPLATE_ID = 'template_h8not64';
@@ -566,41 +702,159 @@ stutter-free gameplay.</p>
 
     function setStatus(msg, isError) {
       formStatus.textContent = msg;
-      formStatus.className = 'text-sm font-mono text-center px-4 py-3 rounded-xl ' +
+      formStatus.className = 'text-sm font-mono text-center px-4 py-3 rounded-lg ' +
         (isError
           ? 'bg-red-50 text-red-700 border border-red-200'
           : 'bg-green-50 text-green-700 border border-green-200');
     }
 
     contactForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
+      e.preventDefault();
 
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Sending...';
-    formStatus.className = 'hidden';
+      // Honeypot spam check
+      if (contactForm.querySelector('[name="website"]').value.trim() !== '') {
+        setStatus('Message sent! We will get back to you soon.', false);
+        contactForm.reset();
+        return;
+      }
 
-    const sentAt = new Date().toLocaleString('tr-TR', { dateStyle: 'medium', timeStyle: 'short' });
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      formStatus.className = 'hidden';
 
-    const templateParams = {
-      from_name:  contactForm.querySelector('[name="from_name"]').value,
-      from_email: contactForm.querySelector('[name="from_email"]').value,
-      subject:    contactForm.querySelector('[name="subject"]').value,
-      message:    contactForm.querySelector('[name="message"]').value,
-      sent_at:    sentAt,
-    };
+      const sentAt = new Date().toLocaleString('tr-TR', { dateStyle: 'medium', timeStyle: 'short' });
 
-    try {
-      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams);
-      setStatus('Message sent! I will get back to you soon.', false);
-      contactForm.reset();
-    } catch (err) {
-      setStatus(`Failed to send — please try emailing ${window.siteLinks?.social?.support_email || 'kankanstudios.support@gmail.com'} directly.`, true);
-      console.error('EmailJS error:', err);
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Send Message';
-    }
-  });
+      const templateParams = {
+        from_name:  contactForm.querySelector('[name="from_name"]').value,
+        from_email: contactForm.querySelector('[name="from_email"]').value,
+        subject:    contactForm.querySelector('[name="subject"]').value,
+        message:    contactForm.querySelector('[name="message"]').value,
+        sent_at:    sentAt,
+      };
+
+      try {
+        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams);
+        setStatus('Message sent! We will get back to you soon.', false);
+        contactForm.reset();
+      } catch (err) {
+        setStatus(`Failed to send — please try emailing ${window.siteLinks?.social?.support_email || 'kankanstudios.support@gmail.com'} directly.`, true);
+        console.error('EmailJS error:', err);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Message';
+      }
+    });
+
+    // Copy email button
+    (function initCopyEmail() {
+      const copyBtn = document.getElementById('copy-email-btn');
+      if (!copyBtn) return;
+      copyBtn.addEventListener('click', () => {
+        const email = window.siteLinks?.social?.support_email || 'kankanstudios.support@gmail.com';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(() => {
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1800);
+          }).catch(() => {});
+        }
+      });
+    })();
+
+    // Homepage screenshot lightbox + hero preview switcher
+    (function initHomeLightbox() {
+      const lb = document.getElementById('home-lightbox');
+      const lbImg = document.getElementById('home-lb-img');
+      const lbCap = document.getElementById('home-lb-caption');
+      const lbClose = document.getElementById('home-lb-close');
+      const lbPrev = document.getElementById('home-lb-prev');
+      const lbNext = document.getElementById('home-lb-next');
+      if (!lb) return;
+
+      const items = [
+        { src: 'images/press/screenshot2.webp', caption: 'Base Building — Castle & Crafting' },
+        { src: 'images/press/screenshot3.webp', caption: 'Underground Co-op — P2P Multiplayer' },
+        { src: 'images/press/screenshot6.webp', caption: 'Biomes & Combat — Surface & Enemies' },
+        { src: 'images/press/screenshot7.webp', caption: 'Dracula Boss Fight — Underground Lair' },
+        { src: 'images/press/screenshot4.webp', caption: 'Snow Biome — Procedural World' },
+        { src: 'images/press/screenshot8.webp', caption: 'Crafting & Inventory — Workbench UI' },
+        { src: 'images/deepbound.webp', caption: 'Deepbound — 2D Modular Sandbox Engine & Game' },
+        { src: 'images/shadow-of-roles.webp', caption: 'Shadow of Roles — Turn-Based Social Deduction RPG', pixel: false },
+        { src: 'images/press/screenshot1.webp', caption: 'Co-op Mining — Dynamic Cave Lighting' },
+        { src: 'images/press/screenshot5.webp', caption: 'Biomes & Bosses — Desert Encounters' },
+        { src: 'images/press/screenshot9.webp', caption: 'Explore Deeper — Torchlit Caverns' },
+      ];
+      let idx = 0;
+      let heroIdx = 0;
+
+      function render() {
+        lbImg.src = items[idx].src;
+        lbImg.alt = items[idx].caption;
+        lbImg.classList.toggle('pixel-art', items[idx].pixel !== false);
+        lbCap.textContent = `${items[idx].caption} (${idx + 1} / ${items.length})`;
+      }
+      function openAt(i) {
+        idx = i;
+        render();
+        lb.classList.remove('opacity-0', 'pointer-events-none');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeLb() {
+        lb.classList.add('opacity-0', 'pointer-events-none');
+        document.body.style.overflow = '';
+      }
+      function step(delta) {
+        idx = (idx + delta + items.length) % items.length;
+        render();
+      }
+
+      // Hero preview switcher
+      const heroImg = document.getElementById('hero-preview-img');
+      const heroCap = document.getElementById('hero-preview-caption');
+      const heroBtn = document.getElementById('hero-preview-btn');
+      const heroTabs = document.querySelectorAll('[data-hero-tab]');
+
+      heroTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const targetIdx = parseInt(tab.dataset.heroTab, 10);
+          if (!items[targetIdx]) return;
+          heroIdx = targetIdx;
+          if (heroImg) {
+            heroImg.src = items[heroIdx].src;
+            heroImg.alt = items[heroIdx].caption;
+          }
+          if (heroCap) heroCap.textContent = items[heroIdx].caption;
+          heroTabs.forEach(t => {
+            const active = t === tab;
+            t.classList.toggle('border-torch-soft', active);
+            t.classList.toggle('bg-cavern-card', active);
+            t.classList.toggle('text-white', active);
+            t.classList.toggle('font-semibold', active);
+            t.classList.toggle('border-cavern-border', !active);
+            t.classList.toggle('bg-cavern', !active);
+            t.classList.toggle('text-[#c7b6a5]', !active);
+            t.classList.toggle('font-medium', !active);
+          });
+        });
+      });
+
+      if (heroBtn) {
+        heroBtn.addEventListener('click', () => openAt(heroIdx));
+      }
+
+      document.querySelectorAll('[data-home-lb]').forEach(btn => {
+        btn.addEventListener('click', () => openAt(parseInt(btn.dataset.homeLb, 10)));
+      });
+      lbClose.addEventListener('click', closeLb);
+      lbPrev.addEventListener('click', e => { e.stopPropagation(); step(-1); });
+      lbNext.addEventListener('click', e => { e.stopPropagation(); step(1); });
+      lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', e => {
+        if (lb.classList.contains('pointer-events-none')) return;
+        if (e.key === 'Escape') closeLb();
+        if (e.key === 'ArrowLeft') step(-1);
+        if (e.key === 'ArrowRight') step(1);
+      });
+    })();
   </script>
 </body>
 </html>

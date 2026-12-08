@@ -4,11 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#faf6f1" />
-  <title>Press Kit | KankanGames</title>
-  <meta name="description" content="KankanGames press kit — screenshots, factsheet, trailer, and contact for media." />
+  <title>Press Kit | KanKan Studios</title>
+  <meta name="description" content="KanKan Studios press kit — screenshots, factsheet, trailer, and contact for media." />
+  <link rel="icon" type="image/png" href="images/icon.png" />
+  <link rel="apple-touch-icon" href="images/icon.png" />
+  <link rel="canonical" href="https://kankangames.com/press.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KanKan Studios" />
+  <meta property="og:title" content="Deepbound Press Kit | KanKan Studios" />
+  <meta property="og:description" content="Screenshots, factsheet, trailer, downloadable press kit ZIP, and media contact for Deepbound by KanKan Studios." />
+  <meta property="og:url" content="https://kankangames.com/press.html" />
+  <meta property="og:image" content="https://kankangames.com/images/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Deepbound Press Kit | KanKan Studios" />
+  <meta name="twitter:description" content="Screenshots, factsheet, trailer, and media assets for Deepbound by KanKan Studios." />
+  <meta name="twitter:image" content="https://kankangames.com/images/og-cover.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="css/theme.css" />
   <script>
@@ -17,7 +32,8 @@
         extend: {
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
-            mono: ['Space Grotesk', 'monospace'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
             pixel: ['Silkscreen', 'monospace'],
           },
           colors: {
@@ -30,10 +46,15 @@
             secondary: '#f0e6da',
             'secondary-foreground': '#2c1810',
             muted: '#f0e6da',
-            'muted-foreground': '#8c7a6b',
+            'muted-foreground': '#68574b',
             accent: '#c49a6c',
             'accent-foreground': '#2c1810',
             border: '#ddd0c3',
+            torch: '#d97706',
+            'torch-soft': '#f59e0b',
+            cavern: '#1a1310',
+            'cavern-card': '#241b16',
+            'cavern-border': '#3a2b23',
           },
           borderRadius: { '2xl': '1rem' }
         },
@@ -43,17 +64,6 @@
   <style>
     html { scroll-behavior: smooth; }
     body { background-color: #faf6f1; color: #2c1810; }
-
-    @keyframes fade-up {
-      from { opacity: 0; transform: translateY(30px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade-up { animation: fade-up 0.8s ease-out forwards; }
-
-    .fade-in    { opacity: 0; transform: translateY(30px);  transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
-    .slide-left { opacity: 0; transform: translateX(-40px); transition: opacity 1s  ease-out, transform 1s  ease-out; }
-    .slide-right{ opacity: 0; transform: translateX( 40px); transition: opacity 1s  ease-out, transform 1s  ease-out; }
-    .fade-in.visible, .slide-left.visible, .slide-right.visible { opacity: 1; transform: none; }
 
     /* ── Lightbox ── */
     #lightbox { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
@@ -110,8 +120,8 @@
     <!-- ==================== HERO ==================== -->
     <section id="section-hero" class="relative min-h-[80vh] flex items-center justify-center overflow-hidden">
       <div id="hero-bg" class="absolute inset-0">
-        <div class="absolute inset-0 bg-background/75"></div>
-        <div class="absolute inset-0 bg-gradient-to-b from-background/40 via-background/20 to-background"></div>
+        <div class="absolute inset-0 bg-background/82"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-background/40 via-background/25 to-background"></div>
       </div>
       <div class="absolute inset-0 opacity-[0.04]" style="background-image: linear-gradient(#c49a6c 1px, transparent 1px), linear-gradient(90deg, #c49a6c 1px, transparent 1px); background-size: 60px 60px;"></div>
       <div class="relative z-10 text-center px-6 max-w-5xl mx-auto pt-24">
@@ -125,12 +135,12 @@
           </h1>
           <p id="hero-short-desc" class="hidden mt-6 text-base md:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed fade-in"></p>
           <div id="hero-ctas" class="hidden mt-10 flex-wrap items-center justify-center gap-4 fade-in">
-            <a id="hero-steam-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-pixel hidden inline-flex items-center gap-2 bg-primary text-primary-foreground px-7 py-3 font-mono text-sm font-semibold tracking-wider hover:bg-primary/90 transition-colors">
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            <a id="hero-steam-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-pixel hidden inline-flex items-center gap-2 bg-primary text-primary-foreground px-7 py-3 font-display text-sm font-semibold tracking-wider hover:bg-primary/90 transition-colors">
+              <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
               View on Steam
             </a>
-            <a id="hero-download-btn" href="#" class="hidden inline-flex items-center gap-2 border border-border bg-card/80 text-foreground px-7 py-3 rounded-xl font-mono text-sm font-semibold tracking-wider hover:border-primary/40 hover:text-primary transition-colors">
-              <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <a id="hero-download-btn" href="#" download class="btn-pixel-secondary hidden inline-flex items-center gap-2 bg-card/90 text-foreground px-7 py-3 font-display text-sm font-semibold tracking-wider">
+              <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
               Download Press Kit
             </a>
           </div>
@@ -139,11 +149,13 @@
     </section>
 
     <!-- ==================== STEAM WIDGET ==================== -->
-    <section class="relative pb-16 lg:pb-20">
+    <section class="relative py-12 lg:py-16 bg-cavern text-[#f5ede4] cavern-glow">
       <div class="mx-auto max-w-4xl px-6 lg:px-8 text-center fade-in">
-        <p class="font-mono text-primary text-sm tracking-[0.3em] uppercase mb-3">Wishlist Now</p>
-        <div class="steam-widget panel-pixel overflow-hidden">
-          <iframe src="https://store.steampowered.com/widget/4508390/" title="Deepbound on Steam" loading="lazy"></iframe>
+        <p class="font-mono text-torch-soft text-xs tracking-[0.28em] uppercase mb-3">Wishlist Now</p>
+        <div class="panel-cavern p-2.5 max-w-[668px] mx-auto">
+          <div class="steam-widget overflow-hidden rounded-[4px]">
+            <iframe src="https://store.steampowered.com/widget/4508390/" title="Deepbound on Steam" loading="lazy"></iframe>
+          </div>
         </div>
       </div>
     </section>
@@ -156,7 +168,7 @@
           <h2 class="font-pixel text-3xl md:text-4xl font-bold text-foreground">FACTSHEET</h2>
         </div>
         <div class="max-w-4xl mx-auto fade-in">
-          <div class="bg-card border border-border rounded-2xl shadow-sm overflow-hidden">
+          <div class="panel-pixel bg-card overflow-hidden">
             <div id="factsheet-grid" class="divide-y divide-border"></div>
           </div>
         </div>
@@ -170,7 +182,7 @@
           <p class="font-mono text-primary text-sm tracking-[0.3em] uppercase mb-3">Overview</p>
           <h2 class="font-pixel text-3xl md:text-4xl font-bold text-foreground">DESCRIPTION</h2>
         </div>
-        <div class="bg-card border border-border rounded-2xl p-8 lg:p-12 shadow-sm fade-in">
+        <div class="panel-pixel bg-card p-8 lg:p-12 fade-in">
           <p id="desc-short" class="hidden text-lg text-foreground font-medium leading-relaxed mb-6 pb-6 border-b border-border"></p>
           <div id="desc-long" class="hidden text-muted-foreground leading-relaxed space-y-4"></div>
         </div>
@@ -207,7 +219,7 @@
           <h2 class="font-pixel text-3xl md:text-4xl font-bold text-foreground">TRAILER</h2>
         </div>
         <div class="fade-in rounded-2xl overflow-hidden border border-border shadow-sm aspect-video bg-secondary">
-          <iframe id="trailer-iframe" src="" title="Game Trailer" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <iframe id="trailer-iframe" src="" title="Game Trailer" loading="lazy" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
       </div>
     </section>
@@ -218,7 +230,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
           <div class="slide-left">
             <p class="font-mono text-primary text-sm tracking-[0.3em] uppercase mb-4">About the Studio</p>
-            <h2 id="studio-name-heading" class="font-mono text-3xl md:text-4xl lg:text-5xl font-bold text-foreground leading-tight mb-6"></h2>
+            <h2 id="studio-name-heading" class="font-pixel text-2xl md:text-3xl lg:text-4xl font-bold text-foreground leading-tight mb-6"></h2>
             <p id="studio-about" class="text-muted-foreground leading-relaxed"></p>
           </div>
           <div class="slide-right flex flex-col gap-5 lg:pt-4">
@@ -271,14 +283,14 @@
 
         <!-- Asset Download -->
         <div id="asset-download-wrap" class="hidden max-w-2xl mx-auto">
-          <div class="bg-card border border-border rounded-2xl p-8 shadow-sm text-center fade-in">
-            <div class="w-16 h-16 rounded-2xl bg-primary/10 border border-primary/15 flex items-center justify-center mx-auto mb-5">
-              <svg class="h-7 w-7 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <div class="panel-pixel bg-card p-8 text-center fade-in">
+            <div class="w-16 h-16 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center mx-auto mb-5">
+              <svg class="h-7 w-7 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
             </div>
-            <h3 class="font-mono text-xl font-bold text-foreground mb-2">Full Press Kit Download</h3>
+            <h3 class="font-display text-xl font-bold text-foreground mb-2">Full Press Kit Download</h3>
             <p class="text-sm text-muted-foreground mb-6 leading-relaxed">Logos, screenshots, key art, capsule images — everything you need, packaged in one ZIP file.</p>
-            <a id="asset-download-link" href="#" class="inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-3.5 rounded-xl font-mono text-sm font-semibold tracking-wider hover:bg-primary/90 transition-colors">
-              <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <a id="asset-download-link" href="#" download class="btn-pixel inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-3.5 font-display text-sm font-semibold tracking-wider hover:bg-primary/90">
+              <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
               Download ZIP
             </a>
           </div>
@@ -290,6 +302,47 @@
 
   <!-- ==================== FOOTER (loaded from partials/footer.html) ==================== -->
   <div id="footer-placeholder"></div>
+
+  <!-- ==================== LIGHTBOX ==================== -->
+  <div id="lightbox"
+       role="dialog"
+       aria-modal="true"
+       aria-label="Screenshot viewer"
+       class="fixed inset-0 z-[200] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300"
+       style="background: rgba(0,0,0,0.85);">
+
+    <!-- Close button -->
+    <button id="lightbox-close"
+            class="absolute top-5 right-5 z-10 w-11 h-11 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/25 text-white"
+            aria-label="Close">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+
+    <!-- Prev arrow -->
+    <button id="lb-prev" class="lb-nav-btn" aria-label="Previous image">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+      </svg>
+    </button>
+
+    <!-- Image -->
+    <img id="lightbox-img"
+         src=""
+         alt=""
+         class="max-w-[90vw] max-h-[90vh] object-contain rounded-xl shadow-2xl pixel-art" />
+
+    <!-- Next arrow -->
+    <button id="lb-next" class="lb-nav-btn" aria-label="Next image">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+      </svg>
+    </button>
+
+    <!-- Counter -->
+    <div id="lb-counter"></div>
+  </div>
 
   <!-- ==================== SCRIPTS ==================== -->
   <script>
@@ -350,7 +403,7 @@
         const img = document.createElement('img');
         img.src = m.keyArt;
         img.alt = '';
-        img.className = 'w-full h-full object-cover';
+        img.className = 'w-full h-full object-cover pixel-art';
         bg.prepend(img);
       }
       if (has(m.logo)) {
@@ -451,9 +504,8 @@
       if (has(g.features)) {
         show(document.getElementById('section-features'));
         document.getElementById('features-grid').innerHTML = g.features.map((f, i) => `
-          <div class="fade-in group relative bg-card border border-border rounded-2xl p-6 shadow-sm hover:border-primary/30 hover:shadow-md transition-all duration-700" style="transition-delay:${i * 60}ms;">
-            <div class="absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-            <div class="w-10 h-10 rounded-xl bg-primary/10 border border-primary/15 flex items-center justify-center mb-4 group-hover:bg-primary/15 transition-colors">
+          <div class="fade-in group relative bg-card border-2 border-border rounded-lg p-6 shadow-[3px_3px_0_0_rgba(44,24,16,0.08)] hover:border-primary/50 transition-all" style="transition-delay:${i * 40}ms;">
+            <div class="w-10 h-10 rounded-md bg-primary/10 border border-primary/20 flex items-center justify-center mb-4 group-hover:bg-primary/15 transition-colors">
               <svg class="h-5 w-5 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
             </div>
             <p class="text-sm font-medium text-foreground leading-relaxed">${esc(f)}</p>
@@ -465,14 +517,14 @@
       if (has(m.screenshots)) {
         show(document.getElementById('section-screenshots'));
         document.getElementById('screenshots-grid').innerHTML = m.screenshots.map((src, i) => `
-          <div class="fade-in group relative aspect-video rounded-2xl overflow-hidden border border-border shadow-sm cursor-pointer" style="transition-delay:${i * 50}ms;" title="Click to enlarge">
-            <img src="${esc(src)}" alt="Screenshot ${i + 1}" data-lb="1" data-lb-index="${i}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 cursor-pointer" loading="lazy" />
+          <button type="button" data-lb="1" data-lb-index="${i}" class="fade-in group relative block w-full aspect-video rounded-lg overflow-hidden border-2 border-border shadow-[3px_3px_0_0_rgba(44,24,16,0.08)] hover:border-primary/50 transition-colors cursor-pointer text-left" style="transition-delay:${i * 35}ms;" title="Click to enlarge">
+            <img src="${esc(src)}" alt="Screenshot ${i + 1}" class="w-full h-full object-cover pixel-art transition-transform duration-700 group-hover:scale-105" loading="lazy" />
             <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
               <div class="w-10 h-10 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center">
                 <svg class="h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
               </div>
             </div>
-          </div>
+          </button>
         `).join('');
         initLightbox(m.screenshots);
       }
@@ -611,12 +663,7 @@
     }
 
     function initHeroAnims() {
-      window.addEventListener('load', () => {
-        document.querySelectorAll('#hero-content .fade-in').forEach(el => el.classList.add('visible'));
-      });
-      setTimeout(() => {
-        document.querySelectorAll('#hero-content .fade-in').forEach(el => el.classList.add('visible'));
-      }, 100);
+      document.querySelectorAll('#hero-content .fade-in').forEach(el => el.classList.add('visible'));
     }
 
     // ── lightbox ─────────────────────────────────────────────────────────────
@@ -691,10 +738,10 @@
         if (e.key === 'ArrowRight') goTo(currentIndex + 1);
       });
 
-      // Grid click — open at the clicked image's index
+      // Grid click — open at the clicked item's index
       document.getElementById('screenshots-grid').addEventListener('click', e => {
-        const img = e.target.closest('img[data-lb]');
-        if (img) openAt(parseInt(img.dataset.lbIndex, 10));
+        const trigger = e.target.closest('[data-lb]');
+        if (trigger) openAt(parseInt(trigger.dataset.lbIndex, 10));
       });
     }
 
@@ -708,47 +755,5 @@
       document.addEventListener('DOMContentLoaded', renderPress);
     }
   </script>
-
-  <!-- ==================== LIGHTBOX ==================== -->
-  <div id="lightbox"
-       role="dialog"
-       aria-modal="true"
-       aria-label="Screenshot viewer"
-       class="fixed inset-0 z-[200] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300"
-       style="background: rgba(0,0,0,0.85);">
-
-    <!-- Close button -->
-    <button id="lightbox-close"
-            class="absolute top-5 right-5 z-10 w-11 h-11 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/25 text-white"
-            aria-label="Close">
-      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-      </svg>
-    </button>
-
-    <!-- Prev arrow -->
-    <button id="lb-prev" class="lb-nav-btn" aria-label="Previous image">
-      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
-      </svg>
-    </button>
-
-    <!-- Image -->
-    <img id="lightbox-img"
-         src=""
-         alt=""
-         class="max-w-[90vw] max-h-[90vh] object-contain rounded-xl shadow-2xl" />
-
-    <!-- Next arrow -->
-    <button id="lb-next" class="lb-nav-btn" aria-label="Next image">
-      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-      </svg>
-    </button>
-
-    <!-- Counter -->
-    <div id="lb-counter"></div>
-  </div>
-
 </body>
 </html>

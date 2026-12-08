@@ -1,39 +1,164 @@
 /* ====================================================================
-   KankanGames shared theme layer
-   Pixel-font accents + Deepbound-inspired UI treatments (chunky
-   "game panel" buttons/badges, Steam widget sizing). Loaded on every
-   page after the Tailwind CDN script — keep selectors additive so
-   nothing here needs to fight Tailwind's utility classes.
+   KanKan Studios shared theme layer
+   Pixel-craft indie studio design system: chunky buttons/panels,
+   dark underground cavern surfaces, WCAG AA technical notes, clean
+   syntax-highlighted code window, and snappy scroll reveals.
+   Loaded on every page after the Tailwind CDN script.
    ==================================================================== */
 
 .font-pixel {
   font-family: 'Silkscreen', 'Space Grotesk', monospace;
 }
 
-/* Chunky retro "game button" — used for Steam CTAs. Hard edge instead
-   of a soft shadow, and a tactile press animation on click. */
+.font-display {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+}
+
+/* Chunky retro "game button" — primary CTA */
 .btn-pixel {
   border-radius: 6px;
-  border: 2px solid rgba(44, 24, 16, 0.35);
-  box-shadow: 3px 3px 0 0 rgba(44, 24, 16, 0.28);
+  border: 2px solid rgba(44, 24, 16, 0.45);
+  box-shadow: 3px 3px 0 0 rgba(44, 24, 16, 0.35);
   transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease;
 }
 .btn-pixel:hover {
   transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 0 rgba(44, 24, 16, 0.28);
+  box-shadow: 4px 4px 0 0 rgba(44, 24, 16, 0.35);
 }
 .btn-pixel:active {
   transform: translate(2px, 2px);
-  box-shadow: 0 0 0 0 rgba(44, 24, 16, 0.28);
+  box-shadow: 0 0 0 0 rgba(44, 24, 16, 0.35);
 }
 
-/* Blocky panel border for game-related cards (Steam widget wrapper,
-   factsheet, hero badges) — sharper corners + hard drop shadow. */
+/* Light secondary pixel button */
+.btn-pixel-secondary {
+  border-radius: 6px;
+  border: 2px solid #c7b6a5;
+  box-shadow: 3px 3px 0 0 rgba(44, 24, 16, 0.14);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+.btn-pixel-secondary:hover {
+  border-color: #8b5e3c;
+  color: #8b5e3c;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 0 rgba(44, 24, 16, 0.18);
+}
+.btn-pixel-secondary:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 0 rgba(44, 24, 16, 0.18);
+}
+
+/* Dark-surface pixel button (used on cavern sections) */
+.btn-pixel-dark {
+  border-radius: 6px;
+  border: 2px solid rgba(245, 158, 11, 0.55);
+  box-shadow: 3px 3px 0 0 rgba(0, 0, 0, 0.55);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease;
+}
+.btn-pixel-dark:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 0 rgba(0, 0, 0, 0.65);
+}
+.btn-pixel-dark:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.55);
+}
+
+/* Blocky panel border for cards, factsheets & game frames */
 .panel-pixel {
   border-radius: 8px;
-  border: 2px solid rgba(44, 24, 16, 0.35);
-  box-shadow: 4px 4px 0 0 rgba(44, 24, 16, 0.16);
+  border: 2px solid rgba(44, 24, 16, 0.24);
+  box-shadow: 4px 4px 0 0 rgba(44, 24, 16, 0.12);
 }
+
+.panel-pixel-hover {
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.2s ease;
+}
+.panel-pixel-hover:hover {
+  border-color: rgba(139, 94, 60, 0.65);
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 0 rgba(44, 24, 16, 0.16);
+}
+
+/* Dark cavern panel */
+.panel-cavern {
+  border-radius: 8px;
+  border: 2px solid #3a2b23;
+  background-color: #241b16;
+  box-shadow: 4px 4px 0 0 rgba(0, 0, 0, 0.45);
+}
+
+/* Crisp blocky tag badge */
+.tag-pixel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 4px;
+  border: 1.5px solid #d5c5b6;
+  background-color: #f0e6da;
+  color: #2c1810;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.25rem 0.625rem;
+}
+
+/* Torch-amber live status badge ("Demo Available", "Playable") */
+.badge-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 4px;
+  border: 1.5px solid rgba(217, 119, 6, 0.45);
+  background-color: #fef3c7;
+  color: #92400e;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.625rem;
+}
+.badge-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background-color: #d97706;
+  animation: glow-pulse 2.2s ease-in-out infinite;
+}
+
+/* Technical engineering tag (WCAG AA compliant) */
+.teknik-not {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  color: #68574b;
+  background: #f0e6da;
+  border: 1px solid #ddd0c3;
+  border-radius: 4px;
+  padding: 3px 8px;
+  letter-spacing: 0.02em;
+}
+
+/* Subtle warm torch glow for dark underground cavern band */
+.cavern-glow {
+  background-image: radial-gradient(ellipse at 50% 0%, rgba(217, 119, 6, 0.13), transparent 60%);
+}
+
+/* Clean syntax-highlighted code window */
+.code-window {
+  background-color: #1a1310;
+  color: #f5ede4;
+  border-radius: 8px;
+  border: 2px solid #3a2b23;
+  box-shadow: 4px 4px 0 0 rgba(44, 24, 16, 0.18);
+  font-family: 'JetBrains Mono', monospace;
+}
+.code-window .tok-kw { color: #f59e0b; }
+.code-window .tok-type { color: #93c5fd; }
+.code-window .tok-fn { color: #fcd34d; }
+.code-window .tok-str { color: #86efac; }
+.code-window .tok-num { color: #fca5a5; }
+.code-window .tok-cmt { color: #9c8879; font-style: italic; }
 
 /* Official Steam store widget embed. Valve serves this at a fixed
    646x190 — scale it down on narrow screens instead of overflowing. */
@@ -48,4 +173,87 @@
   aspect-ratio: 646 / 190;
   height: auto;
   border: 0;
+}
+
+/* Crisp pixel art rendering for game screenshots & key art */
+.pixel-art {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Snappy entrance & scroll-reveal animations */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+.animate-fade-up {
+  animation: fade-up 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.animate-glow-pulse {
+  animation: glow-pulse 2.6s ease-in-out infinite;
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.slide-left {
+  opacity: 0;
+  transform: translateX(-24px);
+  transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1), transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.slide-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.slide-right {
+  opacity: 0;
+  transform: translateX(24px);
+  transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1), transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.slide-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Accessible keyboard focus ring */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #8b5e3c;
+  outline-offset: 2px;
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up,
+  .animate-glow-pulse,
+  .badge-live-dot,
+  .animate-bounce,
+  .hint-pop,
+  .shake {
+    animation: none !important;
+  }
+  .fade-in,
+  .slide-left,
+  .slide-right {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }

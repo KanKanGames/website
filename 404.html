@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#faf6f1" />
+  <title>Page Not Found | KanKan Studios</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" href="/images/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/theme.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            pixel: ['Silkscreen', 'monospace'],
+          },
+          colors: {
+            background: '#faf6f1',
+            foreground: '#2c1810',
+            card: '#ffffff',
+            primary: '#8b5e3c',
+            'primary-foreground': '#faf6f1',
+            secondary: '#f0e6da',
+            'muted-foreground': '#68574b',
+            border: '#ddd0c3',
+          },
+        },
+      },
+    }
+  </script>
+</head>
+<body class="font-sans antialiased bg-background text-foreground min-h-screen flex flex-col">
+  <header class="border-b border-border bg-background/95">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
+      <a href="/" class="flex items-center gap-2.5 group">
+        <img src="/images/icon.png" alt="" class="h-7 w-7 rounded-[4px] border border-foreground/25 pixel-art transition-transform group-hover:scale-105" />
+        <span class="font-pixel text-base font-bold tracking-tight text-foreground">
+          KanKan<span class="text-primary"> Studios</span>
+        </span>
+      </a>
+      <div class="hidden md:flex items-center gap-7">
+        <a href="/" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Home</a>
+        <a href="/#projects" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Projects</a>
+        <a href="/#contact" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Contact</a>
+        <a href="/minigames.html" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Minigames</a>
+        <a href="/press.html" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Press</a>
+        <a href="/wiki/" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Wiki</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center px-6 py-24">
+    <div class="text-center max-w-lg">
+      <p class="font-mono text-primary text-sm tracking-[0.3em] uppercase mb-4">Error 404</p>
+      <h1 class="font-pixel text-4xl md:text-6xl font-bold text-foreground mb-4">
+        PAGE <span class="text-primary">LOST</span>
+      </h1>
+      <p class="text-muted-foreground leading-relaxed mb-8">
+        You dug a little too deep — this page doesn't exist or has been moved.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="/" class="btn-pixel inline-flex items-center gap-2 bg-primary text-primary-foreground px-7 py-3 font-display text-sm font-semibold tracking-wider hover:bg-primary/90 transition-colors">
+          Back to Home
+        </a>
+        <a href="/minigames.html" class="btn-pixel-secondary inline-flex items-center gap-2 bg-card text-foreground px-7 py-3 font-display text-sm font-semibold tracking-wider">
+          Play Minigames
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-border bg-card py-6 text-center">
+    <p class="text-xs text-muted-foreground">Copyright 2026 KanKan Studios. All rights reserved.</p>
+  </footer>
+</body>
+</html>

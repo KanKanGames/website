@@ -1,6 +1,6 @@
-# KanKanGames Website
+# KanKan Studios Website
 
-Portfolio and studio website for **KanKanGames** — a performance-first game development studio. Live at [kankangames.com](https://kankangames.com).
+Portfolio and studio website for **KanKan Studios** — a performance-first game development studio. Live at [kankangames.com](https://kankangames.com).
 
 ## Stack
 
@@ -80,16 +80,19 @@ The site fetches this on page load. Empty strings (`""`) leave the link as `#`. 
 
 The game version lives in one file: `data/deepbound.json` (`{ "version": "0.1.2" }`). Bump it on every release. In the wiki, write `{{version}}` in any `.md` file (cover page included) and it is filled in from that JSON — never hard-code the number.
 
-### 5. Images
+### 5. Images & Press Kit Assets
 
-The following images are referenced in `index.html` but not included in the repo (add them to the `images/` folder):
+Page-displayed images are served as compressed `.webp` files alongside the original `.jpg`/`.png` source assets:
 
 | File | Used in |
 |------|---------|
-| `images/hero-bg.jpg` | Hero section background |
-| `images/deepbound.jpg` | Deepbound project card |
-| `images/shadow-of-roles.jpg` | Shadow of Roles project card |
-| `images/founder.jpg` | About / founder section |
+| `images/hero-bg.webp` | Hero section background |
+| `images/deepbound.webp` | Deepbound project card |
+| `images/shadow-of-roles.webp` | Shadow of Roles project card |
+| `images/code.webp` | About section — Custom Engine card |
+| `images/press/screenshot1.webp` – `9.webp` | Homepage gameplay showcase, About cards, and Press Kit |
+| `images/og-cover.jpg` | Open Graph / social share preview (1200×630) |
+| `assets/deepbound-press-kit.zip` | Downloadable press kit bundle (full-res PNGs, icons, factsheet) |
 
 ## Deployment
 

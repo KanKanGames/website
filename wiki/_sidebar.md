@@ -1,3 +1,4 @@
+- [← Back to KanKan Studios](https://kankangames.com/ ":ignore")
 - [Home](/)
 - [Getting Started](getting-started.md)
 - [Mechanics](mechanics.md)

@@ -8,7 +8,7 @@ Welcome to Deepbound! This page is for someone opening the game for the first ti
 
 Deepbound is a **2D adventure game** built around digging, crafting and survival in a block-based world. You chop trees, dive underground, mine ore and craft equipment; deep in the world, in the Castle Ruins, you summon **Dracula** and fight him. You can play alone or with a group of **up to 4 players**.
 
-- **Developer:** Kankan Studios
+- **Developer:** KanKan Studios
 - **Current version:** {{version}}
 - **Languages:** English, Turkish, German, Spanish, French, Japanese, Korean, Simplified Chinese
 

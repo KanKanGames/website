@@ -17,7 +17,7 @@
       "Crafting system for weapons, armor, and tools",
       "Boss encounters, including the formidable Dracula",
       "Online co-op multiplayer built from the ground up",
-      "Custom C# engine built for smooth, stutter-free gameplay"
+      "Powered by KanKan Engine (C++20) for smooth, stutter-free gameplay"
     ],
     "steamUrl": "https://store.steampowered.com/app/4508390/Deepbound",
     "steamAppId": "4508390",
@@ -28,25 +28,25 @@
     "name": "KanKan Studios",
     "foundedYear": "",
     "location": "Ankara, Turkey",
-    "about": "KanKan Studios is an independent game studio founded by three passionate developers, driven by a love for performance-first game development and systems programming. Every line of code is written with performance in mind — from custom engine architectures to low-level optimizations — with the goal of building software that runs as fast as theoretically possible.",
+    "about": "KanKan Studios is an independent game studio founded by three developers crafting replayable, multiplayer-first games. Every title is powered by our in-house KanKan Engine (C++20), giving us full control over performance, lighting, and cross-platform play.",
     "teamSize": "3",
     "previousGames": ["Shadow of Roles (Google Play)"]
   },
   "media": {
     "logo": "",
-    "keyArt": "",
+    "keyArt": "images/press/screenshot2.webp",
     "screenshots": [
-      "images/press/screenshot1.png",
-      "images/press/screenshot2.png",
-      "images/press/screenshot3.png",
-      "images/press/screenshot4.png",
-      "images/press/screenshot5.png",
-      "images/press/screenshot6.png",
-      "images/press/screenshot7.png",
-      "images/press/screenshot8.png",
-      "images/press/screenshot9.png"
+      "images/press/screenshot1.webp",
+      "images/press/screenshot2.webp",
+      "images/press/screenshot3.webp",
+      "images/press/screenshot4.webp",
+      "images/press/screenshot5.webp",
+      "images/press/screenshot6.webp",
+      "images/press/screenshot7.webp",
+      "images/press/screenshot8.webp",
+      "images/press/screenshot9.webp"
     ],
-    "icon": "",
+    "icon": "images/icon.png",
     "capsuleImages": []
   },
   "links": {
@@ -61,10 +61,10 @@
     "bluesky": "https://bsky.app/profile/kankanstudios.bsky.social"
   },
   "contact": {
-    "pressEmail": "",
+    "pressEmail": "kankanstudios.support@gmail.com",
     "businessEmail": "kankanstudios.support@gmail.com"
   },
   "awards": [],
   "quotes": [],
-  "downloadableAssetsZip": ""
+  "downloadableAssetsZip": "assets/deepbound-press-kit.zip"
 }

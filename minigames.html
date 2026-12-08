@@ -4,13 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#faf6f1" />
-  <title>Minigames | KankanGames</title>
-  <meta name="description" content="Free browser minigames by KankanGames. Play Countrydle and more, right in your browser." />
+  <title>Minigames | KanKan Studios</title>
+  <meta name="description" content="Free browser minigames by KanKan Studios. Play Countrydle and more, right in your browser." />
+  <link rel="icon" type="image/png" href="images/icon.png" />
+  <link rel="apple-touch-icon" href="images/icon.png" />
+  <link rel="canonical" href="https://kankangames.com/minigames.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KanKan Studios" />
+  <meta property="og:title" content="Minigames | KanKan Studios" />
+  <meta property="og:description" content="Free browser minigames by KanKan Studios. Play Countrydle and more, right in your browser." />
+  <meta property="og:url" content="https://kankangames.com/minigames.html" />
+  <meta property="og:image" content="https://kankangames.com/images/og-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Minigames | KanKan Studios" />
+  <meta name="twitter:description" content="Free browser minigames by KanKan Studios. Play Countrydle and more, right in your browser." />
+  <meta name="twitter:image" content="https://kankangames.com/images/og-cover.jpg" />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -21,7 +34,8 @@
         extend: {
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
-            mono: ['Space Grotesk', 'monospace'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
             pixel: ['Silkscreen', 'monospace'],
           },
           colors: {
@@ -34,10 +48,15 @@
             secondary: '#f0e6da',
             'secondary-foreground': '#2c1810',
             muted: '#f0e6da',
-            'muted-foreground': '#8c7a6b',
+            'muted-foreground': '#68574b',
             accent: '#c49a6c',
             'accent-foreground': '#2c1810',
             border: '#ddd0c3',
+            torch: '#d97706',
+            'torch-soft': '#f59e0b',
+            cavern: '#1a1310',
+            'cavern-card': '#241b16',
+            'cavern-border': '#3a2b23',
           },
           borderRadius: {
             '2xl': '1rem',
@@ -50,24 +69,6 @@
   <style>
     html { scroll-behavior: smooth; }
     body { background-color: #faf6f1; color: #2c1810; }
-
-    @keyframes fade-up {
-      from { opacity: 0; transform: translateY(24px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade-up { animation: fade-up 0.7s ease-out forwards; }
-
-    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease-out, transform 0.7s ease-out; }
-    .fade-in.visible { opacity: 1; transform: translateY(0); }
-
-    .teknik-not {
-      display: block;
-      margin-top: 12px;
-      font-size: 10px;
-      font-family: 'Space Grotesk', monospace;
-      color: #a89080;
-      letter-spacing: 0.05em;
-    }
   </style>
 </head>
 <body class="font-sans antialiased" data-nav-active="minigames" data-navbar-solid="true">
@@ -86,7 +87,7 @@
           MINI<span class="text-primary">GAMES</span>
         </h1>
         <p class="mt-4 text-muted-foreground leading-relaxed">
-          Small, self-contained games built by KankanGames — no download required. Pick one below and start playing.
+          Small, self-contained games built by KanKan Studios — no download required. Pick one below and start playing.
         </p>
       </div>
     </section>
@@ -97,36 +98,34 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
 
           <!-- Countrydle -->
-          <button
-            type="button"
-            data-game="countrydle.html"
-            class="game-card group text-left fade-in relative overflow-hidden rounded-2xl border border-border bg-card shadow-sm hover:shadow-md hover:border-primary/30 transition-all duration-500 p-8 flex flex-col"
+          <a
+            href="countrydle.html"
+            class="game-card panel-pixel panel-pixel-hover group text-left fade-in relative overflow-hidden bg-card p-8 flex flex-col"
           >
-            <div class="absolute top-0 left-8 right-8 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-            <div class="flex items-center gap-3 mb-4">
-              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-semibold bg-primary/10 text-primary border border-primary/20">Playable</span>
-              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-semibold bg-secondary text-secondary-foreground border border-border">Word / Trivia</span>
+            <div class="flex items-center gap-2.5 mb-5">
+              <span class="badge-live"><span class="badge-live-dot" aria-hidden="true"></span>Playable</span>
+              <span class="tag-pixel">Word / Trivia</span>
             </div>
-            <div class="w-12 h-12 rounded-xl bg-primary/10 border border-primary/15 flex items-center justify-center mb-6 group-hover:bg-primary/15 transition-colors">
-              <svg class="h-6 w-6 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
+            <div class="w-12 h-12 rounded-md bg-primary/10 border border-primary/20 flex items-center justify-center mb-5 group-hover:bg-primary/15 transition-colors">
+              <svg class="h-6 w-6 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
             </div>
-            <h3 class="font-mono text-xl font-bold text-foreground mb-2">Countrydle</h3>
+            <h3 class="font-display text-xl font-bold text-foreground mb-2">Countrydle</h3>
             <p class="text-sm text-muted-foreground leading-relaxed mb-6 flex-1">Guess the country from a shrinking set of clues. Four lives, five hints — how few do you need?</p>
-            <span class="inline-flex items-center gap-2 text-sm font-mono text-primary group-hover:gap-3 transition-all">
+            <span class="inline-flex items-center gap-2 text-sm font-mono font-semibold text-primary group-hover:gap-3 transition-all">
               Play now
-              <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7 7 7-7 7"/></svg>
+              <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7 7 7-7 7"/></svg>
             </span>
-          </button>
+          </a>
 
           <!-- Coming soon placeholder -->
-          <div class="fade-in relative overflow-hidden rounded-2xl border border-dashed border-border bg-card/50 p-8 flex flex-col opacity-70">
-            <div class="flex items-center gap-3 mb-4">
-              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-semibold bg-secondary text-secondary-foreground border border-border">Coming Soon</span>
+          <div class="fade-in relative overflow-hidden rounded-lg border-2 border-dashed border-border bg-card/50 p-8 flex flex-col opacity-75">
+            <div class="flex items-center gap-2.5 mb-5">
+              <span class="tag-pixel text-muted-foreground">Coming Soon</span>
             </div>
-            <div class="w-12 h-12 rounded-xl bg-secondary border border-border flex items-center justify-center mb-6">
-              <svg class="h-6 w-6 text-muted-foreground" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <div class="w-12 h-12 rounded-md bg-secondary border border-border flex items-center justify-center mb-5">
+              <svg class="h-6 w-6 text-muted-foreground" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             </div>
-            <h3 class="font-mono text-xl font-bold text-foreground mb-2">More Games</h3>
+            <h3 class="font-display text-xl font-bold text-foreground mb-2">More Games</h3>
             <p class="text-sm text-muted-foreground leading-relaxed flex-1">New minigames are on the way. Check back soon.</p>
           </div>
 
@@ -151,13 +150,6 @@
       });
     }, { threshold: 0.12 });
     document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-    // Selecting a game opens it
-    document.querySelectorAll('.game-card[data-game]').forEach(card => {
-      card.addEventListener('click', () => {
-        window.location.href = card.dataset.game;
-      });
-    });
   </script>
 </body>
 </html>
