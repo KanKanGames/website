@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#faf6f1" />
+  <meta name="theme-color" content="#0e0c0b" />
   <title>Privacy Policy | KanKan Studios</title>
   <meta name="description" content="Privacy Policy for kankangames.com — how KanKan Studios collects and handles information submitted through this site." />
   <link rel="icon" type="image/png" href="images/icon.png" />
@@ -19,69 +19,68 @@
   <link rel="stylesheet" href="css/fonts.css" />
   <link rel="stylesheet" href="css/tailwind.css" />
   <link rel="stylesheet" href="css/theme.css" />
-
-  <style>
-    body { background-color: #faf6f1; color: #2c1810; }
-  </style>
 </head>
-<body class="font-sans antialiased" data-navbar-solid="true">
+<body class="font-sans antialiased bg-background text-foreground" data-navbar-solid="true">
 
   <!-- @partial navbar -->
 <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent">
-  <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5 lg:px-8">
-    <a href="index.html" class="flex items-center gap-2.5 group">
-      <img src="images/icon.png" alt="" class="h-7 w-7 rounded-[4px] border border-foreground/25 pixel-art transition-transform group-hover:scale-105" />
-      <span class="font-pixel text-base font-bold tracking-tight text-foreground">
-        KanKan<span class="text-primary"> Studios</span>
+  <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-8">
+    <a href="index.html" class="flex items-center gap-3 group shrink-0">
+      <img src="images/icon.png" alt="" class="h-7 w-7 border border-border-strong pixel-art transition-transform group-hover:scale-105" />
+      <span class="flex items-baseline gap-2">
+        <span class="font-pixel text-base text-foreground">KANKAN</span>
+        <span class="font-mono text-xs tracking-[0.08em] uppercase text-muted-foreground hidden sm:inline">Studios</span>
       </span>
     </a>
 
     <!-- Desktop Nav -->
     <div class="hidden md:flex items-center gap-7">
-      <a href="index.html" data-nav="home" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Home</a>
-      <a href="index.html#projects" data-nav="projects" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Projects</a>
-      <a href="index.html#contact" data-nav="contact" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Contact</a>
-      <a href="minigames.html" data-nav="minigames" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Minigames</a>
-      <a href="press.html" data-nav="press" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Press</a>
-      <a href="wiki/" data-nav="wiki" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Wiki</a>
-      <a data-link="projects.deepbound.steam" href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer" class="btn-pixel hidden lg:inline-flex items-center gap-1.5 bg-primary text-primary-foreground px-3.5 py-1.5 font-display text-xs font-semibold tracking-wider hover:bg-primary/90">
-        <svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+      <a href="index.html#projects" data-nav="projects" class="font-display text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Games</a>
+      <a href="index.html#about" data-nav="about" class="font-display text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Studio</a>
+      <a href="minigames.html" data-nav="minigames" class="font-display text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Minigames</a>
+      <a href="press.html" data-nav="press" class="font-display text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Press</a>
+      <a href="wiki/" data-nav="wiki" class="font-display text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Wiki</a>
+      <a href="index.html#contact" data-nav="contact" class="font-display text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Contact</a>
+      <a data-link="projects.deepbound.steam" href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer" class="btn-studio !hidden lg:!inline-flex px-3.5 py-2 text-xs">
+        <span class="w-1.5 h-1.5 rounded-full bg-moss" aria-hidden="true"></span>
         Play Demo
+        <span aria-hidden="true">&nearr;</span>
       </a>
     </div>
 
     <!-- Mobile Menu Button -->
-    <button id="menu-btn" class="md:hidden text-foreground" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-      <svg id="menu-icon" class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-      <svg id="close-icon" class="h-6 w-6 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    <button id="menu-btn" class="md:hidden text-foreground p-1.5 border border-border bg-card/80" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <svg id="menu-icon" class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="square" stroke-linejoin="miter" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <svg id="close-icon" class="h-5 w-5 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="square" stroke-linejoin="miter" d="M6 18L18 6M6 6l12 12"/></svg>
     </button>
   </nav>
 
   <!-- Mobile Nav -->
-  <div id="mobile-menu" class="hidden md:hidden bg-background/98 backdrop-blur-xl border-b border-border">
-    <div class="flex flex-col px-6 py-6 gap-5">
-      <a href="index.html" data-nav="home" class="mobile-link text-base font-medium text-muted-foreground hover:text-primary transition-colors">Home</a>
-      <a href="index.html#projects" data-nav="projects" class="mobile-link text-base font-medium text-muted-foreground hover:text-primary transition-colors">Projects</a>
-      <a href="index.html#contact" data-nav="contact" class="mobile-link text-base font-medium text-muted-foreground hover:text-primary transition-colors">Contact</a>
-      <a href="minigames.html" data-nav="minigames" class="mobile-link text-base font-medium text-muted-foreground hover:text-primary transition-colors">Minigames</a>
-      <a href="press.html" data-nav="press" class="mobile-link text-base font-medium text-muted-foreground hover:text-primary transition-colors">Press</a>
-      <a href="wiki/" data-nav="wiki" class="mobile-link text-base font-medium text-muted-foreground hover:text-primary transition-colors">Wiki</a>
-      <a data-link="projects.deepbound.steam" href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer" class="btn-pixel mobile-link inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-4 py-2.5 font-display text-sm font-semibold tracking-wider mt-1">
-        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-        Play the Demo
+  <div id="mobile-menu" class="hidden md:hidden bg-background border-b border-border">
+    <div class="flex flex-col px-6 py-7 gap-4">
+      <a href="index.html" data-nav="home" class="mobile-link font-display text-2xl font-bold tracking-tight text-muted-foreground hover:text-foreground transition-colors py-1 border-b border-border/60">Home</a>
+      <a href="index.html#projects" data-nav="projects" class="mobile-link font-display text-2xl font-bold tracking-tight text-muted-foreground hover:text-foreground transition-colors py-1 border-b border-border/60">Games</a>
+      <a href="index.html#about" data-nav="about" class="mobile-link font-display text-2xl font-bold tracking-tight text-muted-foreground hover:text-foreground transition-colors py-1 border-b border-border/60">Studio</a>
+      <a href="minigames.html" data-nav="minigames" class="mobile-link font-display text-2xl font-bold tracking-tight text-muted-foreground hover:text-foreground transition-colors py-1 border-b border-border/60">Minigames</a>
+      <a href="press.html" data-nav="press" class="mobile-link font-display text-2xl font-bold tracking-tight text-muted-foreground hover:text-foreground transition-colors py-1 border-b border-border/60">Press</a>
+      <a href="wiki/" data-nav="wiki" class="mobile-link font-display text-2xl font-bold tracking-tight text-muted-foreground hover:text-foreground transition-colors py-1 border-b border-border/60">Wiki</a>
+      <a href="index.html#contact" data-nav="contact" class="mobile-link font-display text-2xl font-bold tracking-tight text-muted-foreground hover:text-foreground transition-colors py-1">Contact</a>
+      <a data-link="projects.deepbound.steam" href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer" class="btn-studio mobile-link w-full py-3.5 text-sm mt-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-moss" aria-hidden="true"></span>
+        Play Deepbound Demo &nearr;
       </a>
     </div>
   </div>
 </header>
 <!-- @end navbar -->
 
-  <main class="py-24 lg:py-32">
+  <main class="pt-32 pb-24 lg:pt-40 lg:pb-32">
     <div class="mx-auto max-w-3xl px-6 lg:px-8">
-      <p class="font-mono text-primary text-sm tracking-[0.3em] uppercase mb-4">Legal</p>
-      <h1 class="font-pixel text-3xl md:text-4xl font-bold text-foreground mb-2">Privacy Policy</h1>
-      <p class="text-sm text-muted-foreground mb-12">Last updated: December 8, 2026</p>
+      <p class="font-mono text-xs text-primary tracking-[0.08em] uppercase mb-3">Legal</p>
+      <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-foreground mb-2">Privacy Policy</h1>
+      <p class="font-mono text-xs text-muted-foreground mb-10">Last updated: December 8, 2026</p>
 
-      <div class="panel-pixel bg-card p-8 sm:p-10 max-w-none text-foreground leading-relaxed space-y-6">
+      <div class="border border-border bg-card p-7 sm:p-10 text-sm sm:text-base text-foreground/85 leading-relaxed space-y-6">
 
         <p>
           KanKan Studios ("we", "us", "our") operates the website kankangames.com
@@ -90,40 +89,40 @@
         </p>
 
         <p>
-          This policy covers the <strong>Site only</strong>. It does not cover
-          data processed by Valve/Steam when you play our games — that is
+          This policy covers the <strong class="text-foreground">Site only</strong>. It does not cover
+          data processed by Valve/Steam when you play our games &mdash; that is
           governed by Valve's own
-          <a href="https://store.steampowered.com/privacy_agreement" target="_blank" rel="noopener noreferrer" class="text-primary underline">Privacy Policy</a>.
+          <a href="https://store.steampowered.com/privacy_agreement" target="_blank" rel="noopener noreferrer" class="text-accent underline hover:text-foreground">Privacy Policy</a>.
         </p>
 
-        <h2 class="font-display text-xl font-bold text-foreground mt-10 mb-3">1. What We Collect</h2>
+        <h2 class="font-display text-xl font-bold text-foreground pt-4 border-t border-border">1. What We Collect</h2>
         <p>
-          <strong>Contact form.</strong> When you submit the "Send a Message"
+          <strong class="text-foreground">Contact form.</strong> When you submit the "Send a Message"
           form on this Site, we collect the information you provide: your
           name, email address, subject, and message content. This is sent to
           us via EmailJS, a third-party form-processing service, and
           delivered to our email inbox.
         </p>
         <p>
-          <strong>Launch notification signup.</strong> When you submit your
+          <strong class="text-foreground">Launch notification signup.</strong> When you submit your
           email address in the "Get Notified on Launch" form on the Site,
           that address is delivered to our inbox via EmailJS so we can notify
           you when Deepbound launches or receives major updates.
         </p>
         <p>
-          <strong>Self-hosted assets &amp; no tracking.</strong> Fonts and
+          <strong class="text-foreground">Self-hosted assets &amp; no tracking.</strong> Fonts and
           scripts are self-hosted on this Site. We do not load third-party font
           CDNs, analytics, tracking cookies, or advertising scripts, and we do
           not track your browsing behavior.
         </p>
         <p>
-          <strong>Browser local storage.</strong> The Countrydle minigame stores
+          <strong class="text-foreground">Browser local storage.</strong> The Countrydle minigame stores
           your daily puzzle progress and streak statistics locally in your
-          browser's <code>localStorage</code> so your game state persists across
+          browser's <code class="font-mono text-xs bg-background border border-border px-1.5 py-0.5 text-accent">localStorage</code> so your game state persists across
           reloads. This data stays on your device and is never sent to a server.
         </p>
 
-        <h2 class="font-display text-xl font-bold text-foreground mt-10 mb-3">2. Why We Collect It</h2>
+        <h2 class="font-display text-xl font-bold text-foreground pt-4 border-t border-border">2. Why We Collect It</h2>
         <p>
           We use the information you submit through the contact form to read
           your message and reply to you. Email addresses submitted through the
@@ -132,30 +131,30 @@
           removal at any time by emailing us.
         </p>
 
-        <h2 class="font-display text-xl font-bold text-foreground mt-10 mb-3">3. Who We Share It With</h2>
-        <ul class="list-disc pl-6 space-y-2">
+        <h2 class="font-display text-xl font-bold text-foreground pt-4 border-t border-border">3. Who We Share It With</h2>
+        <ul class="list-disc pl-6 space-y-2 text-muted-foreground">
           <li>
-            <strong>EmailJS</strong> (emailjs.com) processes the form
+            <strong class="text-foreground">EmailJS</strong> (emailjs.com) processes the form
             submission and delivers it to our email inbox. EmailJS acts as
             our data processor for this purpose.
           </li>
           <li>
-            <strong>GitHub Pages</strong> (GitHub, Inc.) hosts and serves this
+            <strong class="text-foreground">GitHub Pages</strong> (GitHub, Inc.) hosts and serves this
             static Site and may process standard server access logs (such as IP
             address and user-agent) for security and reliability under
-            <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer" class="text-primary underline">GitHub's Privacy Statement</a>.
+            <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer" class="text-accent underline hover:text-foreground">GitHub's Privacy Statement</a>.
           </li>
           <li>
-            <strong>Optional external media &amp; links.</strong> Embedded game
+            <strong class="text-foreground">Optional external media &amp; links.</strong> Embedded game
             trailers are not loaded until you click to play them, at which
-            point your browser connects to <code>youtube-nocookie.com</code>.
+            point your browser connects to <code class="font-mono text-xs bg-background border border-border px-1.5 py-0.5 text-accent">youtube-nocookie.com</code>.
             Outbound links (such as Steam, Discord, and social profiles) are
             governed by those services' own privacy policies.
           </li>
           <li>We do not sell, rent, or share your information with any other third party.</li>
         </ul>
 
-        <h2 class="font-display text-xl font-bold text-foreground mt-10 mb-3">4. How Long We Keep It</h2>
+        <h2 class="font-display text-xl font-bold text-foreground pt-4 border-t border-border">4. How Long We Keep It</h2>
         <p>
           We retain contact form submissions (as email messages) for as long
           as reasonably necessary to respond to your inquiry, and no longer
@@ -165,40 +164,40 @@
           you request removal.
         </p>
 
-        <h2 class="font-display text-xl font-bold text-foreground mt-10 mb-3">5. Your Rights</h2>
+        <h2 class="font-display text-xl font-bold text-foreground pt-4 border-t border-border">5. Your Rights</h2>
         <p>If you are located in the EU/EEA or UK, you have rights under the GDPR including the right to:</p>
-        <ul class="list-disc pl-6 space-y-2">
+        <ul class="list-disc pl-6 space-y-2 text-muted-foreground">
           <li>Request access to the personal data we hold about you</li>
           <li>Request correction or deletion of that data</li>
           <li>Object to or restrict our processing of it</li>
           <li>Withdraw consent at any time (where processing is based on consent)</li>
         </ul>
-        <p>To exercise any of these rights, contact us at <a href="mailto:kankanstudios.support@gmail.com" class="text-primary underline">kankanstudios.support@gmail.com</a>.</p>
+        <p>To exercise any of these rights, contact us at <a href="mailto:kankanstudios.support@gmail.com" class="text-accent underline hover:text-foreground">kankanstudios.support@gmail.com</a>.</p>
 
-        <h2 class="font-display text-xl font-bold text-foreground mt-10 mb-3">6. Legal Basis for Processing</h2>
+        <h2 class="font-display text-xl font-bold text-foreground pt-4 border-t border-border">6. Legal Basis for Processing</h2>
         <p>
           We process the information you submit through the contact form
-          based on your <strong>consent</strong>, given by voluntarily
+          based on your <strong class="text-foreground">consent</strong>, given by voluntarily
           submitting the form.
         </p>
 
-        <h2 class="font-display text-xl font-bold text-foreground mt-10 mb-3">7. Children's Privacy</h2>
+        <h2 class="font-display text-xl font-bold text-foreground pt-4 border-t border-border">7. Children's Privacy</h2>
         <p>
           This Site is not directed at children under 13 (or the relevant age
           of consent in your jurisdiction), and we do not knowingly collect
           personal data from children through the contact form.
         </p>
 
-        <h2 class="font-display text-xl font-bold text-foreground mt-10 mb-3">8. Changes to This Policy</h2>
+        <h2 class="font-display text-xl font-bold text-foreground pt-4 border-t border-border">8. Changes to This Policy</h2>
         <p>
           We may update this policy from time to time. Changes will be posted
           on this page with an updated "Last updated" date.
         </p>
 
-        <h2 class="font-display text-xl font-bold text-foreground mt-10 mb-3">9. Contact Us</h2>
+        <h2 class="font-display text-xl font-bold text-foreground pt-4 border-t border-border">9. Contact Us</h2>
         <p>
           Questions about this policy or your data can be sent to:
-          <a href="mailto:kankanstudios.support@gmail.com" class="text-primary underline">kankanstudios.support@gmail.com</a>
+          <a href="mailto:kankanstudios.support@gmail.com" class="text-accent underline hover:text-foreground">kankanstudios.support@gmail.com</a>
         </p>
 
       </div>
@@ -206,52 +205,61 @@
   </main>
 
   <!-- @partial footer -->
-<footer class="relative border-t-2 border-border bg-card">
-  <div class="mx-auto max-w-7xl px-6 lg:px-8 py-16">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-      <!-- Brand -->
-      <div class="lg:col-span-2">
-        <a href="index.html" class="inline-flex items-center gap-2.5 group">
-          <img src="images/icon.png" alt="" class="h-7 w-7 rounded-[4px] border border-foreground/25 pixel-art transition-transform group-hover:scale-105" />
-          <span class="font-pixel text-base font-bold tracking-tight text-foreground">
-            KanKan<span class="text-primary"> Studios</span>
+<footer class="relative border-t border-border bg-[#0a0908] overflow-hidden">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8 pt-16 pb-10">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12">
+      <!-- Brand Column -->
+      <div class="md:col-span-6">
+        <a href="index.html" class="inline-flex items-center gap-3 group">
+          <img src="images/icon.png" alt="" class="h-7 w-7 border border-border-strong pixel-art transition-transform group-hover:scale-105" />
+          <span class="flex items-baseline gap-2">
+            <span class="font-pixel text-base text-foreground">KANKAN</span>
+            <span class="font-mono text-xs tracking-[0.08em] uppercase text-muted-foreground">Studios</span>
           </span>
         </a>
-        <p class="mt-4 text-sm text-muted-foreground leading-relaxed max-w-xs">Independent game studio crafting Deepbound, Shadow of Roles, and worlds built to play together.</p>
+        <p class="mt-4 text-sm text-muted-foreground leading-relaxed max-w-sm">
+          Three-person independent game studio building replayable, multiplayer-first worlds on our in-house C++20 engine.
+        </p>
+        <p class="mt-3 font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground/80">
+          Ankara, Turkey
+        </p>
         <!-- Filled dynamically by js/common.js -> renderFooterSocials() -->
-        <div id="footer-socials" class="flex flex-wrap gap-2.5 mt-6"></div>
+        <div id="footer-socials" class="flex flex-wrap gap-2 mt-6"></div>
       </div>
 
-      <!-- Projects Column -->
-      <div>
-        <h4 class="font-display text-sm font-semibold text-foreground uppercase tracking-wider mb-4">Projects</h4>
+      <!-- Games Column -->
+      <div class="md:col-span-3">
+        <h4 class="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground mb-4">Games</h4>
         <ul class="flex flex-col gap-2.5">
-          <li><a href="deepbound.html" class="text-sm text-muted-foreground hover:text-primary transition-colors">Deepbound</a></li>
-          <li><a href="deepbound.html#updates" class="text-sm text-muted-foreground hover:text-primary transition-colors">Patch Notes</a></li>
-          <li><a href="index.html#shadow-of-roles" class="text-sm text-muted-foreground hover:text-primary transition-colors">Shadow of Roles</a></li>
+          <li><a href="deepbound.html" class="text-sm text-foreground/85 hover:text-primary transition-colors">Deepbound</a></li>
+          <li><a href="deepbound.html#updates" class="text-sm text-foreground/85 hover:text-primary transition-colors">Patch Notes</a></li>
+          <li><a href="index.html#shadow-of-roles" class="text-sm text-foreground/85 hover:text-primary transition-colors">Shadow of Roles</a></li>
+          <li><a href="countrydle.html" class="text-sm text-foreground/85 hover:text-primary transition-colors">Countrydle</a></li>
         </ul>
       </div>
 
-      <!-- Company Column -->
-      <div>
-        <h4 class="font-display text-sm font-semibold text-foreground uppercase tracking-wider mb-4">Company</h4>
+      <!-- Studio Column -->
+      <div class="md:col-span-3">
+        <h4 class="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground mb-4">Studio</h4>
         <ul class="flex flex-col gap-2.5">
-          <li><a href="index.html#about" class="text-sm text-muted-foreground hover:text-primary transition-colors">About</a></li>
-          <li><a href="minigames.html" class="text-sm text-muted-foreground hover:text-primary transition-colors">Minigames</a></li>
-          <li><a href="index.html#contact" class="text-sm text-muted-foreground hover:text-primary transition-colors">Contact</a></li>
-          <li><a href="press.html" class="text-sm text-muted-foreground hover:text-primary transition-colors">Press</a></li>
-          <li><a href="wiki/" class="text-sm text-muted-foreground hover:text-primary transition-colors">Wiki</a></li>
-          <li><a href="privacy-policy.html" class="text-sm text-muted-foreground hover:text-primary transition-colors">Privacy Policy</a></li>
+          <li><a href="index.html#about" class="text-sm text-foreground/85 hover:text-primary transition-colors">About &amp; Crew</a></li>
+          <li><a href="press.html" class="text-sm text-foreground/85 hover:text-primary transition-colors">Press Kit</a></li>
+          <li><a href="wiki/" class="text-sm text-foreground/85 hover:text-primary transition-colors">Deepbound Wiki</a></li>
+          <li><a href="index.html#contact" class="text-sm text-foreground/85 hover:text-primary transition-colors">Contact</a></li>
+          <li><a href="privacy-policy.html" class="text-sm text-foreground/85 hover:text-primary transition-colors">Privacy Policy</a></li>
         </ul>
       </div>
     </div>
 
+    <!-- Oversized Watermark -->
+    <div class="mt-14 pt-6 border-t border-border/60 overflow-hidden" aria-hidden="true">
+      <p class="colophon-wordmark whitespace-nowrap text-center">KANKAN STUDIOS</p>
+    </div>
+
     <!-- Bottom Bar -->
-    <div class="mt-12 pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
-      <p class="text-xs text-muted-foreground">Copyright 2026 KanKan Studios. All rights reserved.</p>
-      <div class="flex gap-6">
-        <a href="privacy-policy.html" class="text-xs text-muted-foreground hover:text-primary transition-colors">Privacy Policy</a>
-      </div>
+    <div class="mt-6 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="font-mono text-xs text-muted-foreground tracking-wide">&copy; 2026 KanKan Studios</p>
+      <a href="privacy-policy.html" class="font-mono text-xs text-muted-foreground hover:text-foreground transition-colors">Privacy Policy</a>
     </div>
   </div>
 </footer>

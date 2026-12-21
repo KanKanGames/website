@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#faf6f1" />
+<meta name="theme-color" content="#0e0c0b" />
 <title>Countrydle | KanKan Studios</title>
 <meta name="description" content="Countrydle — guess the country from a shrinking set of clues. A daily browser minigame by KanKan Studios." />
 <link rel="icon" type="image/png" href="images/icon.png" />
@@ -25,20 +25,9 @@
 <link rel="stylesheet" href="css/theme.css" />
 
 <style>
-  html { scroll-behavior: smooth; }
-  body { background-color: #faf6f1; color: #2c1810; }
-
-  @keyframes fade-up {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes glow-pulse {
-    0%, 100% { opacity: 0.4; }
-    50% { opacity: 1; }
-  }
   @keyframes pop-in {
-    0% { opacity: 0; transform: scale(0.92); }
-    100% { opacity: 1; transform: scale(1); }
+    0% { opacity: 0; transform: translateY(6px); }
+    100% { opacity: 1; transform: translateY(0); }
   }
   @keyframes shake {
     10%, 90% { transform: translateX(-1px); }
@@ -46,64 +35,64 @@
     30%, 50%, 70% { transform: translateX(-4px); }
     40%, 60% { transform: translateX(4px); }
   }
-  .animate-fade-up { animation: fade-up 0.7s ease-out forwards; }
-  .animate-glow-pulse { animation: glow-pulse 3s ease-in-out infinite; }
-  .hint-pop { animation: pop-in 0.4s ease-out forwards; }
-  .shake { animation: shake 0.4s ease-in-out; }
+  .hint-pop { animation: pop-in 0.28s ease-out forwards; }
+  .shake { animation: shake 0.35s ease-in-out; }
 
-  .life-dot { transition: background-color 0.3s ease, transform 0.3s ease; }
-  .life-dot.lost { background-color: #ddd0c3 !important; transform: scale(0.85); }
+  .life-dot { transition: background-color 0.25s ease, transform 0.25s ease; }
+  .life-dot.lost { background-color: #2c2622 !important; transform: scale(0.85); }
 
   #suggestions::-webkit-scrollbar { width: 6px; }
-  #suggestions::-webkit-scrollbar-thumb { background: #ddd0c3; border-radius: 999px; }
+  #suggestions::-webkit-scrollbar-thumb { background: #3f3731; }
 </style>
 </head>
-<body class="font-sans antialiased" data-nav-active="minigames" data-navbar-solid="true">
+<body class="font-sans antialiased bg-background text-foreground" data-nav-active="minigames" data-navbar-solid="true">
 
-  <!-- ==================== NAVBAR (loaded from partials/navbar.html) ==================== -->
   <!-- @partial navbar -->
 <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent">
-  <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5 lg:px-8">
-    <a href="index.html" class="flex items-center gap-2.5 group">
-      <img src="images/icon.png" alt="" class="h-7 w-7 rounded-[4px] border border-foreground/25 pixel-art transition-transform group-hover:scale-105" />
-      <span class="font-pixel text-base font-bold tracking-tight text-foreground">
-        KanKan<span class="text-primary"> Studios</span>
+  <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-8">
+    <a href="index.html" class="flex items-center gap-3 group shrink-0">
+      <img src="images/icon.png" alt="" class="h-7 w-7 border border-border-strong pixel-art transition-transform group-hover:scale-105" />
+      <span class="flex items-baseline gap-2">
+        <span class="font-pixel text-base text-foreground">KANKAN</span>
+        <span class="font-mono text-xs tracking-[0.08em] uppercase text-muted-foreground hidden sm:inline">Studios</span>
       </span>
     </a>
 
     <!-- Desktop Nav -->
     <div class="hidden md:flex items-center gap-7">
-      <a href="index.html" data-nav="home" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Home</a>
-      <a href="index.html#projects" data-nav="projects" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Projects</a>
-      <a href="index.html#contact" data-nav="contact" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Contact</a>
-      <a href="minigames.html" data-nav="minigames" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Minigames</a>
-      <a href="press.html" data-nav="press" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Press</a>
-      <a href="wiki/" data-nav="wiki" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Wiki</a>
-      <a data-link="projects.deepbound.steam" href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer" class="btn-pixel hidden lg:inline-flex items-center gap-1.5 bg-primary text-primary-foreground px-3.5 py-1.5 font-display text-xs font-semibold tracking-wider hover:bg-primary/90">
-        <svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+      <a href="index.html#projects" data-nav="projects" class="font-display text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Games</a>
+      <a href="index.html#about" data-nav="about" class="font-display text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Studio</a>
+      <a href="minigames.html" data-nav="minigames" class="font-display text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Minigames</a>
+      <a href="press.html" data-nav="press" class="font-display text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Press</a>
+      <a href="wiki/" data-nav="wiki" class="font-display text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Wiki</a>
+      <a href="index.html#contact" data-nav="contact" class="font-display text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Contact</a>
+      <a data-link="projects.deepbound.steam" href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer" class="btn-studio !hidden lg:!inline-flex px-3.5 py-2 text-xs">
+        <span class="w-1.5 h-1.5 rounded-full bg-moss" aria-hidden="true"></span>
         Play Demo
+        <span aria-hidden="true">&nearr;</span>
       </a>
     </div>
 
     <!-- Mobile Menu Button -->
-    <button id="menu-btn" class="md:hidden text-foreground" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-      <svg id="menu-icon" class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-      <svg id="close-icon" class="h-6 w-6 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    <button id="menu-btn" class="md:hidden text-foreground p-1.5 border border-border bg-card/80" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <svg id="menu-icon" class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="square" stroke-linejoin="miter" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <svg id="close-icon" class="h-5 w-5 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="square" stroke-linejoin="miter" d="M6 18L18 6M6 6l12 12"/></svg>
     </button>
   </nav>
 
   <!-- Mobile Nav -->
-  <div id="mobile-menu" class="hidden md:hidden bg-background/98 backdrop-blur-xl border-b border-border">
-    <div class="flex flex-col px-6 py-6 gap-5">
-      <a href="index.html" data-nav="home" class="mobile-link text-base font-medium text-muted-foreground hover:text-primary transition-colors">Home</a>
-      <a href="index.html#projects" data-nav="projects" class="mobile-link text-base font-medium text-muted-foreground hover:text-primary transition-colors">Projects</a>
-      <a href="index.html#contact" data-nav="contact" class="mobile-link text-base font-medium text-muted-foreground hover:text-primary transition-colors">Contact</a>
-      <a href="minigames.html" data-nav="minigames" class="mobile-link text-base font-medium text-muted-foreground hover:text-primary transition-colors">Minigames</a>
-      <a href="press.html" data-nav="press" class="mobile-link text-base font-medium text-muted-foreground hover:text-primary transition-colors">Press</a>
-      <a href="wiki/" data-nav="wiki" class="mobile-link text-base font-medium text-muted-foreground hover:text-primary transition-colors">Wiki</a>
-      <a data-link="projects.deepbound.steam" href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer" class="btn-pixel mobile-link inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-4 py-2.5 font-display text-sm font-semibold tracking-wider mt-1">
-        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-        Play the Demo
+  <div id="mobile-menu" class="hidden md:hidden bg-background border-b border-border">
+    <div class="flex flex-col px-6 py-7 gap-4">
+      <a href="index.html" data-nav="home" class="mobile-link font-display text-2xl font-bold tracking-tight text-muted-foreground hover:text-foreground transition-colors py-1 border-b border-border/60">Home</a>
+      <a href="index.html#projects" data-nav="projects" class="mobile-link font-display text-2xl font-bold tracking-tight text-muted-foreground hover:text-foreground transition-colors py-1 border-b border-border/60">Games</a>
+      <a href="index.html#about" data-nav="about" class="mobile-link font-display text-2xl font-bold tracking-tight text-muted-foreground hover:text-foreground transition-colors py-1 border-b border-border/60">Studio</a>
+      <a href="minigames.html" data-nav="minigames" class="mobile-link font-display text-2xl font-bold tracking-tight text-muted-foreground hover:text-foreground transition-colors py-1 border-b border-border/60">Minigames</a>
+      <a href="press.html" data-nav="press" class="mobile-link font-display text-2xl font-bold tracking-tight text-muted-foreground hover:text-foreground transition-colors py-1 border-b border-border/60">Press</a>
+      <a href="wiki/" data-nav="wiki" class="mobile-link font-display text-2xl font-bold tracking-tight text-muted-foreground hover:text-foreground transition-colors py-1 border-b border-border/60">Wiki</a>
+      <a href="index.html#contact" data-nav="contact" class="mobile-link font-display text-2xl font-bold tracking-tight text-muted-foreground hover:text-foreground transition-colors py-1">Contact</a>
+      <a data-link="projects.deepbound.steam" href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer" class="btn-studio mobile-link w-full py-3.5 text-sm mt-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-moss" aria-hidden="true"></span>
+        Play Deepbound Demo &nearr;
       </a>
     </div>
   </div>
@@ -111,29 +100,29 @@
 <!-- @end navbar -->
 
   <div class="max-w-3xl mx-auto px-6 pt-28 lg:pt-32">
-    <a href="minigames.html" class="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground hover:text-primary transition-colors">&larr; All Minigames</a>
+    <a href="minigames.html" class="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground hover:text-foreground transition-colors">&larr; All Minigames</a>
   </div>
 
-  <main class="max-w-3xl mx-auto px-6 py-8 lg:py-10">
+  <main class="max-w-3xl mx-auto px-6 py-8 lg:py-12">
 
     <!-- ==================== TITLE ==================== -->
-    <div class="text-center animate-fade-up">
-      <p class="font-mono text-primary text-sm tracking-[0.3em] uppercase mb-4">Guess The Country</p>
-      <h1 class="font-pixel text-4xl md:text-5xl font-bold tracking-tight text-foreground">
+    <div class="text-center animate-fade-up pb-8 border-b border-border">
+      <p class="font-mono text-xs text-accent tracking-[0.08em] uppercase mb-3">Daily Puzzle</p>
+      <h1 class="font-pixel text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-foreground">
         COUNTRY<span class="text-primary">DLE</span>
       </h1>
-      <p class="mt-4 text-muted-foreground max-w-md mx-auto leading-relaxed">
+      <p class="mt-4 text-sm sm:text-base text-muted-foreground max-w-md mx-auto leading-relaxed">
         A clue is revealed. You have four guesses. Every wrong answer costs a life and unlocks a new clue.
       </p>
-      <div class="mt-5 flex items-center justify-center gap-3 text-xs font-mono">
-        <span id="mode-label" class="uppercase tracking-wider text-muted-foreground"></span>
-        <button id="practice-link" type="button" class="text-primary hover:underline">Practice round instead →</button>
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-4 text-xs font-mono">
+        <span id="mode-label" class="uppercase tracking-[0.08em] text-muted-foreground"></span>
+        <button id="practice-link" type="button" class="text-accent hover:text-foreground transition-colors cursor-pointer">Practice round instead &rarr;</button>
       </div>
     </div>
 
     <!-- ==================== LIVES ==================== -->
-    <div class="mt-10 flex items-center justify-center gap-3">
-      <span class="font-mono text-xs uppercase tracking-wider text-muted-foreground mr-1">Lives</span>
+    <div class="mt-8 flex items-center justify-center gap-3">
+      <span class="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground mr-1">Lives</span>
       <div id="lives" class="flex gap-2"></div>
     </div>
 
@@ -141,10 +130,10 @@
     <div id="hints" class="mt-8 flex flex-col gap-3"></div>
 
     <!-- ==================== RESULT BANNER ==================== -->
-    <div id="result" class="hidden mt-4 mb-4 rounded-lg border-2 px-5 py-4 text-center font-medium">
+    <div id="result" class="hidden mt-5 mb-5 border px-5 py-5 text-center font-medium">
       <p id="result-text"></p>
-      <div id="share-wrap" class="hidden mt-3 flex items-center justify-center">
-        <button id="shareButton" type="button" class="btn-pixel-secondary inline-flex items-center gap-2 bg-card px-4 py-2 text-xs font-mono font-semibold text-foreground cursor-pointer">
+      <div id="share-wrap" class="hidden mt-4 flex items-center justify-center">
+        <button id="shareButton" type="button" class="btn-outline px-4 py-2 text-xs font-mono cursor-pointer">
           <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
           <span id="shareButtonLabel">Share Result</span>
         </button>
@@ -164,91 +153,98 @@
             aria-expanded="false"
             aria-controls="suggestions"
             placeholder="Type a country name..."
-            class="w-full rounded-lg border-2 border-border bg-card px-5 py-3.5 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-colors"
+            class="w-full border border-border-strong bg-card px-4 py-3.5 text-sm sm:text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors"
           />
-          <div id="suggestions" role="listbox" class="hidden absolute z-20 mt-2 w-full max-h-56 overflow-y-auto rounded-lg border-2 border-border bg-card shadow-lg"></div>
+          <div id="suggestions" role="listbox" class="hidden absolute z-20 mt-1 w-full max-h-56 overflow-y-auto border border-border-strong bg-card shadow-2xl"></div>
         </div>
         <button
           id="guessButton"
-          class="btn-pixel shrink-0 bg-primary text-primary-foreground font-display font-semibold px-8 py-3.5 hover:bg-primary/90 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+          class="btn-studio shrink-0 px-8 py-3.5 text-sm disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
         >
           Guess
         </button>
       </div>
-      <p id="selectedHint" class="mt-2 text-xs font-mono text-muted-foreground text-center"></p>
+      <p id="selectedHint" class="mt-2.5 text-xs font-mono text-primary text-center"></p>
     </div>
 
     <!-- ==================== DEEPBOUND PROMO ==================== -->
-    <div class="panel-pixel bg-card p-4 sm:p-5 mt-12 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div class="border border-border bg-card p-5 mt-14 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-3.5 text-center sm:text-left">
-        <img src="images/icon.png" alt="" class="w-10 h-10 rounded-[4px] border border-foreground/20 pixel-art shrink-0 hidden sm:block" />
+        <img src="images/icon.png" alt="" class="w-9 h-9 border border-border-strong pixel-art shrink-0 hidden sm:block" />
         <div>
           <p class="font-display text-sm font-bold text-foreground">Enjoying Countrydle? Try Deepbound</p>
           <p class="text-xs text-muted-foreground mt-0.5">Our free 2D co-op survival sandbox demo is live on Steam.</p>
         </div>
       </div>
-      <a data-link="projects.deepbound.steam" href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer" class="btn-pixel shrink-0 inline-flex items-center gap-1.5 bg-primary text-primary-foreground px-4 py-2 font-display text-xs font-semibold tracking-wider hover:bg-primary/90">
-        Play Free Demo
+      <a data-link="projects.deepbound.steam" href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer" class="btn-studio shrink-0 px-4 py-2 text-xs">
+        Play Free Demo &nearr;
       </a>
     </div>
 
-    <p id="game-stats" class="mt-8 text-center teknik-not text-[11px] font-mono text-muted-foreground tracking-wider"></p>
+    <p id="game-stats" class="mt-8 text-center text-xs font-mono text-muted-foreground tracking-wider"></p>
   </main>
 
-  <!-- ==================== FOOTER (loaded from partials/footer.html) ==================== -->
   <!-- @partial footer -->
-<footer class="relative border-t-2 border-border bg-card">
-  <div class="mx-auto max-w-7xl px-6 lg:px-8 py-16">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-      <!-- Brand -->
-      <div class="lg:col-span-2">
-        <a href="index.html" class="inline-flex items-center gap-2.5 group">
-          <img src="images/icon.png" alt="" class="h-7 w-7 rounded-[4px] border border-foreground/25 pixel-art transition-transform group-hover:scale-105" />
-          <span class="font-pixel text-base font-bold tracking-tight text-foreground">
-            KanKan<span class="text-primary"> Studios</span>
+<footer class="relative border-t border-border bg-[#0a0908] overflow-hidden">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8 pt-16 pb-10">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12">
+      <!-- Brand Column -->
+      <div class="md:col-span-6">
+        <a href="index.html" class="inline-flex items-center gap-3 group">
+          <img src="images/icon.png" alt="" class="h-7 w-7 border border-border-strong pixel-art transition-transform group-hover:scale-105" />
+          <span class="flex items-baseline gap-2">
+            <span class="font-pixel text-base text-foreground">KANKAN</span>
+            <span class="font-mono text-xs tracking-[0.08em] uppercase text-muted-foreground">Studios</span>
           </span>
         </a>
-        <p class="mt-4 text-sm text-muted-foreground leading-relaxed max-w-xs">Independent game studio crafting Deepbound, Shadow of Roles, and worlds built to play together.</p>
+        <p class="mt-4 text-sm text-muted-foreground leading-relaxed max-w-sm">
+          Three-person independent game studio building replayable, multiplayer-first worlds on our in-house C++20 engine.
+        </p>
+        <p class="mt-3 font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground/80">
+          Ankara, Turkey
+        </p>
         <!-- Filled dynamically by js/common.js -> renderFooterSocials() -->
-        <div id="footer-socials" class="flex flex-wrap gap-2.5 mt-6"></div>
+        <div id="footer-socials" class="flex flex-wrap gap-2 mt-6"></div>
       </div>
 
-      <!-- Projects Column -->
-      <div>
-        <h4 class="font-display text-sm font-semibold text-foreground uppercase tracking-wider mb-4">Projects</h4>
+      <!-- Games Column -->
+      <div class="md:col-span-3">
+        <h4 class="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground mb-4">Games</h4>
         <ul class="flex flex-col gap-2.5">
-          <li><a href="deepbound.html" class="text-sm text-muted-foreground hover:text-primary transition-colors">Deepbound</a></li>
-          <li><a href="deepbound.html#updates" class="text-sm text-muted-foreground hover:text-primary transition-colors">Patch Notes</a></li>
-          <li><a href="index.html#shadow-of-roles" class="text-sm text-muted-foreground hover:text-primary transition-colors">Shadow of Roles</a></li>
+          <li><a href="deepbound.html" class="text-sm text-foreground/85 hover:text-primary transition-colors">Deepbound</a></li>
+          <li><a href="deepbound.html#updates" class="text-sm text-foreground/85 hover:text-primary transition-colors">Patch Notes</a></li>
+          <li><a href="index.html#shadow-of-roles" class="text-sm text-foreground/85 hover:text-primary transition-colors">Shadow of Roles</a></li>
+          <li><a href="countrydle.html" class="text-sm text-foreground/85 hover:text-primary transition-colors">Countrydle</a></li>
         </ul>
       </div>
 
-      <!-- Company Column -->
-      <div>
-        <h4 class="font-display text-sm font-semibold text-foreground uppercase tracking-wider mb-4">Company</h4>
+      <!-- Studio Column -->
+      <div class="md:col-span-3">
+        <h4 class="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground mb-4">Studio</h4>
         <ul class="flex flex-col gap-2.5">
-          <li><a href="index.html#about" class="text-sm text-muted-foreground hover:text-primary transition-colors">About</a></li>
-          <li><a href="minigames.html" class="text-sm text-muted-foreground hover:text-primary transition-colors">Minigames</a></li>
-          <li><a href="index.html#contact" class="text-sm text-muted-foreground hover:text-primary transition-colors">Contact</a></li>
-          <li><a href="press.html" class="text-sm text-muted-foreground hover:text-primary transition-colors">Press</a></li>
-          <li><a href="wiki/" class="text-sm text-muted-foreground hover:text-primary transition-colors">Wiki</a></li>
-          <li><a href="privacy-policy.html" class="text-sm text-muted-foreground hover:text-primary transition-colors">Privacy Policy</a></li>
+          <li><a href="index.html#about" class="text-sm text-foreground/85 hover:text-primary transition-colors">About &amp; Crew</a></li>
+          <li><a href="press.html" class="text-sm text-foreground/85 hover:text-primary transition-colors">Press Kit</a></li>
+          <li><a href="wiki/" class="text-sm text-foreground/85 hover:text-primary transition-colors">Deepbound Wiki</a></li>
+          <li><a href="index.html#contact" class="text-sm text-foreground/85 hover:text-primary transition-colors">Contact</a></li>
+          <li><a href="privacy-policy.html" class="text-sm text-foreground/85 hover:text-primary transition-colors">Privacy Policy</a></li>
         </ul>
       </div>
     </div>
 
+    <!-- Oversized Watermark -->
+    <div class="mt-14 pt-6 border-t border-border/60 overflow-hidden" aria-hidden="true">
+      <p class="colophon-wordmark whitespace-nowrap text-center">KANKAN STUDIOS</p>
+    </div>
+
     <!-- Bottom Bar -->
-    <div class="mt-12 pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
-      <p class="text-xs text-muted-foreground">Copyright 2026 KanKan Studios. All rights reserved.</p>
-      <div class="flex gap-6">
-        <a href="privacy-policy.html" class="text-xs text-muted-foreground hover:text-primary transition-colors">Privacy Policy</a>
-      </div>
+    <div class="mt-6 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="font-mono text-xs text-muted-foreground tracking-wide">&copy; 2026 KanKan Studios</p>
+      <a href="privacy-policy.html" class="font-mono text-xs text-muted-foreground hover:text-foreground transition-colors">Privacy Policy</a>
     </div>
   </div>
 </footer>
 <!-- @end footer -->
 
-  <!-- ==================== SCRIPTS ==================== -->
   <script src="js/common.js"></script>
 
   <script>
@@ -261,24 +257,17 @@
     let chosen = null;
     let guessCount = 0;
     let isFinished = false;
-    let hintsShown = 0; // how many hint cards are actually on screen right now
-    let isPracticeMode = false; // false = today's daily puzzle, true = free random round
+    let hintsShown = 0;
+    let isPracticeMode = false;
     let guessedNames = new Set();
     let activeSuggestionIndex = -1;
     let lastDailyWon = false;
 
-    // ── Daily puzzle selection ──────────────────────────────────────────────
-    // No server/database needed: every visitor computes the same "country of
-    // the day" purely from today's date, deterministically. Nothing is ever
-    // "marked as used" anywhere — the date itself IS the selection key.
     const DAY_MS = 86400000;
-    const DAILY_EPOCH = Date.UTC(2026, 0, 1); // fixed reference point — epoch day 0
+    const DAILY_EPOCH = Date.UTC(2026, 0, 1);
     const STORAGE_KEY = 'countrydle:daily';
     const STATS_KEY = 'countrydle:stats';
 
-    // Deterministic seeded PRNG (mulberry32) — same seed always produces the
-    // same sequence, so the shuffle below is reproducible across every
-    // browser/device without needing to store anything.
     function mulberry32(seed) {
       return function () {
         seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
@@ -304,17 +293,6 @@
       return Math.floor((todayUTC - DAILY_EPOCH) / DAY_MS);
     }
 
-    // Picks the deterministic "country of the day" for a given epoch day.
-    // Countries are referenced by a stable `id` (falls back to their index in
-    // data/countrydle.json if no `id` field is present), so the full list is
-    // cycled through in a shuffled order without repeats until it wraps —
-    // at which point a NEW seed (the cycle number) reshuffles the order, so
-    // lap 2 doesn't repeat lap 1's sequence.
-    //
-    // IMPORTANT when adding countries later: only APPEND new entries to the
-    // end of data/countrydle.json and give them ids that haven't been used
-    // before. Reordering or removing existing entries (or reusing an id)
-    // will shift which country past/future days point to.
     function pickDailyCountry(countries, epochDay) {
       const ids = countries.map((c, i) => (c.id !== undefined ? c.id : i));
       const total = ids.length;
@@ -325,9 +303,6 @@
       return countries[ids.indexOf(dailyId)];
     }
 
-    // ── "Already played today?" — purely local to this browser, via
-    // localStorage. This is per-person UX state, not the global daily pick,
-    // so it never needs a server either.
     function loadSavedDaily() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -349,9 +324,7 @@
           guessCount,
           won,
         }));
-      } catch (e) {
-        // localStorage disabled/full — silently skip persistence
-      }
+      } catch (e) {}
     }
 
     function loadStats() {
@@ -380,19 +353,17 @@
           stats.streak = 0;
         }
         localStorage.setItem(STATS_KEY, JSON.stringify(stats));
-      } catch (e) {
-        // localStorage disabled/full — silently skip
-      }
+      } catch (e) {}
     }
 
     function updateStatsFooter() {
       const el = document.getElementById('game-stats');
       if (!el || !COUNTRIES.length) return;
       const stats = loadStats();
-      const base = `Countrydle · ${COUNTRIES.length} countries, ${MAX_HINTS} clues each`;
+      const base = `Countrydle \u00b7 ${COUNTRIES.length} countries, ${MAX_HINTS} clues each`;
       if (stats.played > 0) {
         const rate = Math.round((stats.won / stats.played) * 100);
-        el.textContent = `${base} · Streak: ${stats.streak} · Played: ${stats.played} (${rate}% win)`;
+        el.textContent = `${base} \u00b7 Streak: ${stats.streak} \u00b7 Played: ${stats.played} (${rate}% win)`;
       } else {
         el.textContent = base;
       }
@@ -432,10 +403,10 @@
 
     function addHintCard(text, index) {
       const card = document.createElement('div');
-      card.className = 'hint-pop bg-card border-2 border-border rounded-lg px-5 py-4 flex items-center gap-4 shadow-[2px_2px_0_0_rgba(44,24,16,0.08)]';
+      card.className = 'hint-pop bg-card border border-border px-5 py-4 flex items-center gap-4';
       card.innerHTML = `
-        <span class="shrink-0 font-mono text-xs font-semibold text-accent-foreground bg-secondary border border-border rounded-[4px] h-7 w-7 flex items-center justify-center">${index + 1}</span>
-        <span class="text-foreground">${text}</span>
+        <span class="shrink-0 font-mono text-xs font-semibold text-accent border border-border-strong bg-background h-7 w-8 flex items-center justify-center">0${index + 1}</span>
+        <span class="text-sm sm:text-base text-foreground">${text}</span>
       `;
       hintsEl.appendChild(card);
       hintsShown++;
@@ -443,11 +414,9 @@
 
     function updateModeLabel() {
       modeLabelEl.textContent = isPracticeMode ? 'Practice round' : "Today's puzzle";
-      practiceLinkEl.textContent = isPracticeMode ? "Back to today's puzzle →" : 'Practice round instead →';
+      practiceLinkEl.textContent = isPracticeMode ? "Back to today's puzzle \u2192" : 'Practice round instead \u2192';
     }
 
-    // Resets the board and starts a fresh round for the given country.
-    // Shared by both the daily puzzle and practice mode.
     function buildRound(country) {
       isFinished = false;
       guessCount = 0;
@@ -475,7 +444,6 @@
       searchField.focus();
     }
 
-    // Today's deterministic puzzle — same country for every visitor today.
     function startDaily() {
       isPracticeMode = false;
       const epochDay = getTodayEpochDay();
@@ -483,17 +451,12 @@
       buildRound(country);
     }
 
-    // Free, unlimited random rounds — doesn't touch daily progress/storage.
     function startPractice() {
       isPracticeMode = true;
       const country = COUNTRIES[Math.floor(Math.random() * COUNTRIES.length)];
       buildRound(country);
     }
 
-    // Rebuilds today's puzzle to the exact state it was left in (same
-    // country, same hint order, same number of guesses used) from what was
-    // saved in localStorage — so reloading the page on the same day doesn't
-    // give the player a brand new attempt.
     function restoreDaily(saved) {
       isPracticeMode = false;
       guessCount = saved.guessCount;
@@ -509,7 +472,7 @@
         addHintCard(chosen.hints[i], i);
       }
       updateModeLabel();
-      finishGame(saved.won, /* skipSave */ true);
+      finishGame(saved.won, true);
     }
 
     function finishGame(won, skipSave) {
@@ -520,20 +483,17 @@
       suggestionsEl.classList.add('hidden');
       selectedHintEl.textContent = '';
 
-      // Only reveal hints that haven't already been shown on screen —
-      // hintsShown tracks the real count regardless of how guessCount was
-      // set (it jumps straight to MAX_LIVES on a loss without adding a card).
       for (let i = hintsShown; i < MAX_HINTS; i++) {
         addHintCard(chosen.hints[i], i);
       }
 
       resultEl.classList.remove('hidden');
       if (won) {
-        resultEl.className = 'mt-4 mb-4 rounded-2xl border px-5 py-4 text-center font-medium bg-secondary border-primary/30 text-foreground';
+        resultEl.className = 'mt-5 mb-5 border border-moss/50 bg-moss/10 px-5 py-5 text-center font-medium text-foreground';
         resultTextEl.textContent = `Correct! The country was ${chosen.name}.`;
       } else {
-        resultEl.className = 'mt-4 mb-4 rounded-2xl border px-5 py-4 text-center font-medium bg-secondary border-border text-foreground';
-        resultTextEl.textContent = `Out of lives — the country was ${chosen.name}.`;
+        resultEl.className = 'mt-5 mb-5 border border-primary/50 bg-primary/10 px-5 py-5 text-center font-medium text-foreground';
+        resultTextEl.textContent = `Out of lives \u2014 the country was ${chosen.name}.`;
       }
 
       if (isPracticeMode) {
@@ -553,8 +513,6 @@
 
     function submitGuess() {
       if (isFinished) {
-        // Whether we just finished the daily puzzle or a practice round,
-        // the button's only job at this point is to hand you a free round.
         startPractice();
         return;
       }
@@ -605,6 +563,7 @@
       items.forEach((btn, i) => {
         const active = i === activeSuggestionIndex;
         btn.classList.toggle('bg-secondary', active);
+        btn.classList.toggle('text-accent', active);
         btn.setAttribute('aria-selected', String(active));
         if (active) btn.scrollIntoView({ block: 'nearest' });
       });
@@ -631,7 +590,7 @@
         return;
       }
       suggestionsEl.innerHTML = matches.map(n =>
-        `<button type="button" role="option" aria-selected="false" data-name="${n}" class="suggestion-item block w-full text-left px-5 py-2.5 hover:bg-secondary transition-colors text-foreground">${n}</button>`
+        `<button type="button" role="option" aria-selected="false" data-name="${n}" class="suggestion-item block w-full text-left px-4 py-2.5 text-sm hover:bg-secondary hover:text-accent transition-colors text-foreground cursor-pointer">${n}</button>`
       ).join('');
       suggestionsEl.classList.remove('hidden');
       searchField.setAttribute('aria-expanded', 'true');
@@ -689,11 +648,11 @@
       const score = lastDailyWon ? `${guessCount + 1}/${MAX_LIVES}` : `X/${MAX_LIVES}`;
       let grid = '';
       if (lastDailyWon) {
-        grid = '🟥'.repeat(guessCount) + '🟩' + '⬜'.repeat(MAX_LIVES - guessCount - 1);
+        grid = '\uD83D\uDFE5'.repeat(guessCount) + '\uD83D\uDFE9' + '\u2B1C'.repeat(MAX_LIVES - guessCount - 1);
       } else {
-        grid = '🟥'.repeat(MAX_LIVES);
+        grid = '\uD83D\uDFE5'.repeat(MAX_LIVES);
       }
-      const text = `Countrydle #${epochDay} — ${score}\n${grid}\nhttps://kankangames.com/countrydle.html`;
+      const text = `Countrydle #${epochDay} \u2014 ${score}\n${grid}\nhttps://kankangames.com/countrydle.html`;
       try {
         await navigator.clipboard.writeText(text);
         shareButtonLabel.textContent = 'Copied to clipboard!';
@@ -704,23 +663,18 @@
     });
 
     fetch('data/countrydle.json')
-    .then(function (res) { return res.json(); })
-    .then(function (data) {
-      COUNTRIES = data;
-      countryNames = COUNTRIES.map(c => c.name).sort();
-
-      updateStatsFooter();
-
-      const saved = loadSavedDaily();
-      if (saved) {
-        restoreDaily(saved);
-      } else {
-        startDaily();
-      }
-    })
-    .catch(function (err) {
-      console.error('Failed to load Countrydle data:', err);
-    });
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        COUNTRIES = data;
+        countryNames = COUNTRIES.map(c => c.name).sort();
+        updateStatsFooter();
+        const saved = loadSavedDaily();
+        if (saved) restoreDaily(saved);
+        else startDaily();
+      })
+      .catch(function (err) {
+        console.error('Failed to load Countrydle data:', err);
+      });
   </script>
 </body>
 </html>

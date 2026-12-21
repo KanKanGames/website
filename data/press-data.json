@@ -5,7 +5,7 @@
     "location": "Ankara, Turkey",
     "releaseDate": "Coming soon (TBA)",
     "releaseStatus": "In Development",
-    "platforms": ["PC (Steam)"],
+    "platforms": ["Windows PC (Steam)"],
     "genres": ["Action", "Adventure", "Indie", "RPG", "2D Sandbox", "Survival Craft"],
     "price": "",
     "shortDescription": "Dig, craft, build, and survive in a procedurally generated 2D world. Explore diverse biomes, unearth rare resources in deep caves, craft powerful gear, and face dark bosses — solo or with friends.",
@@ -33,7 +33,7 @@
     "previousGames": ["Shadow of Roles (Google Play)"]
   },
   "media": {
-    "logo": "images/deepbound-logo.png",
+    "logo": "images/deepbound-logo-dark.png",
     "keyArt": "images/press/screenshot2.webp",
     "screenshots": [
       "images/press/screenshot1.webp",

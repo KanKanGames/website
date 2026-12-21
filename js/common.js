@@ -29,7 +29,7 @@
   // Cleared automatically when the tab is closed; bump PARTIALS_CACHE_VERSION
   // if you edit navbar.html/footer.html and want to force a refresh for
   // users mid-session (not usually needed -- a hard refresh / new tab is enough).
-  var PARTIALS_CACHE_VERSION = 'v5';
+  var PARTIALS_CACHE_VERSION = 'v7';
 
   function loadPartial(placeholderId, url) {
     return new Promise(function (resolve) {
@@ -76,10 +76,10 @@
 
     function setSolid(on) {
       if (on) {
-        navbar.classList.add('bg-background/95', 'backdrop-blur-xl', 'border-b', 'border-border', 'shadow-sm');
+        navbar.classList.add('bg-background/90', 'backdrop-blur-md', 'border-b', 'border-border');
         navbar.classList.remove('bg-transparent');
       } else {
-        navbar.classList.remove('bg-background/95', 'backdrop-blur-xl', 'border-b', 'border-border', 'shadow-sm');
+        navbar.classList.remove('bg-background/90', 'backdrop-blur-md', 'border-b', 'border-border');
         navbar.classList.add('bg-transparent');
       }
     }
@@ -121,7 +121,10 @@
     if (current) {
       document.querySelectorAll('[data-nav="' + current + '"]').forEach(function (el) {
         el.classList.remove('text-muted-foreground');
-        el.classList.add('text-primary');
+        el.classList.add('text-foreground');
+        if (!el.classList.contains('mobile-link')) {
+          el.classList.add('nav-link-active');
+        }
       });
     }
   }
@@ -159,7 +162,7 @@
           .filter(function (k) { return merged[k]; })
           .map(function (k) {
             return '<a href="' + merged[k] + '" target="_blank" rel="noopener noreferrer" ' +
-              'class="w-9 h-9 rounded-md bg-secondary border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 transition-all" ' +
+              'class="w-9 h-9 border border-border bg-card flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary transition-colors" ' +
               'aria-label="' + (FOOTER_LABELS[k] || k) + '">' + (FOOTER_ICONS[k] || '') + '</a>';
           })
           .join('');

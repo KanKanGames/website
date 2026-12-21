@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#faf6f1" />
+  <meta name="theme-color" content="#0e0c0b" />
   <title>Page Not Found | KanKan Studios</title>
   <meta name="robots" content="noindex" />
   <link rel="icon" type="image/png" href="/images/icon.png" />
@@ -13,46 +13,44 @@
 </head>
 <body class="font-sans antialiased bg-background text-foreground min-h-screen flex flex-col">
   <header class="border-b border-border bg-background/95">
-    <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
-      <a href="/" class="flex items-center gap-2.5 group">
-        <img src="/images/icon.png" alt="" class="h-7 w-7 rounded-[4px] border border-foreground/25 pixel-art transition-transform group-hover:scale-105" />
-        <span class="font-pixel text-base font-bold tracking-tight text-foreground">
-          KanKan<span class="text-primary"> Studios</span>
+    <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-8">
+      <a href="/" class="flex items-center gap-3 group">
+        <img src="/images/icon.png" alt="" class="h-7 w-7 border border-border-strong pixel-art transition-transform group-hover:scale-105" />
+        <span class="flex items-baseline gap-2">
+          <span class="font-pixel text-base text-foreground">KANKAN</span>
+          <span class="font-mono text-xs tracking-[0.08em] uppercase text-muted-foreground hidden sm:inline">Studios</span>
         </span>
       </a>
-      <div class="hidden md:flex items-center gap-7">
-        <a href="/" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Home</a>
-        <a href="/#projects" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Projects</a>
-        <a href="/#contact" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Contact</a>
-        <a href="/minigames.html" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Minigames</a>
-        <a href="/press.html" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Press</a>
-        <a href="/wiki/" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Wiki</a>
+      <div class="hidden md:flex items-center gap-7 font-display text-sm font-medium">
+        <a href="/#projects" class="text-muted-foreground hover:text-foreground transition-colors">Games</a>
+        <a href="/deepbound.html" class="text-muted-foreground hover:text-foreground transition-colors">Deepbound</a>
+        <a href="/minigames.html" class="text-muted-foreground hover:text-foreground transition-colors">Minigames</a>
+        <a href="/press.html" class="text-muted-foreground hover:text-foreground transition-colors">Press</a>
+        <a href="/wiki/" class="text-muted-foreground hover:text-foreground transition-colors">Wiki</a>
       </div>
     </nav>
   </header>
 
-  <main class="flex-1 flex items-center justify-center px-6 py-24">
-    <div class="text-center max-w-lg">
-      <p class="font-mono text-primary text-sm tracking-[0.3em] uppercase mb-4">Error 404</p>
-      <h1 class="font-pixel text-4xl md:text-6xl font-bold text-foreground mb-4">
-        PAGE <span class="text-primary">LOST</span>
-      </h1>
-      <p class="text-muted-foreground leading-relaxed mb-8">
-        You dug a little too deep — this page doesn't exist or has been moved.
+  <main class="flex-1 flex items-center justify-center px-6 py-24 relative overflow-hidden">
+    <div class="film-grain absolute inset-0"></div>
+    <div class="relative z-10 text-center max-w-lg border border-border bg-card p-10 sm:p-14">
+      <img src="/images/icon.png" alt="" class="w-14 h-14 mx-auto mb-6 border border-border-strong pixel-art" />
+      <p class="font-mono text-xs text-accent tracking-[0.08em] uppercase mb-3">Error &middot; Depth Exceeded</p>
+      <h1 class="font-pixel text-5xl sm:text-7xl font-bold text-foreground mb-4">4<span class="text-primary">0</span>4</h1>
+      <p class="font-display text-xl font-bold text-foreground mb-2">You dug a little too deep.</p>
+      <p class="text-sm text-muted-foreground leading-relaxed mb-8">
+        There is nothing down here &mdash; this page doesn't exist or has been moved.
       </p>
-      <div class="flex flex-wrap items-center justify-center gap-4">
-        <a href="/" class="btn-pixel inline-flex items-center gap-2 bg-primary text-primary-foreground px-7 py-3 font-display text-sm font-semibold tracking-wider hover:bg-primary/90 transition-colors">
-          Back to Home
-        </a>
-        <a href="/minigames.html" class="btn-pixel-secondary inline-flex items-center gap-2 bg-card text-foreground px-7 py-3 font-display text-sm font-semibold tracking-wider">
-          Play Minigames
-        </a>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href="/" class="btn-studio px-6 py-3 text-xs">Back to Home &rarr;</a>
+        <a href="/deepbound.html" class="btn-outline px-5 py-3 text-xs">Deepbound</a>
+        <a href="/minigames.html" class="btn-outline px-5 py-3 text-xs">Minigames</a>
       </div>
     </div>
   </main>
 
-  <footer class="border-t border-border bg-card py-6 text-center">
-    <p class="text-xs text-muted-foreground">Copyright 2026 KanKan Studios. All rights reserved.</p>
+  <footer class="border-t border-border bg-[#0a0908] py-6 text-center">
+    <p class="font-mono text-xs text-muted-foreground">&copy; 2026 KanKan Studios. All rights reserved.</p>
   </footer>
 </body>
 </html>

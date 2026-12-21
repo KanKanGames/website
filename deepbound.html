@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#faf6f1" />
+  <meta name="theme-color" content="#0e0c0b" />
   <title>Deepbound | KanKan Studios</title>
   <meta name="description" content="Deepbound — A 2D survival craft and co-op sandbox by KanKan Studios. Dig, build, craft gear, and defeat Dracula solo or with up to 4 friends. Free demo live on Steam." />
   <link rel="icon" type="image/png" href="images/icon.png" />
@@ -29,10 +29,6 @@
   <script src="js/email.min.js"></script>
   <script>emailjs.init("F7oKKwKd7QFQwhW_O");</script>
 
-  <style>
-    html { scroll-behavior: smooth; }
-    body { background-color: #faf6f1; color: #2c1810; }
-  </style>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -52,51 +48,54 @@
     }
   </script>
 </head>
-<body class="font-sans antialiased" data-nav-active="projects">
+<body class="font-sans antialiased bg-background text-foreground" data-nav-active="projects">
 
   <!-- @partial navbar -->
 <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent">
-  <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5 lg:px-8">
-    <a href="index.html" class="flex items-center gap-2.5 group">
-      <img src="images/icon.png" alt="" class="h-7 w-7 rounded-[4px] border border-foreground/25 pixel-art transition-transform group-hover:scale-105" />
-      <span class="font-pixel text-base font-bold tracking-tight text-foreground">
-        KanKan<span class="text-primary"> Studios</span>
+  <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-8">
+    <a href="index.html" class="flex items-center gap-3 group shrink-0">
+      <img src="images/icon.png" alt="" class="h-7 w-7 border border-border-strong pixel-art transition-transform group-hover:scale-105" />
+      <span class="flex items-baseline gap-2">
+        <span class="font-pixel text-base text-foreground">KANKAN</span>
+        <span class="font-mono text-xs tracking-[0.08em] uppercase text-muted-foreground hidden sm:inline">Studios</span>
       </span>
     </a>
 
     <!-- Desktop Nav -->
     <div class="hidden md:flex items-center gap-7">
-      <a href="index.html" data-nav="home" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Home</a>
-      <a href="index.html#projects" data-nav="projects" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Projects</a>
-      <a href="index.html#contact" data-nav="contact" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Contact</a>
-      <a href="minigames.html" data-nav="minigames" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Minigames</a>
-      <a href="press.html" data-nav="press" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Press</a>
-      <a href="wiki/" data-nav="wiki" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Wiki</a>
-      <a data-link="projects.deepbound.steam" href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer" class="btn-pixel hidden lg:inline-flex items-center gap-1.5 bg-primary text-primary-foreground px-3.5 py-1.5 font-display text-xs font-semibold tracking-wider hover:bg-primary/90">
-        <svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+      <a href="index.html#projects" data-nav="projects" class="font-display text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Games</a>
+      <a href="index.html#about" data-nav="about" class="font-display text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Studio</a>
+      <a href="minigames.html" data-nav="minigames" class="font-display text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Minigames</a>
+      <a href="press.html" data-nav="press" class="font-display text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Press</a>
+      <a href="wiki/" data-nav="wiki" class="font-display text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Wiki</a>
+      <a href="index.html#contact" data-nav="contact" class="font-display text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Contact</a>
+      <a data-link="projects.deepbound.steam" href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer" class="btn-studio !hidden lg:!inline-flex px-3.5 py-2 text-xs">
+        <span class="w-1.5 h-1.5 rounded-full bg-moss" aria-hidden="true"></span>
         Play Demo
+        <span aria-hidden="true">&nearr;</span>
       </a>
     </div>
 
     <!-- Mobile Menu Button -->
-    <button id="menu-btn" class="md:hidden text-foreground" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-      <svg id="menu-icon" class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-      <svg id="close-icon" class="h-6 w-6 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    <button id="menu-btn" class="md:hidden text-foreground p-1.5 border border-border bg-card/80" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <svg id="menu-icon" class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="square" stroke-linejoin="miter" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <svg id="close-icon" class="h-5 w-5 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="square" stroke-linejoin="miter" d="M6 18L18 6M6 6l12 12"/></svg>
     </button>
   </nav>
 
   <!-- Mobile Nav -->
-  <div id="mobile-menu" class="hidden md:hidden bg-background/98 backdrop-blur-xl border-b border-border">
-    <div class="flex flex-col px-6 py-6 gap-5">
-      <a href="index.html" data-nav="home" class="mobile-link text-base font-medium text-muted-foreground hover:text-primary transition-colors">Home</a>
-      <a href="index.html#projects" data-nav="projects" class="mobile-link text-base font-medium text-muted-foreground hover:text-primary transition-colors">Projects</a>
-      <a href="index.html#contact" data-nav="contact" class="mobile-link text-base font-medium text-muted-foreground hover:text-primary transition-colors">Contact</a>
-      <a href="minigames.html" data-nav="minigames" class="mobile-link text-base font-medium text-muted-foreground hover:text-primary transition-colors">Minigames</a>
-      <a href="press.html" data-nav="press" class="mobile-link text-base font-medium text-muted-foreground hover:text-primary transition-colors">Press</a>
-      <a href="wiki/" data-nav="wiki" class="mobile-link text-base font-medium text-muted-foreground hover:text-primary transition-colors">Wiki</a>
-      <a data-link="projects.deepbound.steam" href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer" class="btn-pixel mobile-link inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-4 py-2.5 font-display text-sm font-semibold tracking-wider mt-1">
-        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-        Play the Demo
+  <div id="mobile-menu" class="hidden md:hidden bg-background border-b border-border">
+    <div class="flex flex-col px-6 py-7 gap-4">
+      <a href="index.html" data-nav="home" class="mobile-link font-display text-2xl font-bold tracking-tight text-muted-foreground hover:text-foreground transition-colors py-1 border-b border-border/60">Home</a>
+      <a href="index.html#projects" data-nav="projects" class="mobile-link font-display text-2xl font-bold tracking-tight text-muted-foreground hover:text-foreground transition-colors py-1 border-b border-border/60">Games</a>
+      <a href="index.html#about" data-nav="about" class="mobile-link font-display text-2xl font-bold tracking-tight text-muted-foreground hover:text-foreground transition-colors py-1 border-b border-border/60">Studio</a>
+      <a href="minigames.html" data-nav="minigames" class="mobile-link font-display text-2xl font-bold tracking-tight text-muted-foreground hover:text-foreground transition-colors py-1 border-b border-border/60">Minigames</a>
+      <a href="press.html" data-nav="press" class="mobile-link font-display text-2xl font-bold tracking-tight text-muted-foreground hover:text-foreground transition-colors py-1 border-b border-border/60">Press</a>
+      <a href="wiki/" data-nav="wiki" class="mobile-link font-display text-2xl font-bold tracking-tight text-muted-foreground hover:text-foreground transition-colors py-1 border-b border-border/60">Wiki</a>
+      <a href="index.html#contact" data-nav="contact" class="mobile-link font-display text-2xl font-bold tracking-tight text-muted-foreground hover:text-foreground transition-colors py-1">Contact</a>
+      <a data-link="projects.deepbound.steam" href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer" class="btn-studio mobile-link w-full py-3.5 text-sm mt-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-moss" aria-hidden="true"></span>
+        Play Deepbound Demo &nearr;
       </a>
     </div>
   </div>
@@ -105,326 +104,391 @@
 
   <main>
     <!-- ==================== GAME HERO ==================== -->
-    <section class="relative overflow-hidden pb-16 pt-28 lg:pt-32 lg:pb-24">
+    <section class="relative overflow-hidden pt-28 pb-16 lg:pt-32 lg:pb-24 border-b border-border">
       <div class="absolute inset-0">
-        <img src="images/hero-bg.webp" alt="" class="w-full h-full object-cover pixel-art" />
-        <div class="absolute inset-0 bg-background/82 lg:bg-gradient-to-r lg:from-background/95 lg:via-background/85 lg:to-background/45"></div>
-        <div class="absolute inset-0 bg-gradient-to-b from-background/40 via-transparent to-background"></div>
+        <img src="images/hero-bg.webp" alt="" class="w-full h-full object-cover pixel-art opacity-45" />
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0e0c0b] via-[#0e0c0b]/85 to-[#0e0c0b]/55"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-[#0e0c0b]/60 via-transparent to-[#0e0c0b]"></div>
+        <div class="film-grain absolute inset-0"></div>
       </div>
 
       <div class="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-8">
         <div id="hero-content" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div class="lg:col-span-6 text-center lg:text-left">
-            <p class="inline-flex items-center gap-2 font-mono text-primary text-xs tracking-[0.22em] uppercase mb-5 fade-in">
-              <span class="w-2 h-2 bg-torch inline-block" aria-hidden="true"></span>
-              KanKan Studios &middot; 2D Co-op Sandbox
-            </p>
+          <div class="lg:col-span-6">
+            <a href="index.html#projects" class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground hover:text-foreground transition-colors mb-6 fade-in">
+              &larr; All games
+            </a>
 
-            <div class="mb-4 flex justify-center lg:justify-start fade-in" style="transition-delay: 50ms;">
-              <img src="images/deepbound-logo.png" alt="Deepbound" class="h-14 sm:h-16 object-contain pixel-art drop-shadow-sm" />
+            <div class="mb-5 fade-in" style="transition-delay: 40ms;">
+              <img src="images/deepbound-logo-dark.png" alt="Deepbound" class="h-[45px] sm:h-[60px] object-contain pixel-art" />
             </div>
 
-            <p class="font-display text-lg md:text-xl font-semibold text-foreground/90 fade-in" style="transition-delay: 100ms;">
+            <h1 class="font-display text-2xl sm:text-3xl font-bold leading-[1.2] tracking-tight text-foreground fade-in" style="transition-delay: 80ms;">
               The forest gave you wood. The mines gave you gold. Dracula gave you nothing back.
-            </p>
+            </h1>
 
-            <p class="mt-4 text-base text-muted-foreground max-w-xl mx-auto lg:mx-0 leading-relaxed fade-in" style="transition-delay: 150ms;">
+            <p class="mt-4 text-sm sm:text-base text-muted-foreground max-w-xl leading-relaxed fade-in" style="transition-delay: 120ms;">
               Carve through procedurally generated biomes, build your base block by block, forge weapons and armor, and descend into dark caves solo or with up to 4 friends.
             </p>
 
-            <div class="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-2 fade-in" style="transition-delay: 190ms;">
-              <span class="badge-live"><span class="badge-live-dot" aria-hidden="true"></span>Free Demo on Steam</span>
-              <span class="tag-pixel">1–4 Player Co-op</span>
-              <span class="tag-pixel">v0.1.4</span>
+            <div class="mt-6 flex flex-wrap items-center gap-2.5 fade-in" style="transition-delay: 160ms;">
+              <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Free Demo on Steam</span>
+              <span class="spec-tag">1&ndash;4 Player Co-op</span>
+              <span id="db-version-badge" class="spec-tag text-accent border-accent/40">v0.1.4</span>
             </div>
 
-            <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3 fade-in" style="transition-delay: 230ms;">
-              <a data-link="projects.deepbound.steam" href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer" class="btn-pixel inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 font-display text-sm font-semibold tracking-wider hover:bg-primary/90">
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                Play Free Demo
+            <div class="mt-8 flex flex-wrap items-center gap-3 fade-in" style="transition-delay: 200ms;">
+              <a data-link="projects.deepbound.steam" href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer" class="btn-studio px-6 py-3 text-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-moss" aria-hidden="true"></span>
+                Play Free Demo &nearr;
               </a>
-              <a data-link="projects.deepbound.steam" href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer" class="btn-pixel-secondary inline-flex items-center gap-2 bg-card/90 text-foreground px-5 py-3 font-display text-sm font-semibold tracking-wider">
+              <a data-link="projects.deepbound.steam" href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer" class="btn-outline px-5 py-3 text-sm">
                 Wishlist on Steam
               </a>
-              <a href="wiki/" class="btn-pixel-secondary inline-flex items-center gap-2 bg-secondary/80 text-foreground px-5 py-3 font-display text-sm font-semibold tracking-wider">
-                Read the Wiki
+              <a href="wiki/" class="btn-outline px-5 py-3 text-sm">
+                Read Wiki &rarr;
               </a>
             </div>
           </div>
 
-          <!-- Hero Video Frame -->
-          <div class="lg:col-span-6 fade-in" style="transition-delay: 120ms;">
-            <div class="panel-pixel bg-cavern p-2.5 text-[#f5ede4]">
-              <div class="flex items-center justify-between px-2 pb-2 border-b border-cavern-border mb-2.5">
-                <div class="flex items-center gap-1.5" aria-hidden="true">
-                  <span class="w-2.5 h-2.5 bg-[#ef4444]/80 inline-block"></span>
-                  <span class="w-2.5 h-2.5 bg-torch-soft/80 inline-block"></span>
-                  <span class="w-2.5 h-2.5 bg-[#22c55e]/80 inline-block"></span>
-                </div>
-                <span class="font-mono text-[11px] uppercase tracking-widest text-torch-soft font-semibold">Deepbound &mdash; Demo Preview</span>
+          <!-- Hero Video Preview Frame -->
+          <div class="lg:col-span-6 fade-in" style="transition-delay: 100ms;">
+            <div class="border border-border-strong bg-card p-2">
+              <div class="flex items-center justify-between px-2 py-1.5 mb-2 border-b border-border font-mono text-xs uppercase tracking-[0.08em]">
+                <span class="text-accent">Demo Preview</span>
+                <span class="text-muted-foreground">KanKan Engine &middot; C++20</span>
               </div>
-              <div class="relative aspect-video overflow-hidden rounded-[4px] border border-cavern-border bg-black">
+              <div class="relative aspect-video overflow-hidden bg-black border border-border">
                 <video id="db-hero-video" src="assets/hero-preview.mp4" poster="images/press/screenshot2.webp" autoplay loop muted playsinline class="w-full h-full object-cover pixel-art"></video>
               </div>
             </div>
           </div>
         </div>
       </div>
-
-      <svg class="absolute bottom-0 left-0 w-full h-6 text-cavern pointer-events-none" viewBox="0 0 1200 24" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">
-        <path fill="currentColor" d="M0,24 L0,16 L120,16 L120,8 L220,8 L220,16 L360,16 L360,12 L480,12 L480,20 L620,20 L620,8 L740,8 L740,16 L900,16 L900,10 L1040,10 L1040,16 L1200,16 L1200,24 Z" />
-      </svg>
     </section>
 
-    <!-- ==================== TRAILER, SCREENSHOTS & STEAM ==================== -->
-    <section class="relative bg-cavern text-[#f5ede4] cavern-glow overflow-hidden py-20 lg:py-28">
-      <div class="mx-auto max-w-7xl px-6 lg:px-8 fade-in">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+    <!-- ==================== BIOMES & BOSSES FIELD GUIDE ==================== -->
+    <section class="relative py-20 lg:py-24 bg-background border-b border-border">
+      <div class="mx-auto max-w-7xl px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 mb-10 border-b border-border">
           <div>
-            <p class="font-mono text-torch-soft text-xs tracking-[0.25em] uppercase mb-2">Media</p>
-            <h2 class="font-pixel text-2xl sm:text-3xl md:text-4xl font-bold text-white">TRAILER &amp; SCREENSHOTS</h2>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-foreground">Biomes &amp; boss lairs.</h2>
           </div>
-          <a href="press.html" class="inline-flex items-center gap-2 text-xs font-mono text-torch-soft hover:underline">
+          <p class="font-mono text-xs text-muted-foreground max-w-xs sm:text-right">
+            Every world generates fresh surface biomes, cave pockets, and underground threats.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-border bg-card divide-y sm:divide-y-0 sm:divide-x divide-border fade-in">
+          <button type="button" data-db-lb="2" class="group flex flex-col p-5 text-left hover:bg-secondary/40 transition-colors cursor-pointer">
+            <p class="font-mono text-xs uppercase tracking-[0.08em] text-moss mb-3">Biome 01</p>
+            <div class="aspect-[16/10] overflow-hidden border border-border bg-black mb-4">
+              <img src="images/press/screenshot6.webp" alt="Ancient Grove biome" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <h3 class="font-display text-base font-bold text-foreground mb-1">Ancient Grove</h3>
+            <p class="text-xs text-muted-foreground leading-relaxed">Timber, early ores, slimes, and natural cave entrances leading straight underground.</p>
+          </button>
+
+          <button type="button" data-db-lb="4" class="group flex flex-col p-5 text-left hover:bg-secondary/40 transition-colors cursor-pointer">
+            <p class="font-mono text-xs uppercase tracking-[0.08em] text-foreground/75 mb-3">Biome 02</p>
+            <div class="aspect-[16/10] overflow-hidden border border-border bg-black mb-4">
+              <img src="images/press/screenshot4.webp" alt="Frozen Snow biome" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <h3 class="font-display text-base font-bold text-foreground mb-1">Frozen Snow</h3>
+            <p class="text-xs text-muted-foreground leading-relaxed">High-altitude peaks, cold-weather terrain, and winter backdrops hiding deep tunnels.</p>
+          </button>
+
+          <button type="button" data-db-lb="6" class="group flex flex-col p-5 text-left hover:bg-secondary/40 transition-colors cursor-pointer">
+            <p class="font-mono text-xs uppercase tracking-[0.08em] text-accent mb-3">Biome 03</p>
+            <div class="aspect-[16/10] overflow-hidden border border-border bg-black mb-4">
+              <img src="images/press/screenshot5.webp" alt="Scorching Desert biome" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <h3 class="font-display text-base font-bold text-foreground mb-1">Scorching Desert</h3>
+            <p class="text-xs text-muted-foreground leading-relaxed">Open dunes, rare structures, cactus creatures, and wide sightlines for boss arenas.</p>
+          </button>
+
+          <button type="button" data-db-lb="3" class="group flex flex-col p-5 text-left hover:bg-secondary/40 transition-colors cursor-pointer">
+            <p class="font-mono text-xs uppercase tracking-[0.08em] text-primary mb-3">Boss Lair</p>
+            <div class="aspect-[16/10] overflow-hidden border border-border bg-black mb-4">
+              <img src="images/press/screenshot7.webp" alt="Dracula boss encounter" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <h3 class="font-display text-base font-bold text-foreground mb-1">Dracula's Lair</h3>
+            <p class="text-xs text-muted-foreground leading-relaxed">Craft your summon item and test your gear underground. Unlimited retries in the demo.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TRAILER, CONTACT SHEET & STEAM ==================== -->
+    <section class="relative bg-[#090807] border-b border-border py-20 lg:py-28">
+      <div class="mx-auto max-w-7xl px-6 lg:px-8 fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 mb-10 border-b border-border">
+          <div>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-foreground">Trailer &amp; screenshots.</h2>
+          </div>
+          <a href="press.html" class="font-mono text-xs uppercase tracking-[0.08em] text-accent hover:text-foreground transition-colors">
             Press Kit &amp; Assets &rarr;
           </a>
         </div>
 
-        <div class="panel-cavern overflow-hidden aspect-video bg-black mb-8 relative group">
+        <!-- Trailer (click-to-load YouTube privacy facade) -->
+        <div class="border border-border-strong bg-black aspect-video mb-10 overflow-hidden relative group">
           <button type="button" data-yt-id="P3bwZToHLn8" data-yt-title="Deepbound Official Trailer" class="yt-facade relative w-full h-full block cursor-pointer text-left" aria-label="Play Deepbound Official Trailer (loads video from YouTube)">
-            <img src="images/press/screenshot2.webp" alt="Deepbound Official Trailer preview" loading="lazy" class="w-full h-full object-cover pixel-art opacity-75 group-hover:opacity-90 transition-opacity duration-300" />
-            <span class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/25"></span>
-            <span class="absolute inset-0 flex flex-col items-center justify-center gap-3 px-4 text-center">
-              <span class="w-16 h-16 rounded-full bg-primary/95 border-2 border-torch-soft text-primary-foreground flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                <svg class="h-7 w-7 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <img src="images/press/screenshot2.webp" alt="Deepbound Official Trailer preview" loading="lazy" class="w-full h-full object-cover pixel-art opacity-70 group-hover:opacity-90 transition-opacity duration-300" />
+            <span class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/30"></span>
+            <span class="absolute inset-0 flex flex-col items-center justify-center gap-4 px-4 text-center">
+              <span class="w-16 h-16 border border-foreground/80 bg-[#0e0c0b]/80 text-foreground flex items-center justify-center group-hover:bg-primary group-hover:border-primary transition-colors">
+                <svg class="h-6 w-6 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
               </span>
-              <span class="font-display text-sm sm:text-base font-bold text-white tracking-wide">Watch Official Trailer</span>
-              <span class="font-mono text-[11px] text-[#d6c7b8] bg-black/65 px-2.5 py-1 rounded border border-cavern-border">Loads video from youtube-nocookie.com</span>
+              <span class="font-display text-sm sm:text-base font-bold text-foreground tracking-wide">Watch Official Trailer</span>
+              <span class="font-mono text-xs uppercase tracking-[0.08em] text-foreground/75 bg-black/75 px-3 py-1 border border-border-strong">Loads video from youtube-nocookie.com</span>
             </span>
           </button>
         </div>
 
-        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-12">
-          <button type="button" data-db-lb="0" class="group relative aspect-video rounded-lg overflow-hidden border-2 border-cavern-border hover:border-torch-soft/75 bg-cavern-card text-left cursor-pointer transition-colors" title="Click to enlarge">
-            <img src="images/press/screenshot2.webp" alt="Deepbound castle base building" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
-            <span class="absolute bottom-2.5 left-3 font-mono text-[11px] font-semibold text-white">Base Building</span>
+        <!-- Numbered Contact Sheet -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
+          <button type="button" data-db-lb="0" class="group border border-border bg-card hover:border-primary p-2 text-left cursor-pointer transition-colors">
+            <div class="aspect-video overflow-hidden bg-black">
+              <img src="images/press/screenshot2.webp" alt="Deepbound castle base building" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <div class="flex items-center justify-between pt-2.5 px-1 font-mono text-xs uppercase tracking-[0.08em]">
+              <span class="text-foreground">Base Building</span>
+            </div>
           </button>
-          <button type="button" data-db-lb="1" class="group relative aspect-video rounded-lg overflow-hidden border-2 border-cavern-border hover:border-torch-soft/75 bg-cavern-card text-left cursor-pointer transition-colors" title="Click to enlarge">
-            <img src="images/press/screenshot3.webp" alt="Deepbound underground P2P co-op" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
-            <span class="absolute bottom-2.5 left-3 font-mono text-[11px] font-semibold text-white">Underground Co-op</span>
+          <button type="button" data-db-lb="1" class="group border border-border bg-card hover:border-primary p-2 text-left cursor-pointer transition-colors">
+            <div class="aspect-video overflow-hidden bg-black">
+              <img src="images/press/screenshot3.webp" alt="Deepbound underground P2P co-op" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <div class="flex items-center justify-between pt-2.5 px-1 font-mono text-xs uppercase tracking-[0.08em]">
+              <span class="text-foreground">Underground Co-op</span>
+            </div>
           </button>
-          <button type="button" data-db-lb="2" class="group relative aspect-video rounded-lg overflow-hidden border-2 border-cavern-border hover:border-torch-soft/75 bg-cavern-card text-left cursor-pointer transition-colors" title="Click to enlarge">
-            <img src="images/press/screenshot6.webp" alt="Deepbound biomes and combat" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
-            <span class="absolute bottom-2.5 left-3 font-mono text-[11px] font-semibold text-white">Biomes &amp; Combat</span>
+          <button type="button" data-db-lb="2" class="group border border-border bg-card hover:border-primary p-2 text-left cursor-pointer transition-colors">
+            <div class="aspect-video overflow-hidden bg-black">
+              <img src="images/press/screenshot6.webp" alt="Deepbound biomes and combat" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <div class="flex items-center justify-between pt-2.5 px-1 font-mono text-xs uppercase tracking-[0.08em]">
+              <span class="text-foreground">Biomes &amp; Combat</span>
+            </div>
           </button>
-          <button type="button" data-db-lb="3" class="group relative aspect-video rounded-lg overflow-hidden border-2 border-cavern-border hover:border-torch-soft/75 bg-cavern-card text-left cursor-pointer transition-colors" title="Click to enlarge">
-            <img src="images/press/screenshot7.webp" alt="Deepbound Dracula boss fight" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
-            <span class="absolute bottom-2.5 left-3 font-mono text-[11px] font-semibold text-white">Dracula Boss Fight</span>
+          <button type="button" data-db-lb="3" class="group border border-border bg-card hover:border-primary p-2 text-left cursor-pointer transition-colors">
+            <div class="aspect-video overflow-hidden bg-black">
+              <img src="images/press/screenshot7.webp" alt="Deepbound Dracula boss fight" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <div class="flex items-center justify-between pt-2.5 px-1 font-mono text-xs uppercase tracking-[0.08em]">
+              <span class="text-foreground">Dracula Boss</span>
+            </div>
           </button>
-          <button type="button" data-db-lb="4" class="group relative aspect-video rounded-lg overflow-hidden border-2 border-cavern-border hover:border-torch-soft/75 bg-cavern-card text-left cursor-pointer transition-colors" title="Click to enlarge">
-            <img src="images/press/screenshot4.webp" alt="Deepbound snow biome" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
-            <span class="absolute bottom-2.5 left-3 font-mono text-[11px] font-semibold text-white">Snow Biome</span>
+          <button type="button" data-db-lb="4" class="group border border-border bg-card hover:border-primary p-2 text-left cursor-pointer transition-colors">
+            <div class="aspect-video overflow-hidden bg-black">
+              <img src="images/press/screenshot4.webp" alt="Deepbound snow biome" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <div class="flex items-center justify-between pt-2.5 px-1 font-mono text-xs uppercase tracking-[0.08em]">
+              <span class="text-foreground">Snow Biome</span>
+            </div>
           </button>
-          <button type="button" data-db-lb="5" class="group relative aspect-video rounded-lg overflow-hidden border-2 border-cavern-border hover:border-torch-soft/75 bg-cavern-card text-left cursor-pointer transition-colors" title="Click to enlarge">
-            <img src="images/press/screenshot8.webp" alt="Deepbound crafting and inventory UI" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
-            <span class="absolute bottom-2.5 left-3 font-mono text-[11px] font-semibold text-white">Crafting &amp; Inventory</span>
+          <button type="button" data-db-lb="5" class="group border border-border bg-card hover:border-primary p-2 text-left cursor-pointer transition-colors">
+            <div class="aspect-video overflow-hidden bg-black">
+              <img src="images/press/screenshot8.webp" alt="Deepbound crafting and inventory UI" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <div class="flex items-center justify-between pt-2.5 px-1 font-mono text-xs uppercase tracking-[0.08em]">
+              <span class="text-foreground">Crafting &amp; UI</span>
+            </div>
           </button>
         </div>
 
-        <div class="max-w-2xl mx-auto text-center">
-          <p class="font-mono text-torch-soft text-xs tracking-[0.25em] uppercase mb-3">Wishlist &amp; Play the Demo on Steam</p>
-          <div class="panel-cavern p-4 sm:p-5 text-left">
-            <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-5">
-              <img src="images/press/screenshot2.webp" alt="Deepbound on Steam" loading="lazy" class="w-full sm:w-44 aspect-video object-cover rounded-[4px] border border-cavern-border pixel-art shrink-0" />
-              <div class="min-w-0 flex-1">
-                <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                  <span class="font-pixel text-base font-bold text-white">DEEPBOUND</span>
-                  <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-torch/20 text-torch-soft border border-torch-soft/40">Free Demo</span>
-                </div>
-                <p class="text-xs text-[#c7b6a5] leading-relaxed mb-3">Windows PC &middot; 1&ndash;4 Player Co-op &middot; Survival Craft Sandbox on Steam</p>
-                <div class="flex flex-wrap items-center gap-2.5">
-                  <a data-link="projects.deepbound.steam" href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer" class="btn-pixel-dark inline-flex items-center gap-1.5 bg-primary text-primary-foreground px-4 py-2 font-display text-xs font-semibold tracking-wider hover:bg-primary/90">
-                    Play Free Demo on Steam &nearr;
-                  </a>
-                  <a data-link="projects.deepbound.steam" href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] border border-cavern-border bg-cavern-card text-xs font-mono text-[#e2d5c7] hover:text-torch-soft hover:border-torch-soft/50 transition-colors">
-                    Wishlist on Steam
-                  </a>
-                </div>
-              </div>
+        <!-- Steam CTA Bar -->
+        <div class="max-w-3xl mx-auto border border-border-strong bg-card p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-5">
+          <img src="images/press/screenshot2.webp" alt="Deepbound on Steam" loading="lazy" class="w-full sm:w-44 aspect-video object-cover border border-border pixel-art shrink-0" />
+          <div class="flex-1 text-center sm:text-left">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 mb-1.5">
+              <span class="font-pixel text-base text-foreground">DEEPBOUND</span>
+              <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Free Demo</span>
+            </div>
+            <p class="text-xs text-muted-foreground mb-4">Windows &middot; 1&ndash;4 Player Online Co-op &middot; Survival Craft Sandbox</p>
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3">
+              <a data-link="projects.deepbound.steam" href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer" class="btn-studio px-5 py-2.5 text-xs">
+                Play Free Demo on Steam &nearr;
+              </a>
+              <a data-link="projects.deepbound.steam" href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer" class="btn-outline px-4 py-2.5 text-xs">
+                Wishlist
+              </a>
             </div>
           </div>
         </div>
       </div>
-
-      <svg class="absolute bottom-0 left-0 w-full h-6 text-background pointer-events-none" viewBox="0 0 1200 24" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">
-        <path fill="currentColor" d="M0,24 L0,14 L180,14 L180,6 L340,6 L340,16 L520,16 L520,10 L700,10 L700,18 L860,18 L860,8 L1040,8 L1040,14 L1200,14 L1200,24 Z" />
-      </svg>
     </section>
 
     <!-- ==================== FULL PATCH NOTES ==================== -->
-    <section id="updates" class="relative py-20 lg:py-24 bg-background">
+    <section id="updates" class="relative py-20 lg:py-24 bg-background border-b border-border">
       <div class="mx-auto max-w-4xl px-6 lg:px-8">
-        <div class="text-center mb-12">
-          <p class="font-mono text-primary text-xs tracking-[0.28em] uppercase mb-3">Changelog</p>
-          <h2 class="font-pixel text-2xl sm:text-3xl md:text-4xl font-bold text-foreground">PATCH NOTES</h2>
-          <p class="mt-3 text-muted-foreground">Every demo update, synced from the in-game patch notes.</p>
+        <div class="pb-8 mb-10 border-b border-border flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-foreground">Patch notes.</h2>
+          </div>
+          <p class="font-mono text-xs text-muted-foreground">Synced from the in-game demo notes.</p>
         </div>
 
-        <div id="db-updates-list" class="flex flex-col gap-4 fade-in"></div>
+        <div id="db-updates-list" class="border border-border bg-card divide-y divide-border fade-in"></div>
       </div>
     </section>
 
     <!-- ==================== PLAYER FAQ & LAUNCH NOTIFY ==================== -->
-    <section id="faq" class="relative py-20 lg:py-24 bg-secondary/50 border-t-2 border-border">
+    <section id="faq" class="relative py-20 lg:py-24 bg-[#12100e]">
       <div class="mx-auto max-w-4xl px-6 lg:px-8">
-        <div class="text-center mb-12">
-          <p class="font-mono text-primary text-xs tracking-[0.28em] uppercase mb-3">Common Questions</p>
-          <h2 class="font-pixel text-2xl sm:text-3xl md:text-4xl font-bold text-foreground">PLAYER FAQ</h2>
+        <div class="pb-8 mb-10 border-b border-border">
+          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-foreground">Player FAQ.</h2>
         </div>
 
-        <div class="flex flex-col gap-3.5 mb-14 fade-in">
-          <details class="faq-item panel-pixel bg-card" open>
-            <summary class="flex items-center justify-between gap-4 p-5 cursor-pointer font-display text-base font-bold text-foreground">
+        <div class="border border-border bg-card divide-y divide-border mb-12 fade-in">
+          <details class="faq-item" open>
+            <summary class="flex items-center justify-between gap-4 p-5 sm:p-6 cursor-pointer font-display text-base font-bold text-foreground hover:bg-secondary/35 transition-colors">
               <span>Is the Deepbound demo free?</span>
-              <svg class="faq-chevron h-5 w-5 text-primary shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+              <svg class="faq-chevron h-5 w-5 text-primary shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="square" d="m6 9 6 6 6-6"/></svg>
             </summary>
-            <div class="px-5 pb-5 text-sm text-muted-foreground leading-relaxed border-t border-border pt-3.5">
+            <div class="px-5 sm:px-6 pb-6 pt-1 text-sm text-muted-foreground leading-relaxed">
               Yes! The Deepbound demo is completely free to download and play on Steam. You can explore the surface, dig underground, craft gear, and fight Dracula solo or with friends.
             </div>
           </details>
 
-          <details class="faq-item panel-pixel bg-card">
-            <summary class="flex items-center justify-between gap-4 p-5 cursor-pointer font-display text-base font-bold text-foreground">
+          <details class="faq-item">
+            <summary class="flex items-center justify-between gap-4 p-5 sm:p-6 cursor-pointer font-display text-base font-bold text-foreground hover:bg-secondary/35 transition-colors">
               <span>How many players can play co-op, and do I need a server?</span>
-              <svg class="faq-chevron h-5 w-5 text-primary shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+              <svg class="faq-chevron h-5 w-5 text-primary shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="square" d="m6 9 6 6 6-6"/></svg>
             </summary>
-            <div class="px-5 pb-5 text-sm text-muted-foreground leading-relaxed border-t border-border pt-3.5">
-              Deepbound supports up to 4 players in online co-op. No dedicated server or port forwarding is required — host your world and invite friends directly through Steam.
+            <div class="px-5 sm:px-6 pb-6 pt-1 text-sm text-muted-foreground leading-relaxed">
+              Deepbound supports up to 4 players in online co-op. No dedicated server or port forwarding is required &mdash; host your world and invite friends directly through Steam.
             </div>
           </details>
 
-          <details class="faq-item panel-pixel bg-card">
-            <summary class="flex items-center justify-between gap-4 p-5 cursor-pointer font-display text-base font-bold text-foreground">
+          <details class="faq-item">
+            <summary class="flex items-center justify-between gap-4 p-5 sm:p-6 cursor-pointer font-display text-base font-bold text-foreground hover:bg-secondary/35 transition-colors">
               <span>Can I retry the Dracula boss fight in the demo?</span>
-              <svg class="faq-chevron h-5 w-5 text-primary shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+              <svg class="faq-chevron h-5 w-5 text-primary shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="square" d="m6 9 6 6 6-6"/></svg>
             </summary>
-            <div class="px-5 pb-5 text-sm text-muted-foreground leading-relaxed border-t border-border pt-3.5">
-              Yes — summon items are not consumed in the demo, so you can refight Dracula as many times as you like without re-farming the pendant.
+            <div class="px-5 sm:px-6 pb-6 pt-1 text-sm text-muted-foreground leading-relaxed">
+              Yes &mdash; summon items are not consumed in the demo, so you can refight Dracula as many times as you like without re-farming the pendant.
             </div>
           </details>
 
-          <details class="faq-item panel-pixel bg-card">
-            <summary class="flex items-center justify-between gap-4 p-5 cursor-pointer font-display text-base font-bold text-foreground">
+          <details class="faq-item">
+            <summary class="flex items-center justify-between gap-4 p-5 sm:p-6 cursor-pointer font-display text-base font-bold text-foreground hover:bg-secondary/35 transition-colors">
               <span>What platforms are supported?</span>
-              <svg class="faq-chevron h-5 w-5 text-primary shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+              <svg class="faq-chevron h-5 w-5 text-primary shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="square" d="m6 9 6 6 6-6"/></svg>
             </summary>
-            <div class="px-5 pb-5 text-sm text-muted-foreground leading-relaxed border-t border-border pt-3.5">
-              Deepbound is targeting PC via Steam (Windows &amp; Linux).
+            <div class="px-5 sm:px-6 pb-6 pt-1 text-sm text-muted-foreground leading-relaxed">
+              Deepbound is targeting PC via Steam (Windows).
             </div>
           </details>
 
-          <details class="faq-item panel-pixel bg-card">
-            <summary class="flex items-center justify-between gap-4 p-5 cursor-pointer font-display text-base font-bold text-foreground">
+          <details class="faq-item">
+            <summary class="flex items-center justify-between gap-4 p-5 sm:p-6 cursor-pointer font-display text-base font-bold text-foreground hover:bg-secondary/35 transition-colors">
               <span>Where can I check crafting recipes, controls, or report a bug?</span>
-              <svg class="faq-chevron h-5 w-5 text-primary shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+              <svg class="faq-chevron h-5 w-5 text-primary shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="square" d="m6 9 6 6 6-6"/></svg>
             </summary>
-            <div class="px-5 pb-5 text-sm text-muted-foreground leading-relaxed border-t border-border pt-3.5">
-              Check the <a href="wiki/" class="text-primary font-semibold hover:underline">Deepbound Wiki</a> for controls, crafting, and item guides, or join our <a data-link="social.discord" href="https://discord.gg/9TdPZskxCu" target="_blank" rel="noopener noreferrer" class="text-primary font-semibold hover:underline">Discord server</a> to report bugs and share feedback directly with us.
+            <div class="px-5 sm:px-6 pb-6 pt-1 text-sm text-muted-foreground leading-relaxed">
+              Check the <a href="wiki/" class="text-accent font-medium underline hover:text-foreground">Deepbound Wiki</a> for controls, crafting, and item guides, or join our <a data-link="social.discord" href="https://discord.gg/9TdPZskxCu" target="_blank" rel="noopener noreferrer" class="text-accent font-medium underline hover:text-foreground">Discord server</a> to report bugs and share feedback directly with us.
             </div>
           </details>
         </div>
 
-        <div class="panel-pixel bg-cavern text-[#f5ede4] p-6 sm:p-8 fade-in">
+        <!-- Launch Notification Strip -->
+        <div class="border border-border-strong bg-card p-6 sm:p-8 fade-in">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
-              <p class="font-mono text-torch-soft text-[11px] uppercase tracking-[0.22em] mb-1.5">Stay in the Loop</p>
-              <h3 class="font-pixel text-lg sm:text-xl font-bold text-white">GET NOTIFIED ON LAUNCH</h3>
-              <p class="text-xs sm:text-sm text-[#c7b6a5] mt-1">Drop your email for major Deepbound updates and release news. No spam.</p>
+              <p class="font-mono text-xs uppercase tracking-[0.08em] text-accent mb-1.5">Stay in the Loop</p>
+              <h3 class="font-display text-xl font-bold text-foreground">Get notified on launch.</h3>
+              <p class="text-xs sm:text-sm text-muted-foreground mt-1">Drop your email for major Deepbound updates and release news. No spam.</p>
             </div>
             <form id="notify-form" class="flex flex-col sm:flex-row gap-2.5 w-full md:w-auto shrink-0">
               <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
               <label for="notify-email" class="sr-only">Email address</label>
-              <input id="notify-email" name="notify_email" type="email" required placeholder="your@email.com" class="w-full sm:w-60 bg-cavern-card border-2 border-cavern-border rounded-[6px] px-4 py-2.5 text-sm text-white placeholder:text-[#9c8879] focus:outline-none focus:border-torch-soft" />
-              <button id="notify-btn" type="submit" class="btn-pixel-dark bg-primary text-primary-foreground px-5 py-2.5 font-display text-sm font-semibold tracking-wider hover:bg-primary/90 shrink-0 cursor-pointer">Notify Me</button>
+              <input id="notify-email" name="notify_email" type="email" required placeholder="your@email.com" class="w-full sm:w-60 bg-background border border-border-strong px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary" />
+              <button id="notify-btn" type="submit" class="btn-studio px-5 py-2.5 text-sm shrink-0 cursor-pointer">Notify Me</button>
             </form>
           </div>
-          <p class="mt-2.5 text-[11px] text-[#c7b6a5]">By submitting, you agree to our <a href="privacy-policy.html" class="underline hover:text-torch-soft">Privacy Policy</a>.</p>
-          <p id="notify-status" class="hidden mt-3 text-xs font-mono text-torch-soft"></p>
+          <p class="mt-3 font-mono text-xs text-muted-foreground">By submitting, you agree to our <a href="privacy-policy.html" class="underline hover:text-foreground">Privacy Policy</a>.</p>
+          <p id="notify-status" class="hidden mt-3 text-xs font-mono text-moss"></p>
         </div>
       </div>
     </section>
   </main>
 
   <!-- @partial footer -->
-<footer class="relative border-t-2 border-border bg-card">
-  <div class="mx-auto max-w-7xl px-6 lg:px-8 py-16">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-      <!-- Brand -->
-      <div class="lg:col-span-2">
-        <a href="index.html" class="inline-flex items-center gap-2.5 group">
-          <img src="images/icon.png" alt="" class="h-7 w-7 rounded-[4px] border border-foreground/25 pixel-art transition-transform group-hover:scale-105" />
-          <span class="font-pixel text-base font-bold tracking-tight text-foreground">
-            KanKan<span class="text-primary"> Studios</span>
+<footer class="relative border-t border-border bg-[#0a0908] overflow-hidden">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8 pt-16 pb-10">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12">
+      <!-- Brand Column -->
+      <div class="md:col-span-6">
+        <a href="index.html" class="inline-flex items-center gap-3 group">
+          <img src="images/icon.png" alt="" class="h-7 w-7 border border-border-strong pixel-art transition-transform group-hover:scale-105" />
+          <span class="flex items-baseline gap-2">
+            <span class="font-pixel text-base text-foreground">KANKAN</span>
+            <span class="font-mono text-xs tracking-[0.08em] uppercase text-muted-foreground">Studios</span>
           </span>
         </a>
-        <p class="mt-4 text-sm text-muted-foreground leading-relaxed max-w-xs">Independent game studio crafting Deepbound, Shadow of Roles, and worlds built to play together.</p>
+        <p class="mt-4 text-sm text-muted-foreground leading-relaxed max-w-sm">
+          Three-person independent game studio building replayable, multiplayer-first worlds on our in-house C++20 engine.
+        </p>
+        <p class="mt-3 font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground/80">
+          Ankara, Turkey
+        </p>
         <!-- Filled dynamically by js/common.js -> renderFooterSocials() -->
-        <div id="footer-socials" class="flex flex-wrap gap-2.5 mt-6"></div>
+        <div id="footer-socials" class="flex flex-wrap gap-2 mt-6"></div>
       </div>
 
-      <!-- Projects Column -->
-      <div>
-        <h4 class="font-display text-sm font-semibold text-foreground uppercase tracking-wider mb-4">Projects</h4>
+      <!-- Games Column -->
+      <div class="md:col-span-3">
+        <h4 class="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground mb-4">Games</h4>
         <ul class="flex flex-col gap-2.5">
-          <li><a href="deepbound.html" class="text-sm text-muted-foreground hover:text-primary transition-colors">Deepbound</a></li>
-          <li><a href="deepbound.html#updates" class="text-sm text-muted-foreground hover:text-primary transition-colors">Patch Notes</a></li>
-          <li><a href="index.html#shadow-of-roles" class="text-sm text-muted-foreground hover:text-primary transition-colors">Shadow of Roles</a></li>
+          <li><a href="deepbound.html" class="text-sm text-foreground/85 hover:text-primary transition-colors">Deepbound</a></li>
+          <li><a href="deepbound.html#updates" class="text-sm text-foreground/85 hover:text-primary transition-colors">Patch Notes</a></li>
+          <li><a href="index.html#shadow-of-roles" class="text-sm text-foreground/85 hover:text-primary transition-colors">Shadow of Roles</a></li>
+          <li><a href="countrydle.html" class="text-sm text-foreground/85 hover:text-primary transition-colors">Countrydle</a></li>
         </ul>
       </div>
 
-      <!-- Company Column -->
-      <div>
-        <h4 class="font-display text-sm font-semibold text-foreground uppercase tracking-wider mb-4">Company</h4>
+      <!-- Studio Column -->
+      <div class="md:col-span-3">
+        <h4 class="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground mb-4">Studio</h4>
         <ul class="flex flex-col gap-2.5">
-          <li><a href="index.html#about" class="text-sm text-muted-foreground hover:text-primary transition-colors">About</a></li>
-          <li><a href="minigames.html" class="text-sm text-muted-foreground hover:text-primary transition-colors">Minigames</a></li>
-          <li><a href="index.html#contact" class="text-sm text-muted-foreground hover:text-primary transition-colors">Contact</a></li>
-          <li><a href="press.html" class="text-sm text-muted-foreground hover:text-primary transition-colors">Press</a></li>
-          <li><a href="wiki/" class="text-sm text-muted-foreground hover:text-primary transition-colors">Wiki</a></li>
-          <li><a href="privacy-policy.html" class="text-sm text-muted-foreground hover:text-primary transition-colors">Privacy Policy</a></li>
+          <li><a href="index.html#about" class="text-sm text-foreground/85 hover:text-primary transition-colors">About &amp; Crew</a></li>
+          <li><a href="press.html" class="text-sm text-foreground/85 hover:text-primary transition-colors">Press Kit</a></li>
+          <li><a href="wiki/" class="text-sm text-foreground/85 hover:text-primary transition-colors">Deepbound Wiki</a></li>
+          <li><a href="index.html#contact" class="text-sm text-foreground/85 hover:text-primary transition-colors">Contact</a></li>
+          <li><a href="privacy-policy.html" class="text-sm text-foreground/85 hover:text-primary transition-colors">Privacy Policy</a></li>
         </ul>
       </div>
     </div>
 
+    <!-- Oversized Watermark -->
+    <div class="mt-14 pt-6 border-t border-border/60 overflow-hidden" aria-hidden="true">
+      <p class="colophon-wordmark whitespace-nowrap text-center">KANKAN STUDIOS</p>
+    </div>
+
     <!-- Bottom Bar -->
-    <div class="mt-12 pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
-      <p class="text-xs text-muted-foreground">Copyright 2026 KanKan Studios. All rights reserved.</p>
-      <div class="flex gap-6">
-        <a href="privacy-policy.html" class="text-xs text-muted-foreground hover:text-primary transition-colors">Privacy Policy</a>
-      </div>
+    <div class="mt-6 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="font-mono text-xs text-muted-foreground tracking-wide">&copy; 2026 KanKan Studios</p>
+      <a href="privacy-policy.html" class="font-mono text-xs text-muted-foreground hover:text-foreground transition-colors">Privacy Policy</a>
     </div>
   </div>
 </footer>
 <!-- @end footer -->
 
   <!-- ==================== LIGHTBOX ==================== -->
-  <div id="db-lightbox" role="dialog" aria-modal="true" aria-label="Deepbound screenshot viewer" class="fixed inset-0 z-[200] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-200 bg-black/85 backdrop-blur-sm">
-    <button id="db-lb-close" type="button" aria-label="Close" class="absolute top-5 right-5 z-10 w-11 h-11 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors">
-      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+  <div id="db-lightbox" role="dialog" aria-modal="true" aria-label="Deepbound screenshot viewer" class="fixed inset-0 z-[200] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-200 bg-black/90 backdrop-blur-sm">
+    <button id="db-lb-close" type="button" aria-label="Close" class="absolute top-5 right-5 z-10 w-11 h-11 flex items-center justify-center border border-border-strong bg-card hover:border-primary text-foreground transition-colors cursor-pointer">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="square" d="M6 18L18 6M6 6l12 12"/></svg>
     </button>
-    <button id="db-lb-prev" type="button" aria-label="Previous screenshot" class="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-11 h-11 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors">
-      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+    <button id="db-lb-prev" type="button" aria-label="Previous screenshot" class="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-11 h-11 flex items-center justify-center border border-border-strong bg-card hover:border-primary text-foreground transition-colors cursor-pointer">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="square" d="M15 19l-7-7 7-7"/></svg>
     </button>
-    <img id="db-lb-img" src="" alt="" class="max-w-[90vw] max-h-[82vh] object-contain rounded-lg shadow-2xl pixel-art" />
-    <button id="db-lb-next" type="button" aria-label="Next screenshot" class="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-11 h-11 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors">
-      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+    <img id="db-lb-img" src="" alt="" class="max-w-[90vw] max-h-[82vh] object-contain border border-border-strong pixel-art" />
+    <button id="db-lb-next" type="button" aria-label="Next screenshot" class="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-11 h-11 flex items-center justify-center border border-border-strong bg-card hover:border-primary text-foreground transition-colors cursor-pointer">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="square" d="M9 5l7 7-7 7"/></svg>
     </button>
-    <div id="db-lb-caption" class="absolute bottom-5 left-1/2 -translate-x-1/2 font-mono text-xs text-white/85 bg-black/60 px-4 py-1.5 rounded-md"></div>
+    <div id="db-lb-caption" class="absolute bottom-5 left-1/2 -translate-x-1/2 font-mono text-xs text-foreground bg-[#0e0c0b]/90 border border-border-strong px-4 py-1.5"></div>
   </div>
 
   <script src="js/common.js"></script>
@@ -470,6 +534,7 @@
         { src: 'images/press/screenshot7.webp', caption: 'Dracula Boss Fight — Underground Lair' },
         { src: 'images/press/screenshot4.webp', caption: 'Snow Biome — Procedural World' },
         { src: 'images/press/screenshot8.webp', caption: 'Crafting & Inventory — Workbench UI' },
+        { src: 'images/press/screenshot5.webp', caption: 'Desert Biome — Boss Encounter' },
       ];
       let idx = 0;
 
@@ -508,6 +573,15 @@
       });
     })();
 
+    // Sync latest version badge from data/deepbound.json
+    fetch('data/deepbound.json')
+      .then(res => res.json())
+      .then(data => {
+        const badge = document.getElementById('db-version-badge');
+        if (badge && data && data.version) badge.textContent = 'v' + data.version;
+      })
+      .catch(() => {});
+
     // Full Patch Notes (from data/updates.json)
     (function initPatchNotes() {
       const list = document.getElementById('db-updates-list');
@@ -518,10 +592,10 @@
         .then(data => {
           const entries = (data && data.entries) || [];
           list.innerHTML = entries.map((entry, idx) => `
-            <details class="faq-item panel-pixel bg-card"${idx === 0 ? ' open' : ''}>
-              <summary class="flex flex-wrap items-center justify-between gap-3 p-5 sm:p-6 cursor-pointer">
-                <div class="flex flex-wrap items-center gap-3">
-                  <span class="${idx === 0 ? 'badge-live' : 'tag-pixel'}">${idx === 0 ? '<span class="badge-live-dot" aria-hidden="true"></span>' : ''}v${esc(entry.version)}</span>
+            <details class="faq-item"${idx === 0 ? ' open' : ''}>
+              <summary class="flex flex-wrap items-center justify-between gap-3 p-5 sm:p-6 cursor-pointer hover:bg-secondary/35 transition-colors">
+                <div class="flex flex-wrap items-center gap-3.5">
+                  <span class="font-pixel text-xs px-2 py-0.5 border ${idx === 0 ? 'border-primary text-primary bg-primary/10' : 'border-border-strong text-foreground bg-secondary'}">v${esc(entry.version)}</span>
                   <div>
                     <h3 class="font-display text-base font-bold text-foreground">${esc(entry.title)}</h3>
                     <p class="text-xs text-muted-foreground mt-0.5">${esc(entry.subtitle)}</p>
@@ -529,12 +603,12 @@
                 </div>
                 <div class="flex items-center gap-3 ml-auto">
                   <time class="font-mono text-xs text-muted-foreground">${esc(entry.displayDate)}</time>
-                  <svg class="faq-chevron h-5 w-5 text-primary shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+                  <svg class="faq-chevron h-5 w-5 text-primary shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="square" d="m6 9 6 6 6-6"/></svg>
                 </div>
               </summary>
-              <div class="px-5 sm:px-6 pb-6 pt-4 border-t border-border">
-                <ul class="space-y-2 text-sm text-foreground/90">
-                  ${(entry.changes || []).map(c => `<li class="flex items-start gap-2.5"><span class="text-primary font-bold">&bull;</span><span>${esc(c)}</span></li>`).join('')}
+              <div class="px-5 sm:px-6 pb-6 pt-4 border-t border-border bg-background/50">
+                <ul class="space-y-2 text-sm text-foreground/85">
+                  ${(entry.changes || []).map(c => `<li class="flex items-start gap-2.5"><span class="mt-2 w-1.5 h-1.5 shrink-0 ${idx === 0 ? 'bg-primary' : 'bg-accent'}"></span><span>${esc(c)}</span></li>`).join('')}
                 </ul>
               </div>
             </details>
@@ -569,11 +643,11 @@
             sent_at: new Date().toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' }),
           });
           status.textContent = "You're on the list! We'll notify you on launch.";
-          status.className = 'mt-3 text-xs font-mono text-torch-soft';
+          status.className = 'mt-3 text-xs font-mono text-moss';
           form.reset();
         } catch (err) {
           status.textContent = 'Could not submit right now — please try again later.';
-          status.className = 'mt-3 text-xs font-mono text-red-300';
+          status.className = 'mt-3 text-xs font-mono text-primary';
         } finally {
           btn.disabled = false;
           btn.textContent = 'Notify Me';

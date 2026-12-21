@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#faf6f1" />
+  <meta name="theme-color" content="#0e0c0b" />
   <title>Minigames | KanKan Studios</title>
   <meta name="description" content="Free browser minigames by KanKan Studios. Play Countrydle and more, right in your browser." />
   <link rel="icon" type="image/png" href="images/icon.png" />
@@ -20,62 +20,58 @@
   <meta name="twitter:description" content="Free browser minigames by KanKan Studios. Play Countrydle and more, right in your browser." />
   <meta name="twitter:image" content="https://kankangames.com/images/og-cover.jpg" />
 
-  <!-- Fonts & Styles -->
   <link rel="stylesheet" href="css/fonts.css" />
   <link rel="stylesheet" href="css/tailwind.css" />
   <link rel="stylesheet" href="css/theme.css" />
-
-  <style>
-    html { scroll-behavior: smooth; }
-    body { background-color: #faf6f1; color: #2c1810; }
-  </style>
 </head>
-<body class="font-sans antialiased" data-nav-active="minigames" data-navbar-solid="true">
+<body class="font-sans antialiased bg-background text-foreground" data-nav-active="minigames" data-navbar-solid="true">
 
-  <!-- ==================== NAVBAR (loaded from partials/navbar.html) ==================== -->
   <!-- @partial navbar -->
 <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent">
-  <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5 lg:px-8">
-    <a href="index.html" class="flex items-center gap-2.5 group">
-      <img src="images/icon.png" alt="" class="h-7 w-7 rounded-[4px] border border-foreground/25 pixel-art transition-transform group-hover:scale-105" />
-      <span class="font-pixel text-base font-bold tracking-tight text-foreground">
-        KanKan<span class="text-primary"> Studios</span>
+  <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-8">
+    <a href="index.html" class="flex items-center gap-3 group shrink-0">
+      <img src="images/icon.png" alt="" class="h-7 w-7 border border-border-strong pixel-art transition-transform group-hover:scale-105" />
+      <span class="flex items-baseline gap-2">
+        <span class="font-pixel text-base text-foreground">KANKAN</span>
+        <span class="font-mono text-xs tracking-[0.08em] uppercase text-muted-foreground hidden sm:inline">Studios</span>
       </span>
     </a>
 
     <!-- Desktop Nav -->
     <div class="hidden md:flex items-center gap-7">
-      <a href="index.html" data-nav="home" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Home</a>
-      <a href="index.html#projects" data-nav="projects" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Projects</a>
-      <a href="index.html#contact" data-nav="contact" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Contact</a>
-      <a href="minigames.html" data-nav="minigames" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Minigames</a>
-      <a href="press.html" data-nav="press" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Press</a>
-      <a href="wiki/" data-nav="wiki" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Wiki</a>
-      <a data-link="projects.deepbound.steam" href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer" class="btn-pixel hidden lg:inline-flex items-center gap-1.5 bg-primary text-primary-foreground px-3.5 py-1.5 font-display text-xs font-semibold tracking-wider hover:bg-primary/90">
-        <svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+      <a href="index.html#projects" data-nav="projects" class="font-display text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Games</a>
+      <a href="index.html#about" data-nav="about" class="font-display text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Studio</a>
+      <a href="minigames.html" data-nav="minigames" class="font-display text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Minigames</a>
+      <a href="press.html" data-nav="press" class="font-display text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Press</a>
+      <a href="wiki/" data-nav="wiki" class="font-display text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Wiki</a>
+      <a href="index.html#contact" data-nav="contact" class="font-display text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Contact</a>
+      <a data-link="projects.deepbound.steam" href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer" class="btn-studio !hidden lg:!inline-flex px-3.5 py-2 text-xs">
+        <span class="w-1.5 h-1.5 rounded-full bg-moss" aria-hidden="true"></span>
         Play Demo
+        <span aria-hidden="true">&nearr;</span>
       </a>
     </div>
 
     <!-- Mobile Menu Button -->
-    <button id="menu-btn" class="md:hidden text-foreground" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-      <svg id="menu-icon" class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-      <svg id="close-icon" class="h-6 w-6 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    <button id="menu-btn" class="md:hidden text-foreground p-1.5 border border-border bg-card/80" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <svg id="menu-icon" class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="square" stroke-linejoin="miter" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <svg id="close-icon" class="h-5 w-5 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="square" stroke-linejoin="miter" d="M6 18L18 6M6 6l12 12"/></svg>
     </button>
   </nav>
 
   <!-- Mobile Nav -->
-  <div id="mobile-menu" class="hidden md:hidden bg-background/98 backdrop-blur-xl border-b border-border">
-    <div class="flex flex-col px-6 py-6 gap-5">
-      <a href="index.html" data-nav="home" class="mobile-link text-base font-medium text-muted-foreground hover:text-primary transition-colors">Home</a>
-      <a href="index.html#projects" data-nav="projects" class="mobile-link text-base font-medium text-muted-foreground hover:text-primary transition-colors">Projects</a>
-      <a href="index.html#contact" data-nav="contact" class="mobile-link text-base font-medium text-muted-foreground hover:text-primary transition-colors">Contact</a>
-      <a href="minigames.html" data-nav="minigames" class="mobile-link text-base font-medium text-muted-foreground hover:text-primary transition-colors">Minigames</a>
-      <a href="press.html" data-nav="press" class="mobile-link text-base font-medium text-muted-foreground hover:text-primary transition-colors">Press</a>
-      <a href="wiki/" data-nav="wiki" class="mobile-link text-base font-medium text-muted-foreground hover:text-primary transition-colors">Wiki</a>
-      <a data-link="projects.deepbound.steam" href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer" class="btn-pixel mobile-link inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-4 py-2.5 font-display text-sm font-semibold tracking-wider mt-1">
-        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-        Play the Demo
+  <div id="mobile-menu" class="hidden md:hidden bg-background border-b border-border">
+    <div class="flex flex-col px-6 py-7 gap-4">
+      <a href="index.html" data-nav="home" class="mobile-link font-display text-2xl font-bold tracking-tight text-muted-foreground hover:text-foreground transition-colors py-1 border-b border-border/60">Home</a>
+      <a href="index.html#projects" data-nav="projects" class="mobile-link font-display text-2xl font-bold tracking-tight text-muted-foreground hover:text-foreground transition-colors py-1 border-b border-border/60">Games</a>
+      <a href="index.html#about" data-nav="about" class="mobile-link font-display text-2xl font-bold tracking-tight text-muted-foreground hover:text-foreground transition-colors py-1 border-b border-border/60">Studio</a>
+      <a href="minigames.html" data-nav="minigames" class="mobile-link font-display text-2xl font-bold tracking-tight text-muted-foreground hover:text-foreground transition-colors py-1 border-b border-border/60">Minigames</a>
+      <a href="press.html" data-nav="press" class="mobile-link font-display text-2xl font-bold tracking-tight text-muted-foreground hover:text-foreground transition-colors py-1 border-b border-border/60">Press</a>
+      <a href="wiki/" data-nav="wiki" class="mobile-link font-display text-2xl font-bold tracking-tight text-muted-foreground hover:text-foreground transition-colors py-1 border-b border-border/60">Wiki</a>
+      <a href="index.html#contact" data-nav="contact" class="mobile-link font-display text-2xl font-bold tracking-tight text-muted-foreground hover:text-foreground transition-colors py-1">Contact</a>
+      <a data-link="projects.deepbound.steam" href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer" class="btn-studio mobile-link w-full py-3.5 text-sm mt-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-moss" aria-hidden="true"></span>
+        Play Deepbound Demo &nearr;
       </a>
     </div>
   </div>
@@ -83,56 +79,86 @@
 <!-- @end navbar -->
 
   <main>
-    <!-- ==================== HERO ==================== -->
-    <section class="relative pt-40 pb-20 lg:pt-48 lg:pb-28 overflow-hidden">
-      <div class="absolute inset-0 opacity-[0.04]" style="background-image: linear-gradient(#c49a6c 1px, transparent 1px), linear-gradient(90deg, #c49a6c 1px, transparent 1px); background-size: 60px 60px;"></div>
-
-      <div class="relative z-10 text-center px-6 max-w-3xl mx-auto animate-fade-up">
-        <p class="font-mono text-primary text-sm tracking-[0.3em] uppercase mb-4">Free To Play</p>
-        <h1 class="font-pixel text-3xl md:text-5xl font-bold tracking-tight text-foreground">
-          MINI<span class="text-primary">GAMES</span>
+    <section class="relative pt-32 pb-16 lg:pt-40 lg:pb-20 border-b border-border">
+      <div class="mx-auto max-w-5xl px-6 lg:px-8 animate-fade-up">
+        <p class="font-mono text-xs uppercase tracking-[0.08em] text-accent mb-3">Browser Minigames</p>
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.035em] text-foreground">
+          Small experiments,<br />instant play.
         </h1>
-        <p class="mt-4 text-muted-foreground leading-relaxed">
-          Small, self-contained games built by KanKan Studios — no download required. Pick one below and start playing.
+        <p class="mt-4 text-sm sm:text-base text-muted-foreground max-w-xl leading-relaxed">
+          Self-contained web games built by KanKan Studios. No accounts, no tracking cookies, no downloads required.
         </p>
       </div>
     </section>
 
-    <!-- ==================== GAME LIST ==================== -->
-    <section class="relative pb-24 lg:pb-32">
+    <section class="relative py-16 lg:py-24">
       <div class="mx-auto max-w-5xl px-6 lg:px-8">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
 
-          <!-- Countrydle -->
-          <a
-            href="countrydle.html"
-            class="game-card panel-pixel panel-pixel-hover group text-left fade-in relative overflow-hidden bg-card p-8 flex flex-col"
-          >
-            <div class="flex items-center gap-2.5 mb-5">
-              <span class="badge-live"><span class="badge-live-dot" aria-hidden="true"></span>Playable</span>
-              <span class="tag-pixel">Word / Trivia</span>
+          <!-- Cartridge 01: Countrydle -->
+          <a href="countrydle.html" class="md:col-span-7 group border border-border bg-card hover:border-primary p-7 sm:p-8 flex flex-col justify-between transition-colors fade-in">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-border">
+                <span class="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">Daily Trivia</span>
+                <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Playable</span>
+              </div>
+
+              <!-- Live Stylized Clue Preview -->
+              <div class="border border-border-strong bg-background p-5 mb-6" aria-hidden="true">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="font-pixel text-xs text-foreground tracking-wider">COUNTRYDLE</span>
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-border-strong"></span>
+                  </div>
+                </div>
+                <div class="space-y-2.5">
+                  <div class="flex items-center gap-3">
+                    <span class="font-mono text-xs text-accent border border-border px-1.5 py-0.5">01</span>
+                    <span class="h-2.5 flex-1 bg-border"></span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <span class="font-mono text-xs text-accent border border-border px-1.5 py-0.5">02</span>
+                    <span class="h-2.5 w-4/5 bg-border"></span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <span class="font-mono text-xs text-muted-foreground border border-border px-1.5 py-0.5">03</span>
+                    <span class="h-2.5 w-3/5 bg-secondary"></span>
+                  </div>
+                </div>
+              </div>
+
+              <h2 class="font-display text-2xl font-bold text-foreground mb-2">Countrydle</h2>
+              <p class="text-sm text-muted-foreground leading-relaxed mb-8">
+                Guess the country from a shrinking set of clues. Four lives, five hints, one shared puzzle per day &mdash; plus unlimited practice rounds.
+              </p>
             </div>
-            <div class="w-12 h-12 rounded-md bg-primary/10 border border-primary/20 flex items-center justify-center mb-5 group-hover:bg-primary/15 transition-colors">
-              <svg class="h-6 w-6 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
+
+            <div class="pt-4 border-t border-border flex items-center justify-between">
+              <span class="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-primary group-hover:text-foreground transition-colors">
+                Play Today's Puzzle &rarr;
+              </span>
+              <span class="spec-tag">Local Streaks</span>
             </div>
-            <h3 class="font-display text-xl font-bold text-foreground mb-2">Countrydle</h3>
-            <p class="text-sm text-muted-foreground leading-relaxed mb-6 flex-1">Guess the country from a shrinking set of clues. Four lives, five hints — how few do you need?</p>
-            <span class="inline-flex items-center gap-2 text-sm font-mono font-semibold text-primary group-hover:gap-3 transition-all">
-              Play now
-              <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7 7 7-7 7"/></svg>
-            </span>
           </a>
 
-          <!-- Coming soon placeholder -->
-          <div class="fade-in relative overflow-hidden rounded-lg border-2 border-dashed border-border bg-card/50 p-8 flex flex-col opacity-75">
-            <div class="flex items-center gap-2.5 mb-5">
-              <span class="tag-pixel text-muted-foreground">Coming Soon</span>
+          <!-- Blueprint Slot: Coming Soon -->
+          <div class="md:col-span-5 border border-dashed border-border-strong bg-card/40 p-7 sm:p-8 flex flex-col justify-between fade-in" style="transition-delay: 60ms;">
+            <div>
+              <div class="flex items-center justify-between pb-4 mb-6 border-b border-border/60">
+                <span class="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">Prototype</span>
+                <span class="spec-tag">In the Lab</span>
+              </div>
+              <h2 class="font-display text-xl font-bold text-foreground/80 mb-2">Next minigame</h2>
+              <p class="text-sm text-muted-foreground leading-relaxed">
+                We build tiny browser games between Deepbound sprints. Check back soon for the next prototype.
+              </p>
             </div>
-            <div class="w-12 h-12 rounded-md bg-secondary border border-border flex items-center justify-center mb-5">
-              <svg class="h-6 w-6 text-muted-foreground" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <div class="mt-8 pt-4 border-t border-border/60 font-mono text-xs text-muted-foreground">
+              Have an idea? Pitch it on <a data-link="social.discord" href="https://discord.gg/9TdPZskxCu" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">Discord &nearr;</a>
             </div>
-            <h3 class="font-display text-xl font-bold text-foreground mb-2">More Games</h3>
-            <p class="text-sm text-muted-foreground leading-relaxed flex-1">New minigames are on the way. Check back soon.</p>
           </div>
 
         </div>
@@ -140,63 +166,69 @@
     </section>
   </main>
 
-  <!-- ==================== FOOTER (loaded from partials/footer.html) ==================== -->
   <!-- @partial footer -->
-<footer class="relative border-t-2 border-border bg-card">
-  <div class="mx-auto max-w-7xl px-6 lg:px-8 py-16">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-      <!-- Brand -->
-      <div class="lg:col-span-2">
-        <a href="index.html" class="inline-flex items-center gap-2.5 group">
-          <img src="images/icon.png" alt="" class="h-7 w-7 rounded-[4px] border border-foreground/25 pixel-art transition-transform group-hover:scale-105" />
-          <span class="font-pixel text-base font-bold tracking-tight text-foreground">
-            KanKan<span class="text-primary"> Studios</span>
+<footer class="relative border-t border-border bg-[#0a0908] overflow-hidden">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8 pt-16 pb-10">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12">
+      <!-- Brand Column -->
+      <div class="md:col-span-6">
+        <a href="index.html" class="inline-flex items-center gap-3 group">
+          <img src="images/icon.png" alt="" class="h-7 w-7 border border-border-strong pixel-art transition-transform group-hover:scale-105" />
+          <span class="flex items-baseline gap-2">
+            <span class="font-pixel text-base text-foreground">KANKAN</span>
+            <span class="font-mono text-xs tracking-[0.08em] uppercase text-muted-foreground">Studios</span>
           </span>
         </a>
-        <p class="mt-4 text-sm text-muted-foreground leading-relaxed max-w-xs">Independent game studio crafting Deepbound, Shadow of Roles, and worlds built to play together.</p>
+        <p class="mt-4 text-sm text-muted-foreground leading-relaxed max-w-sm">
+          Three-person independent game studio building replayable, multiplayer-first worlds on our in-house C++20 engine.
+        </p>
+        <p class="mt-3 font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground/80">
+          Ankara, Turkey
+        </p>
         <!-- Filled dynamically by js/common.js -> renderFooterSocials() -->
-        <div id="footer-socials" class="flex flex-wrap gap-2.5 mt-6"></div>
+        <div id="footer-socials" class="flex flex-wrap gap-2 mt-6"></div>
       </div>
 
-      <!-- Projects Column -->
-      <div>
-        <h4 class="font-display text-sm font-semibold text-foreground uppercase tracking-wider mb-4">Projects</h4>
+      <!-- Games Column -->
+      <div class="md:col-span-3">
+        <h4 class="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground mb-4">Games</h4>
         <ul class="flex flex-col gap-2.5">
-          <li><a href="deepbound.html" class="text-sm text-muted-foreground hover:text-primary transition-colors">Deepbound</a></li>
-          <li><a href="deepbound.html#updates" class="text-sm text-muted-foreground hover:text-primary transition-colors">Patch Notes</a></li>
-          <li><a href="index.html#shadow-of-roles" class="text-sm text-muted-foreground hover:text-primary transition-colors">Shadow of Roles</a></li>
+          <li><a href="deepbound.html" class="text-sm text-foreground/85 hover:text-primary transition-colors">Deepbound</a></li>
+          <li><a href="deepbound.html#updates" class="text-sm text-foreground/85 hover:text-primary transition-colors">Patch Notes</a></li>
+          <li><a href="index.html#shadow-of-roles" class="text-sm text-foreground/85 hover:text-primary transition-colors">Shadow of Roles</a></li>
+          <li><a href="countrydle.html" class="text-sm text-foreground/85 hover:text-primary transition-colors">Countrydle</a></li>
         </ul>
       </div>
 
-      <!-- Company Column -->
-      <div>
-        <h4 class="font-display text-sm font-semibold text-foreground uppercase tracking-wider mb-4">Company</h4>
+      <!-- Studio Column -->
+      <div class="md:col-span-3">
+        <h4 class="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground mb-4">Studio</h4>
         <ul class="flex flex-col gap-2.5">
-          <li><a href="index.html#about" class="text-sm text-muted-foreground hover:text-primary transition-colors">About</a></li>
-          <li><a href="minigames.html" class="text-sm text-muted-foreground hover:text-primary transition-colors">Minigames</a></li>
-          <li><a href="index.html#contact" class="text-sm text-muted-foreground hover:text-primary transition-colors">Contact</a></li>
-          <li><a href="press.html" class="text-sm text-muted-foreground hover:text-primary transition-colors">Press</a></li>
-          <li><a href="wiki/" class="text-sm text-muted-foreground hover:text-primary transition-colors">Wiki</a></li>
-          <li><a href="privacy-policy.html" class="text-sm text-muted-foreground hover:text-primary transition-colors">Privacy Policy</a></li>
+          <li><a href="index.html#about" class="text-sm text-foreground/85 hover:text-primary transition-colors">About &amp; Crew</a></li>
+          <li><a href="press.html" class="text-sm text-foreground/85 hover:text-primary transition-colors">Press Kit</a></li>
+          <li><a href="wiki/" class="text-sm text-foreground/85 hover:text-primary transition-colors">Deepbound Wiki</a></li>
+          <li><a href="index.html#contact" class="text-sm text-foreground/85 hover:text-primary transition-colors">Contact</a></li>
+          <li><a href="privacy-policy.html" class="text-sm text-foreground/85 hover:text-primary transition-colors">Privacy Policy</a></li>
         </ul>
       </div>
     </div>
 
+    <!-- Oversized Watermark -->
+    <div class="mt-14 pt-6 border-t border-border/60 overflow-hidden" aria-hidden="true">
+      <p class="colophon-wordmark whitespace-nowrap text-center">KANKAN STUDIOS</p>
+    </div>
+
     <!-- Bottom Bar -->
-    <div class="mt-12 pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
-      <p class="text-xs text-muted-foreground">Copyright 2026 KanKan Studios. All rights reserved.</p>
-      <div class="flex gap-6">
-        <a href="privacy-policy.html" class="text-xs text-muted-foreground hover:text-primary transition-colors">Privacy Policy</a>
-      </div>
+    <div class="mt-6 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="font-mono text-xs text-muted-foreground tracking-wide">&copy; 2026 KanKan Studios</p>
+      <a href="privacy-policy.html" class="font-mono text-xs text-muted-foreground hover:text-foreground transition-colors">Privacy Policy</a>
     </div>
   </div>
 </footer>
 <!-- @end footer -->
 
-  <!-- ==================== SCRIPTS ==================== -->
   <script src="js/common.js"></script>
   <script>
-    // Scroll-in animation
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -204,7 +236,7 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1 });
     document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
   </script>
 </body>

@@ -1,45 +1,48 @@
 <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent">
-  <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5 lg:px-8">
-    <a href="index.html" class="flex items-center gap-2.5 group">
-      <img src="images/icon.png" alt="" class="h-7 w-7 rounded-[4px] border border-foreground/25 pixel-art transition-transform group-hover:scale-105" />
-      <span class="font-pixel text-base font-bold tracking-tight text-foreground">
-        KanKan<span class="text-primary"> Studios</span>
+  <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-8">
+    <a href="index.html" class="flex items-center gap-3 group shrink-0">
+      <img src="images/icon.png" alt="" class="h-7 w-7 border border-border-strong pixel-art transition-transform group-hover:scale-105" />
+      <span class="flex items-baseline gap-2">
+        <span class="font-pixel text-base text-foreground">KANKAN</span>
+        <span class="font-mono text-xs tracking-[0.08em] uppercase text-muted-foreground hidden sm:inline">Studios</span>
       </span>
     </a>
 
     <!-- Desktop Nav -->
     <div class="hidden md:flex items-center gap-7">
-      <a href="index.html" data-nav="home" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Home</a>
-      <a href="index.html#projects" data-nav="projects" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Projects</a>
-      <a href="index.html#contact" data-nav="contact" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Contact</a>
-      <a href="minigames.html" data-nav="minigames" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Minigames</a>
-      <a href="press.html" data-nav="press" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Press</a>
-      <a href="wiki/" data-nav="wiki" class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Wiki</a>
-      <a data-link="projects.deepbound.steam" href="#" target="_blank" rel="noopener noreferrer" class="btn-pixel hidden lg:inline-flex items-center gap-1.5 bg-primary text-primary-foreground px-3.5 py-1.5 font-display text-xs font-semibold tracking-wider hover:bg-primary/90">
-        <svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+      <a href="index.html#projects" data-nav="projects" class="font-display text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Games</a>
+      <a href="index.html#about" data-nav="about" class="font-display text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Studio</a>
+      <a href="minigames.html" data-nav="minigames" class="font-display text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Minigames</a>
+      <a href="press.html" data-nav="press" class="font-display text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Press</a>
+      <a href="wiki/" data-nav="wiki" class="font-display text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Wiki</a>
+      <a href="index.html#contact" data-nav="contact" class="font-display text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Contact</a>
+      <a data-link="projects.deepbound.steam" href="#" target="_blank" rel="noopener noreferrer" class="btn-studio !hidden lg:!inline-flex px-3.5 py-2 text-xs">
+        <span class="w-1.5 h-1.5 rounded-full bg-moss" aria-hidden="true"></span>
         Play Demo
+        <span aria-hidden="true">&nearr;</span>
       </a>
     </div>
 
     <!-- Mobile Menu Button -->
-    <button id="menu-btn" class="md:hidden text-foreground" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-      <svg id="menu-icon" class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-      <svg id="close-icon" class="h-6 w-6 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    <button id="menu-btn" class="md:hidden text-foreground p-1.5 border border-border bg-card/80" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <svg id="menu-icon" class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="square" stroke-linejoin="miter" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <svg id="close-icon" class="h-5 w-5 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="square" stroke-linejoin="miter" d="M6 18L18 6M6 6l12 12"/></svg>
     </button>
   </nav>
 
   <!-- Mobile Nav -->
-  <div id="mobile-menu" class="hidden md:hidden bg-background/98 backdrop-blur-xl border-b border-border">
-    <div class="flex flex-col px-6 py-6 gap-5">
-      <a href="index.html" data-nav="home" class="mobile-link text-base font-medium text-muted-foreground hover:text-primary transition-colors">Home</a>
-      <a href="index.html#projects" data-nav="projects" class="mobile-link text-base font-medium text-muted-foreground hover:text-primary transition-colors">Projects</a>
-      <a href="index.html#contact" data-nav="contact" class="mobile-link text-base font-medium text-muted-foreground hover:text-primary transition-colors">Contact</a>
-      <a href="minigames.html" data-nav="minigames" class="mobile-link text-base font-medium text-muted-foreground hover:text-primary transition-colors">Minigames</a>
-      <a href="press.html" data-nav="press" class="mobile-link text-base font-medium text-muted-foreground hover:text-primary transition-colors">Press</a>
-      <a href="wiki/" data-nav="wiki" class="mobile-link text-base font-medium text-muted-foreground hover:text-primary transition-colors">Wiki</a>
-      <a data-link="projects.deepbound.steam" href="#" target="_blank" rel="noopener noreferrer" class="btn-pixel mobile-link inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-4 py-2.5 font-display text-sm font-semibold tracking-wider mt-1">
-        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-        Play the Demo
+  <div id="mobile-menu" class="hidden md:hidden bg-background border-b border-border">
+    <div class="flex flex-col px-6 py-7 gap-4">
+      <a href="index.html" data-nav="home" class="mobile-link font-display text-2xl font-bold tracking-tight text-muted-foreground hover:text-foreground transition-colors py-1 border-b border-border/60">Home</a>
+      <a href="index.html#projects" data-nav="projects" class="mobile-link font-display text-2xl font-bold tracking-tight text-muted-foreground hover:text-foreground transition-colors py-1 border-b border-border/60">Games</a>
+      <a href="index.html#about" data-nav="about" class="mobile-link font-display text-2xl font-bold tracking-tight text-muted-foreground hover:text-foreground transition-colors py-1 border-b border-border/60">Studio</a>
+      <a href="minigames.html" data-nav="minigames" class="mobile-link font-display text-2xl font-bold tracking-tight text-muted-foreground hover:text-foreground transition-colors py-1 border-b border-border/60">Minigames</a>
+      <a href="press.html" data-nav="press" class="mobile-link font-display text-2xl font-bold tracking-tight text-muted-foreground hover:text-foreground transition-colors py-1 border-b border-border/60">Press</a>
+      <a href="wiki/" data-nav="wiki" class="mobile-link font-display text-2xl font-bold tracking-tight text-muted-foreground hover:text-foreground transition-colors py-1 border-b border-border/60">Wiki</a>
+      <a href="index.html#contact" data-nav="contact" class="mobile-link font-display text-2xl font-bold tracking-tight text-muted-foreground hover:text-foreground transition-colors py-1">Contact</a>
+      <a data-link="projects.deepbound.steam" href="#" target="_blank" rel="noopener noreferrer" class="btn-studio mobile-link w-full py-3.5 text-sm mt-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-moss" aria-hidden="true"></span>
+        Play Deepbound Demo &nearr;
       </a>
     </div>
   </div>
