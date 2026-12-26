@@ -532,6 +532,8 @@ const rootUrls = [
   'https://kankangames.com/countrydle.html',
   'https://kankangames.com/wiki/',
   'https://kankangames.com/privacy-policy.html',
+  'https://kankangames.com/deepbound-privacy.html',
+  'https://kankangames.com/shadow-of-roles-privacy.html',
 ];
 const wikiUrls = pages
   .filter((p) => p.route !== '/')
