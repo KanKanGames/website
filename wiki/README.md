@@ -81,8 +81,8 @@
 <div class="wiki-infobox">
 <div class="infobox-title">DEEPBOUND</div>
 <div class="infobox-media">
-<img src="../images/deepbound-logo.png" alt="Deepbound logo" class="pixel-art" style="height:40px;margin-bottom:0.55rem;" />
-<img src="../images/press/screenshot2.webp" alt="Deepbound castle base building" class="pixel-art" />
+<img src="../images/deepbound-logo.png" alt="Deepbound logo" style="height:40px;margin-bottom:0.55rem;" />
+<img src="../images/press/screenshot2.webp" alt="Deepbound two-story house with crafting stations" class="pixel-art" />
 <div class="infobox-caption">Base building &amp; crafting in Deepbound</div>
 </div>
 <div class="infobox-section">Game Info</div>

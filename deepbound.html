@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0e0c0b" />
   <title>Deepbound | KanKan Studios</title>
-  <meta name="description" content="Deepbound — A 2D survival craft and co-op sandbox by KanKan Studios. Dig, build, craft gear, and defeat Dracula solo or with up to 4 friends. Free demo live on Steam." />
+  <meta name="description" content="Deepbound — A 2D survival craft and co-op sandbox by KanKan Studios. Dig, build, craft gear, and defeat Dracula solo or with up to 3 friends. Free demo live on Steam." />
   <link rel="icon" type="image/png" href="images/icon.png" />
   <link rel="apple-touch-icon" href="images/icon.png" />
   <link rel="canonical" href="https://kankangames.com/deepbound.html" />
@@ -34,7 +34,7 @@
       "@context": "https://schema.org",
       "@type": "VideoGame",
       "name": "Deepbound",
-      "description": "A 2D survival craft and co-op sandbox by KanKan Studios. Dig, build, craft gear, and face underground bosses like Dracula.",
+      "description": "A 2D survival craft and co-op sandbox by KanKan Studios. Dig, build, craft gear, and explore seven biomes with five bosses.",
       "genre": ["Sandbox", "Survival Craft", "Action RPG"],
       "gamePlatform": ["PC", "Steam"],
       "playMode": ["SinglePlayer", "CoOp", "MultiPlayer"],
@@ -120,7 +120,7 @@
             </a>
 
             <div class="mb-5 fade-in" style="transition-delay: 40ms;">
-              <img src="images/deepbound-logo-dark.png" alt="Deepbound" class="h-[45px] sm:h-[60px] object-contain pixel-art" />
+              <img src="images/deepbound-logo.png" width="1212" height="192" alt="Deepbound" class="h-[48px] sm:h-[72px] w-auto max-w-full object-contain" />
             </div>
 
             <h1 class="font-display text-2xl sm:text-3xl font-bold leading-[1.2] tracking-tight text-foreground fade-in" style="transition-delay: 80ms;">
@@ -128,7 +128,7 @@
             </h1>
 
             <p class="mt-4 text-sm sm:text-base text-muted-foreground max-w-xl leading-relaxed fade-in" style="transition-delay: 120ms;">
-              Carve through procedurally generated biomes, build your base block by block, forge weapons and armor, and descend into dark caves solo or with up to 4 friends.
+              Carve through procedurally generated biomes, build your base block by block, forge weapons and armor, and descend into dark caves solo or with up to 3 friends.
             </p>
 
             <div class="mt-6 flex flex-wrap items-center gap-2.5 fade-in" style="transition-delay: 160ms;">
@@ -155,11 +155,11 @@
           <div class="lg:col-span-6 fade-in" style="transition-delay: 100ms;">
             <div class="border border-border-strong bg-card p-2">
               <div class="flex items-center justify-between px-2 py-1.5 mb-2 border-b border-border font-mono text-xs uppercase tracking-[0.08em]">
-                <span class="text-accent">Demo Preview</span>
+                <span class="text-accent">Gameplay Preview</span>
                 <span class="text-muted-foreground">KanKan Engine &middot; C++20</span>
               </div>
               <div class="relative aspect-video overflow-hidden bg-black border border-border">
-                <video id="db-hero-video" src="assets/hero-preview.mp4" poster="images/press/screenshot2.webp" autoplay loop muted playsinline class="w-full h-full object-cover pixel-art"></video>
+                <video id="db-hero-video" src="assets/hero-preview.mp4" poster="images/hero-poster.webp" autoplay loop muted playsinline class="w-full h-full object-cover pixel-art"></video>
               </div>
             </div>
           </div>
@@ -175,45 +175,63 @@
             <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-foreground">Biomes &amp; boss lairs.</h2>
           </div>
           <p class="font-mono text-xs text-muted-foreground max-w-xs sm:text-right">
-            Every world generates fresh surface biomes, cave pockets, and underground threats.
+            Seven biomes, five bosses. The free demo covers the Forest and Dracula; the rest arrive with the full game.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-border bg-card divide-y sm:divide-y-0 sm:divide-x divide-border fade-in">
-          <button type="button" data-db-lb="2" class="group flex flex-col p-5 text-left hover:bg-secondary/40 transition-colors cursor-pointer">
-            <p class="font-mono text-xs uppercase tracking-[0.08em] text-moss mb-3">Biome 01</p>
-            <div class="aspect-[16/10] overflow-hidden border border-border bg-black mb-4">
-              <img src="images/press/screenshot6.webp" alt="Ancient Grove biome" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px border border-border bg-border fade-in">
+          <button type="button" data-db-lb="9" class="group flex flex-col p-5 text-left bg-card hover:bg-secondary transition-colors cursor-pointer">
+            <p class="font-mono text-xs uppercase tracking-[0.08em] text-moss mb-3">Seven biomes</p>
+            <div class="aspect-video overflow-hidden border border-border bg-black mb-4">
+              <img src="images/deepbound-biomes.webp" alt="The seven Deepbound biomes side by side" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
             </div>
-            <h3 class="font-display text-base font-bold text-foreground mb-1">Ancient Grove</h3>
-            <p class="text-xs text-muted-foreground leading-relaxed">Timber, early ores, slimes, and natural cave entrances leading straight underground.</p>
+            <h3 class="font-display text-base font-bold text-foreground mb-1">One World, Seven Biomes</h3>
+            <p class="text-xs text-muted-foreground leading-relaxed">Forest, desert, snow, ashen steppe and spore marsh on the surface. Crystal caves and magma depths far below.</p>
           </button>
 
-          <button type="button" data-db-lb="4" class="group flex flex-col p-5 text-left hover:bg-secondary/40 transition-colors cursor-pointer">
-            <p class="font-mono text-xs uppercase tracking-[0.08em] text-foreground/75 mb-3">Biome 02</p>
-            <div class="aspect-[16/10] overflow-hidden border border-border bg-black mb-4">
-              <img src="images/press/screenshot4.webp" alt="Frozen Snow biome" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+          <button type="button" data-db-lb="12" class="group flex flex-col p-5 text-left bg-card hover:bg-secondary transition-colors cursor-pointer">
+            <p class="font-mono text-xs uppercase tracking-[0.08em] text-primary mb-3">Castle Ruins &middot; In the demo</p>
+            <div class="aspect-video overflow-hidden border border-border bg-black mb-4">
+              <img src="images/press/screenshot12.webp" alt="Dracula boss fight in the Castle Ruins" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
             </div>
-            <h3 class="font-display text-base font-bold text-foreground mb-1">Frozen Snow</h3>
-            <p class="text-xs text-muted-foreground leading-relaxed">High-altitude peaks, cold-weather terrain, and winter backdrops hiding deep tunnels.</p>
+            <h3 class="font-display text-base font-bold text-foreground mb-1">Dracula</h3>
+            <p class="text-xs text-muted-foreground leading-relaxed">Follow the Blood Compass to his lair underground and wake him with the pendant. Unlimited retries in the demo.</p>
           </button>
 
-          <button type="button" data-db-lb="6" class="group flex flex-col p-5 text-left hover:bg-secondary/40 transition-colors cursor-pointer">
-            <p class="font-mono text-xs uppercase tracking-[0.08em] text-accent mb-3">Biome 03</p>
-            <div class="aspect-[16/10] overflow-hidden border border-border bg-black mb-4">
-              <img src="images/press/screenshot5.webp" alt="Scorching Desert biome" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+          <button type="button" data-db-lb="7" class="group flex flex-col p-5 text-left bg-card hover:bg-secondary transition-colors cursor-pointer">
+            <p class="font-mono text-xs uppercase tracking-[0.08em] text-accent mb-3">Spore Marsh</p>
+            <div class="aspect-video overflow-hidden border border-border bg-black mb-4">
+              <img src="images/press/screenshot10.webp" alt="Fungal Mother boss in the Spore Marsh" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
             </div>
-            <h3 class="font-display text-base font-bold text-foreground mb-1">Scorching Desert</h3>
-            <p class="text-xs text-muted-foreground leading-relaxed">Open dunes, rare structures, cactus creatures, and wide sightlines for boss arenas.</p>
+            <h3 class="font-display text-base font-bold text-foreground mb-1">Fungal Mother</h3>
+            <p class="text-xs text-muted-foreground leading-relaxed">Queen of the Rot. Woken with the Spore Heart at the Spore Shrine.</p>
           </button>
 
-          <button type="button" data-db-lb="3" class="group flex flex-col p-5 text-left hover:bg-secondary/40 transition-colors cursor-pointer">
-            <p class="font-mono text-xs uppercase tracking-[0.08em] text-primary mb-3">Boss Lair</p>
-            <div class="aspect-[16/10] overflow-hidden border border-border bg-black mb-4">
-              <img src="images/press/screenshot7.webp" alt="Dracula boss encounter" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+          <button type="button" data-db-lb="4" class="group flex flex-col p-5 text-left bg-card hover:bg-secondary transition-colors cursor-pointer">
+            <p class="font-mono text-xs uppercase tracking-[0.08em] text-accent mb-3">Snow</p>
+            <div class="aspect-video overflow-hidden border border-border bg-black mb-4">
+              <img src="images/press/screenshot4.webp" alt="Rime Wyvern boss flying over the snow biome" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
             </div>
-            <h3 class="font-display text-base font-bold text-foreground mb-1">Dracula's Lair</h3>
-            <p class="text-xs text-muted-foreground leading-relaxed">Craft your summon item and test your gear underground. Unlimited retries in the demo.</p>
+            <h3 class="font-display text-base font-bold text-foreground mb-1">Rime Wyvern</h3>
+            <p class="text-xs text-muted-foreground leading-relaxed">Wings of the White Silence. Woken with the Frozen Heart at the Frost Altar.</p>
+          </button>
+
+          <button type="button" data-db-lb="6" class="group flex flex-col p-5 text-left bg-card hover:bg-secondary transition-colors cursor-pointer">
+            <p class="font-mono text-xs uppercase tracking-[0.08em] text-accent mb-3">Desert</p>
+            <div class="aspect-video overflow-hidden border border-border bg-black mb-4">
+              <img src="images/press/screenshot5.webp" alt="Clockwork Guardian boss in the desert" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <h3 class="font-display text-base font-bold text-foreground mb-1">Clockwork Guardian</h3>
+            <p class="text-xs text-muted-foreground leading-relaxed">Keeper of the Buried Hour. Woken with the Ancient Mainspring at the Hourglass Shrine.</p>
+          </button>
+
+          <button type="button" data-db-lb="8" class="group flex flex-col p-5 text-left bg-card hover:bg-secondary transition-colors cursor-pointer">
+            <p class="font-mono text-xs uppercase tracking-[0.08em] text-accent mb-3">Magma Depths</p>
+            <div class="aspect-video overflow-hidden border border-border bg-black mb-4">
+              <img src="images/press/screenshot9.webp" alt="Forge Giant boss in the Magma Depths" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <h3 class="font-display text-base font-bold text-foreground mb-1">Forge Giant</h3>
+            <p class="text-xs text-muted-foreground leading-relaxed">Heart of the Deep Forge. Woken with the Molten Core at the Forge Anvil.</p>
           </button>
         </div>
       </div>
@@ -234,7 +252,7 @@
         <!-- Trailer (click-to-load YouTube privacy facade) -->
         <div class="border border-border-strong bg-black aspect-video mb-10 overflow-hidden relative group">
           <button type="button" data-yt-id="P3bwZToHLn8" data-yt-title="Deepbound Official Trailer" class="yt-facade relative w-full h-full block cursor-pointer text-left" aria-label="Play Deepbound Official Trailer (loads video from YouTube)">
-            <img src="images/press/screenshot2.webp" alt="Deepbound Official Trailer preview" loading="lazy" class="w-full h-full object-cover pixel-art opacity-70 group-hover:opacity-90 transition-opacity duration-300" />
+            <img src="images/deepbound.webp" alt="Deepbound Official Trailer preview" loading="lazy" class="w-full h-full object-cover opacity-70 group-hover:opacity-90 transition-opacity duration-300" />
             <span class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/30"></span>
             <span class="absolute inset-0 flex flex-col items-center justify-center gap-4 px-4 text-center">
               <span class="w-16 h-16 border border-foreground/80 bg-[#0e0c0b]/80 text-foreground flex items-center justify-center group-hover:bg-primary group-hover:border-primary transition-colors">
@@ -250,47 +268,47 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
           <button type="button" data-db-lb="0" class="group border border-border bg-card hover:border-primary p-2 text-left cursor-pointer transition-colors">
             <div class="aspect-video overflow-hidden bg-black">
-              <img src="images/press/screenshot2.webp" alt="Deepbound castle base building" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+              <img src="images/press/screenshot2.webp" alt="Deepbound two-story house with crafting stations" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
             </div>
             <div class="flex items-center justify-between pt-2.5 px-1 font-mono text-xs uppercase tracking-[0.08em]">
-              <span class="text-foreground">Base Building</span>
+              <span class="text-foreground">House</span>
             </div>
           </button>
-          <button type="button" data-db-lb="1" class="group border border-border bg-card hover:border-primary p-2 text-left cursor-pointer transition-colors">
+          <button type="button" data-db-lb="10" class="group border border-border bg-card hover:border-primary p-2 text-left cursor-pointer transition-colors">
             <div class="aspect-video overflow-hidden bg-black">
-              <img src="images/press/screenshot3.webp" alt="Deepbound underground P2P co-op" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+              <img src="images/press/screenshot11.webp" alt="Deepbound castle base at night" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
             </div>
             <div class="flex items-center justify-between pt-2.5 px-1 font-mono text-xs uppercase tracking-[0.08em]">
-              <span class="text-foreground">Underground Co-op</span>
+              <span class="text-foreground">Castle at Night</span>
             </div>
           </button>
           <button type="button" data-db-lb="2" class="group border border-border bg-card hover:border-primary p-2 text-left cursor-pointer transition-colors">
             <div class="aspect-video overflow-hidden bg-black">
-              <img src="images/press/screenshot6.webp" alt="Deepbound biomes and combat" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+              <img src="images/press/screenshot6.webp" alt="Four Deepbound players fighting in the forest" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
             </div>
             <div class="flex items-center justify-between pt-2.5 px-1 font-mono text-xs uppercase tracking-[0.08em]">
-              <span class="text-foreground">Biomes &amp; Combat</span>
+              <span class="text-foreground">Four-Player Co-op</span>
             </div>
           </button>
-          <button type="button" data-db-lb="3" class="group border border-border bg-card hover:border-primary p-2 text-left cursor-pointer transition-colors">
+          <button type="button" data-db-lb="11" class="group border border-border bg-card hover:border-primary p-2 text-left cursor-pointer transition-colors">
             <div class="aspect-video overflow-hidden bg-black">
-              <img src="images/press/screenshot7.webp" alt="Deepbound Dracula boss fight" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+              <img src="images/press/screenshot1.webp" alt="Deepbound players mining ore by torchlight" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
             </div>
             <div class="flex items-center justify-between pt-2.5 px-1 font-mono text-xs uppercase tracking-[0.08em]">
-              <span class="text-foreground">Dracula Boss</span>
+              <span class="text-foreground">Mining</span>
             </div>
           </button>
-          <button type="button" data-db-lb="4" class="group border border-border bg-card hover:border-primary p-2 text-left cursor-pointer transition-colors">
+          <button type="button" data-db-lb="1" class="group border border-border bg-card hover:border-primary p-2 text-left cursor-pointer transition-colors">
             <div class="aspect-video overflow-hidden bg-black">
-              <img src="images/press/screenshot4.webp" alt="Deepbound snow biome" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+              <img src="images/press/screenshot3.webp" alt="Two Deepbound players fighting slimes in a crystal cave" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
             </div>
             <div class="flex items-center justify-between pt-2.5 px-1 font-mono text-xs uppercase tracking-[0.08em]">
-              <span class="text-foreground">Snow Biome</span>
+              <span class="text-foreground">Crystal Caves</span>
             </div>
           </button>
           <button type="button" data-db-lb="5" class="group border border-border bg-card hover:border-primary p-2 text-left cursor-pointer transition-colors">
             <div class="aspect-video overflow-hidden bg-black">
-              <img src="images/press/screenshot8.webp" alt="Deepbound crafting and inventory UI" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+              <img src="images/press/screenshot8.webp" alt="Deepbound crafting and inventory UI" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
             </div>
             <div class="flex items-center justify-between pt-2.5 px-1 font-mono text-xs uppercase tracking-[0.08em]">
               <span class="text-foreground">Crafting &amp; UI</span>
@@ -300,7 +318,7 @@
 
         <!-- Steam CTA Bar -->
         <div class="max-w-3xl mx-auto border border-border-strong bg-card p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-5">
-          <img src="images/press/screenshot2.webp" alt="Deepbound on Steam" loading="lazy" class="w-full sm:w-44 aspect-video object-cover border border-border pixel-art shrink-0" />
+          <img src="images/deepbound.webp" alt="Deepbound on Steam" loading="lazy" class="w-full sm:w-44 aspect-video object-cover border border-border shrink-0" />
           <div class="flex-1 text-center sm:text-left">
             <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 mb-1.5">
               <span class="font-pixel text-base text-foreground">DEEPBOUND</span>
@@ -528,13 +546,19 @@
       if (!lb) return;
 
       const items = [
-        { src: 'images/press/screenshot2.webp', caption: 'Base Building — Castle & Crafting' },
-        { src: 'images/press/screenshot3.webp', caption: 'Underground Co-op — P2P Multiplayer' },
-        { src: 'images/press/screenshot6.webp', caption: 'Biomes & Combat — Surface & Enemies' },
-        { src: 'images/press/screenshot7.webp', caption: 'Dracula Boss Fight — Underground Lair' },
-        { src: 'images/press/screenshot4.webp', caption: 'Snow Biome — Procedural World' },
+        { src: 'images/press/screenshot2.webp', caption: 'Base Building — A Home for the Night' },
+        { src: 'images/press/screenshot3.webp', caption: 'Crystal Caves — Underground Co-op' },
+        { src: 'images/press/screenshot6.webp', caption: 'Four-Player Co-op — Forest' },
+        { src: 'images/press/screenshot7.webp', caption: 'Dracula Boss Fight — Night Battle' },
+        { src: 'images/press/screenshot4.webp', caption: 'Rime Wyvern — Snow Biome Boss' },
         { src: 'images/press/screenshot8.webp', caption: 'Crafting & Inventory — Workbench UI' },
-        { src: 'images/press/screenshot5.webp', caption: 'Desert Biome — Boss Encounter' },
+        { src: 'images/press/screenshot5.webp', caption: 'Clockwork Guardian — Desert Boss' },
+        { src: 'images/press/screenshot10.webp', caption: 'Fungal Mother — Spore Marsh Boss' },
+        { src: 'images/press/screenshot9.webp', caption: 'Forge Giant — Magma Depths Boss' },
+        { src: 'images/deepbound-biomes.webp', caption: 'Seven Biomes — One World' },
+        { src: 'images/press/screenshot11.webp', caption: 'Base Building — Castle at Night' },
+        { src: 'images/press/screenshot1.webp', caption: 'Mining — Torchlit Ore Veins' },
+        { src: 'images/press/screenshot12.webp', caption: 'Dracula Boss Fight — Castle Ruins' },
       ];
       let idx = 0;
 

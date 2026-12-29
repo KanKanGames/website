@@ -104,10 +104,14 @@ Page-displayed images are served as compressed `.webp` files alongside the origi
 | File | Used in |
 |------|---------|
 | `images/hero-bg.webp` | Hero section background |
-| `images/deepbound.webp` | Deepbound project card |
-| `images/shadow-of-roles.webp` | Shadow of Roles project card |
-| `images/code.webp` | About section — Custom Engine card |
-| `images/press/screenshot1.webp` – `9.webp` | Homepage gameplay showcase, About cards, and Press Kit |
+| `images/deepbound.webp` | Deepbound key art — trailer posters, press page |
+| `images/deepbound-card.webp` | Deepbound project card on the homepage |
+| `images/deepbound-biomes.webp` | "Seven biomes" collage |
+| `images/deepbound-logo.png` | Deepbound logo (site and wiki) |
+| `images/shadow-of-roles.webp` | Shadow of Roles key art — trailer poster |
+| `images/shadow-of-roles/*.webp` | Shadow of Roles screenshots (homepage strip + lightbox) |
+| `images/press/screenshot1.webp` – `12.webp` | Homepage gameplay showcase, About cards, and Press Kit |
+| `assets/hero-preview.mp4` + `images/hero-poster.webp` | Silent gameplay loop (cut from the v0.2.0 trailer) and its poster |
 | `images/og-cover.jpg` | Open Graph / social share preview (1200×630) |
 | `assets/deepbound-press-kit.zip` | Downloadable press kit bundle (full-res PNGs, icons, factsheet) |
 
@@ -118,4 +122,4 @@ Pushes to `main` are automatically deployed via GitHub Pages. The custom domain 
 ## Projects featured
 
 - **Deepbound** — 2D modular sandbox powered by KanKan Engine (C++20) (Free Demo · [Steam](https://store.steampowered.com/app/4508390/Deepbound/))
-- **Shadow of Roles** — Turn-based social deduction RPG ([Google Play](https://play.google.com/store/apps/details?id=com.kankangames.shadowofroles))
+- **Shadow of Roles** — Turn-based social deduction game ([Google Play](https://play.google.com/store/apps/details?id=com.kankangames.shadowofroles))

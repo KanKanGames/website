@@ -5,21 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0e0c0b" />
   <title>KanKan Studios | Indie Game Studio</title>
-  <meta name="description" content="KanKan Studios — Independent game studio crafting Deepbound, a 2D co-op survival sandbox, and Shadow of Roles, a social deduction RPG." />
+  <meta name="description" content="KanKan Studios — Independent game studio crafting Deepbound, a 2D co-op survival sandbox, and Shadow of Roles, a social deduction game." />
   <link rel="icon" type="image/png" href="images/icon.png" />
   <link rel="apple-touch-icon" href="images/icon.png" />
   <link rel="canonical" href="https://kankangames.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="KanKan Studios" />
   <meta property="og:title" content="KanKan Studios | Indie Game Studio" />
-  <meta property="og:description" content="KanKan Studios — Independent game studio crafting Deepbound, a 2D co-op survival sandbox, and Shadow of Roles, a social deduction RPG." />
+  <meta property="og:description" content="KanKan Studios — Independent game studio crafting Deepbound, a 2D co-op survival sandbox, and Shadow of Roles, a social deduction game." />
   <meta property="og:url" content="https://kankangames.com/" />
   <meta property="og:image" content="https://kankangames.com/images/og-cover.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="KanKan Studios | Indie Game Studio" />
-  <meta name="twitter:description" content="KanKan Studios — Independent game studio crafting Deepbound, a 2D co-op survival sandbox, and Shadow of Roles, a social deduction RPG." />
+  <meta name="twitter:description" content="KanKan Studios — Independent game studio crafting Deepbound, a 2D co-op survival sandbox, and Shadow of Roles, a social deduction game." />
   <meta name="twitter:image" content="https://kankangames.com/images/og-cover.jpg" />
 
   <!-- Fonts & Styles -->
@@ -51,12 +51,23 @@
         {
           "@type": "VideoGame",
           "name": "Deepbound",
-          "description": "A 2D survival craft and co-op sandbox built on KanKan Engine. Dig, build, craft gear, and fight underground bosses solo or with up to 4 friends.",
+          "description": "A 2D survival craft and co-op sandbox built on KanKan Engine. Dig, build, craft gear, and fight underground bosses solo or with up to 3 friends.",
           "genre": ["Sandbox", "Survival Craft", "Action RPG"],
           "gamePlatform": ["PC", "Steam"],
           "playMode": ["SinglePlayer", "CoOp", "MultiPlayer"],
           "url": "https://kankangames.com/deepbound.html",
           "trailer": "https://www.youtube.com/watch?v=P3bwZToHLn8",
+          "author": { "@type": "Organization", "name": "KanKan Studios" }
+        },
+        {
+          "@type": "VideoGame",
+          "name": "Shadow of Roles",
+          "description": "A turn-based social deduction game in the spirit of Mafia and Werewolf. Hide your role, find the killer, and trust no one.",
+          "genre": ["Social Deduction", "Party Game"],
+          "gamePlatform": ["Android"],
+          "url": "https://kankangames.com/#shadow-of-roles",
+          "image": "https://kankangames.com/images/shadow-of-roles.jpg",
+          "trailer": "https://www.youtube.com/watch?v=KQnICSFZpb4",
           "author": { "@type": "Organization", "name": "KanKan Studios" }
         }
       ]
@@ -122,7 +133,7 @@
     <section class="relative min-h-[92vh] flex flex-col justify-between overflow-hidden pt-20 pb-10 lg:pb-12 border-b border-border">
       <!-- Full-bleed Canvas -->
       <div class="absolute inset-0 bg-[#090807]">
-        <video id="hero-preview-video" src="assets/hero-preview.mp4" poster="images/press/screenshot2.webp" autoplay loop muted playsinline class="w-full h-full object-cover pixel-art"></video>
+        <video id="hero-preview-video" src="assets/hero-preview.mp4" poster="images/hero-poster.webp" autoplay loop muted playsinline class="w-full h-full object-cover pixel-art"></video>
         <img id="hero-preview-img" src="images/press/screenshot2.webp" alt="Deepbound gameplay scene" class="hidden w-full h-full object-cover pixel-art" />
         <div class="hero-scrim absolute inset-0"></div>
         <div class="film-grain absolute inset-0"></div>
@@ -171,7 +182,7 @@
               <div class="flex items-center justify-between gap-3 pb-3 mb-3 border-b border-border">
                 <div class="min-w-0">
                   <p class="font-mono text-xs uppercase tracking-[0.08em] text-accent">Now Showing</p>
-                  <p id="hero-preview-caption" class="font-display text-sm font-semibold text-foreground truncate mt-0.5">Gameplay Reel &mdash; Deepbound Demo</p>
+                  <p id="hero-preview-caption" class="font-display text-sm font-semibold text-foreground truncate mt-0.5">Gameplay Reel &mdash; Deepbound</p>
                 </div>
                 <button type="button" id="hero-preview-btn" class="shrink-0 font-mono text-xs uppercase tracking-[0.08em] text-foreground/85 hover:text-primary border border-border-strong bg-card px-2.5 py-1.5 transition-colors cursor-pointer">
                   <span id="hero-preview-badge">Pause</span>
@@ -179,7 +190,7 @@
               </div>
               <div id="hero-preview-tabs" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
                 <button type="button" data-hero-tab="video" class="hero-tab px-2.5 py-2 border border-primary bg-primary/15 text-foreground font-mono text-xs font-semibold tracking-[0.08em] uppercase transition-colors cursor-pointer">Reel</button>
-                <button type="button" data-hero-tab="0" class="hero-tab px-2.5 py-2 border border-border bg-card text-muted-foreground hover:text-foreground hover:border-border-strong font-mono text-xs font-medium tracking-[0.08em] uppercase transition-colors cursor-pointer">Castle</button>
+                <button type="button" data-hero-tab="0" class="hero-tab px-2.5 py-2 border border-border bg-card text-muted-foreground hover:text-foreground hover:border-border-strong font-mono text-xs font-medium tracking-[0.08em] uppercase transition-colors cursor-pointer">House</button>
                 <button type="button" data-hero-tab="1" class="hero-tab px-2.5 py-2 border border-border bg-card text-muted-foreground hover:text-foreground hover:border-border-strong font-mono text-xs font-medium tracking-[0.08em] uppercase transition-colors cursor-pointer">Caverns</button>
                 <button type="button" data-hero-tab="3" class="hero-tab px-2.5 py-2 border border-border bg-card text-muted-foreground hover:text-foreground hover:border-border-strong font-mono text-xs font-medium tracking-[0.08em] uppercase transition-colors cursor-pointer">Dracula</button>
               </div>
@@ -195,7 +206,7 @@
         <!-- Section Header -->
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 mb-12 border-b border-border">
           <div>
-            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-foreground">Games we make.</h2>
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-foreground">Games we make:</h2>
           </div>
           <p class="font-mono text-xs text-muted-foreground max-w-xs sm:text-right leading-relaxed">
             Small-team releases designed for replayability, co-op stories, and tight controls.
@@ -204,10 +215,10 @@
 
         <!-- KK-01: Deepbound (12-col Asymmetric Spread) -->
         <article id="deepbound" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch mb-10 fade-in">
-          <button type="button" data-home-lb="6" class="lg:col-span-7 group relative block w-full aspect-[16/10] lg:aspect-auto lg:min-h-[420px] overflow-hidden border border-border bg-card cursor-pointer text-left" title="Enlarge artwork">
-            <img src="images/deepbound.webp" alt="Deepbound key gameplay scene" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-700 group-hover:scale-[1.03]" />
+          <button type="button" data-home-lb="6" class="lg:col-span-7 group relative block w-full aspect-[4/3] lg:aspect-auto lg:min-h-[420px] overflow-hidden border border-border bg-card cursor-pointer text-left" title="Enlarge artwork">
+            <img src="images/deepbound-card.webp" alt="Deepbound logo over snow, forest and desert meeting at a mountain lake" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]" />
             <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"></div>
-            <div class="absolute top-4 left-4 flex items-center gap-2">
+            <div class="absolute bottom-4 left-4 flex items-center gap-2">
               <span class="font-pixel text-xs tracking-wider bg-[#0e0c0b]/90 text-foreground border border-primary/70 px-2.5 py-1">DEMO v0.1.4</span>
             </div>
             <span class="absolute bottom-4 right-4 font-mono text-xs uppercase tracking-[0.08em] text-foreground bg-[#0e0c0b]/80 border border-border-strong px-2.5 py-1 opacity-0 group-hover:opacity-100 transition-opacity">Inspect &nearr;</span>
@@ -221,7 +232,7 @@
               </div>
 
               <div class="mb-5">
-                <img src="images/deepbound-logo-dark.png" alt="Deepbound" class="h-[30px] sm:h-[45px] object-contain pixel-art" />
+                <img src="images/deepbound-logo.png" width="1212" height="192" alt="Deepbound" class="h-[36px] sm:h-[48px] w-auto max-w-full object-contain" />
               </div>
 
               <p class="text-sm sm:text-base text-muted-foreground leading-relaxed mb-7">
@@ -259,68 +270,119 @@
           </div>
         </article>
 
-        <!-- Asymmetric 8/4 Row: Shadow of Roles + Countrydle -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
-          <!-- KK-02: Shadow of Roles (8 cols) -->
-          <article id="shadow-of-roles" class="lg:col-span-8 border border-border bg-card grid grid-cols-1 md:grid-cols-12 overflow-hidden fade-in">
-            <button type="button" data-home-lb="7" class="md:col-span-6 group relative block w-full aspect-[16/10] md:aspect-auto overflow-hidden border-b md:border-b-0 md:border-r border-border cursor-pointer text-left" title="Enlarge artwork">
-              <img src="images/shadow-of-roles.webp" alt="Shadow of Roles campfire village" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
-              <span class="absolute bottom-3 right-3 font-mono text-xs uppercase tracking-[0.08em] text-foreground bg-[#0e0c0b]/80 border border-border-strong px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity">Inspect &nearr;</span>
-            </button>
-            <div class="md:col-span-6 p-7 flex flex-col justify-between">
+        <!-- KK-02: Shadow of Roles (details + trailer and screenshots) -->
+        <article id="shadow-of-roles" class="mb-10 fade-in">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+            <div class="order-2 lg:order-1 lg:col-span-5 flex flex-col justify-between border border-border bg-card p-7 lg:p-9">
               <div>
-                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-5 border-b border-border">
-                  <span class="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">Mobile</span>
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-border">
+                  <span class="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">Android / Google Play</span>
                   <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Published</span>
                 </div>
-                <h3 class="font-display text-2xl font-bold tracking-tight text-foreground mb-1">Shadow of Roles</h3>
-                <p class="font-mono text-xs text-accent uppercase tracking-wider mb-4">Turn-Based Social Deduction RPG</p>
-                <p class="text-sm text-muted-foreground leading-relaxed mb-6">
-                  Trust is your sharpest weapon and betrayal hides behind every role. Built for group nights around a phone, blending strategic turns with hidden-identity deduction.
+                <h3 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground mb-1">Shadow of Roles</h3>
+                <p class="font-mono text-xs text-accent uppercase tracking-wider mb-4">Turn-Based Social Deduction</p>
+                <p class="text-sm sm:text-base text-muted-foreground leading-relaxed mb-7">
+                  A quiet village. Everyone hides a role, and one of you is a killer. Use your ability at night, see who died in the morning, then talk, accuse, lie and vote.
                 </p>
+                <dl class="divide-y divide-border border-y border-border text-xs font-mono mb-8">
+                  <div class="py-2.5 flex items-center justify-between gap-4">
+                    <dt class="text-muted-foreground uppercase tracking-wider">Roles</dt>
+                    <dd class="text-foreground text-right">18 Roles, 3 Sides</dd>
+                  </div>
+                  <div class="py-2.5 flex items-center justify-between gap-4">
+                    <dt class="text-muted-foreground uppercase tracking-wider">Players</dt>
+                    <dd class="text-foreground text-right">5&ndash;10, bots fill empty seats</dd>
+                  </div>
+                  <div class="py-2.5 flex items-center justify-between gap-4">
+                    <dt class="text-muted-foreground uppercase tracking-wider">Modes</dt>
+                    <dd class="text-foreground text-right">Online or on one phone</dd>
+                  </div>
+                </dl>
               </div>
-              <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-border">
-                <span class="spec-tag">Google Play</span>
-                <a data-link="projects.shadowOfRoles.playStore" href="https://play.google.com/store/apps/details?id=com.kankangames.shadowofroles" target="_blank" rel="noopener noreferrer" class="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-foreground hover:text-primary transition-colors">
-                  View on Google Play &nearr;
+              <div class="flex flex-wrap items-center gap-3">
+                <a data-link="projects.shadowOfRoles.playStore" href="https://play.google.com/store/apps/details?id=com.kankangames.shadowofroles" target="_blank" rel="noopener noreferrer" class="btn-studio px-5 py-2.5 text-xs">
+                  Get it on Google Play &nearr;
                 </a>
               </div>
             </div>
-          </article>
 
-          <!-- KK-03: Countrydle (4 cols) -->
-          <article class="lg:col-span-4 border border-border bg-card p-7 flex flex-col justify-between fade-in" style="transition-delay: 60ms;">
-            <div>
-              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-5 border-b border-border">
-                <span class="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">Web</span>
-                <span class="status-pill"><span class="status-dot status-dot-amber" aria-hidden="true"></span>Daily</span>
-              </div>
-
-              <!-- Tactile Mini Game Graphic -->
-              <div class="border border-border-strong bg-background p-4 mb-5" aria-hidden="true">
-                <div class="flex items-center justify-between mb-3">
-                  <span class="font-pixel text-xs text-foreground tracking-wider">COUNTRYDLE</span>
-                  <div class="flex gap-1.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
-                    <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
-                    <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
-                    <span class="w-2.5 h-2.5 rounded-full bg-border-strong"></span>
-                  </div>
-                </div>
-                <div class="space-y-1.5">
-                  <div class="flex items-center gap-2"><span class="font-mono text-xs text-accent">01</span><span class="h-2 flex-1 bg-border"></span></div>
-                  <div class="flex items-center gap-2"><span class="font-mono text-xs text-accent">02</span><span class="h-2 w-4/5 bg-border"></span></div>
-                  <div class="flex items-center gap-2"><span class="font-mono text-xs text-muted-foreground">03</span><span class="h-2 w-2/3 bg-secondary"></span></div>
-                </div>
-              </div>
-
-              <h3 class="font-display text-xl font-bold tracking-tight text-foreground mb-2">Countrydle</h3>
-              <p class="text-sm text-muted-foreground leading-relaxed mb-6">
-                Guess the country in four lives. Every wrong answer unlocks a new clue. New daily puzzle every midnight.
-              </p>
+            <!-- Trailer (click-to-load YouTube privacy facade) + screenshots -->
+            <div class="order-1 lg:order-2 lg:col-span-7 flex flex-col gap-3">
+            <div class="w-full border border-border-strong bg-black aspect-video overflow-hidden relative group">
+              <button type="button" data-yt-id="KQnICSFZpb4" data-yt-title="Shadow of Roles Official Trailer" class="yt-facade relative w-full h-full block cursor-pointer text-left" aria-label="Play Shadow of Roles Official Trailer (loads video from YouTube)">
+                <img src="images/shadow-of-roles.webp" alt="Shadow of Roles key art: a cloaked figure under a blood-red moon" loading="lazy" class="w-full h-full object-cover opacity-80 group-hover:opacity-95 transition-opacity duration-300" />
+                <span class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></span>
+                <span class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 sm:p-5">
+                  <span class="flex items-center gap-4">
+                    <span class="w-14 h-14 shrink-0 border border-foreground/80 bg-[#0e0c0b]/80 text-foreground flex items-center justify-center group-hover:bg-primary group-hover:border-primary transition-colors">
+                      <svg class="h-6 w-6 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    </span>
+                    <span>
+                      <span class="block font-display text-sm sm:text-base font-bold text-foreground tracking-wide">Watch Official Trailer</span>
+                      <span class="block mt-1 font-mono text-xs text-foreground/75">Loads from youtube-nocookie.com</span>
+                    </span>
+                  </span>
+                </span>
+              </button>
             </div>
-            <div class="flex items-center justify-between gap-3 pt-4 border-t border-border">
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 lg:flex-1">
+              <button type="button" data-home-lb="14" class="group relative aspect-video lg:aspect-auto lg:min-h-[92px] overflow-hidden border border-border hover:border-primary bg-background text-left cursor-pointer transition-colors" title="Enlarge screenshot">
+                <img src="images/shadow-of-roles/night.webp" alt="Shadow of Roles night phase: choosing a target for your ability" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                <span class="absolute bottom-2 left-2.5 font-mono text-xs uppercase tracking-[0.08em] text-foreground">Night</span>
+              </button>
+              <button type="button" data-home-lb="15" class="group relative aspect-video lg:aspect-auto lg:min-h-[92px] overflow-hidden border border-border hover:border-primary bg-background text-left cursor-pointer transition-colors" title="Enlarge screenshot">
+                <img src="images/shadow-of-roles/voting.webp" alt="Shadow of Roles voting phase with vote counts" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                <span class="absolute bottom-2 left-2.5 font-mono text-xs uppercase tracking-[0.08em] text-foreground">Voting</span>
+              </button>
+              <button type="button" data-home-lb="16" class="group relative aspect-video lg:aspect-auto lg:min-h-[92px] overflow-hidden border border-border hover:border-primary bg-background text-left cursor-pointer transition-colors" title="Enlarge screenshot">
+                <img src="images/shadow-of-roles/chat.webp" alt="Shadow of Roles in-game chat during a vote" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                <span class="absolute bottom-2 left-2.5 font-mono text-xs uppercase tracking-[0.08em] text-foreground">Chat</span>
+              </button>
+              <button type="button" data-home-lb="17" class="group relative aspect-video lg:aspect-auto lg:min-h-[92px] overflow-hidden border border-border hover:border-primary bg-background text-left cursor-pointer transition-colors" title="Enlarge screenshot">
+                <img src="images/shadow-of-roles/end.webp" alt="Shadow of Roles end screen listing every role" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                <span class="absolute bottom-2 left-2.5 font-mono text-xs uppercase tracking-[0.08em] text-foreground">Game Over</span>
+              </button>
+            </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- KK-03: Countrydle (compact horizontal card) -->
+        <article class="border border-border bg-card p-7 grid grid-cols-1 md:grid-cols-12 gap-7 md:gap-10 items-center fade-in">
+          <div class="md:col-span-4">
+            <!-- Tactile Mini Game Graphic -->
+            <div class="border border-border-strong bg-background p-4" aria-hidden="true">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-pixel text-xs text-foreground tracking-wider">COUNTRYDLE</span>
+                <div class="flex gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-border-strong"></span>
+                </div>
+              </div>
+              <div class="space-y-1.5">
+                <div class="flex items-center gap-2"><span class="font-mono text-xs text-accent">01</span><span class="h-2 flex-1 bg-border"></span></div>
+                <div class="flex items-center gap-2"><span class="font-mono text-xs text-accent">02</span><span class="h-2 w-4/5 bg-border"></span></div>
+                <div class="flex items-center gap-2"><span class="font-mono text-xs text-muted-foreground">03</span><span class="h-2 w-2/3 bg-secondary"></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="md:col-span-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-border">
+              <span class="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">Web</span>
+              <span class="status-pill"><span class="status-dot status-dot-amber" aria-hidden="true"></span>Daily</span>
+            </div>
+            <h3 class="font-display text-xl font-bold tracking-tight text-foreground mb-2">Countrydle</h3>
+            <p class="text-sm text-muted-foreground leading-relaxed mb-5">
+              Guess the country in four lives. Every wrong answer unlocks a new clue. New daily puzzle every midnight.
+            </p>
+            <div class="flex flex-wrap items-center gap-6">
               <a href="countrydle.html" class="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-primary hover:text-foreground transition-colors">
                 Play Today &rarr;
               </a>
@@ -328,8 +390,8 @@
                 All Minigames
               </a>
             </div>
-          </article>
-        </div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -355,10 +417,10 @@
               <span class="text-muted-foreground">SURFACE</span>
             </div>
             <div class="aspect-[16/10] w-full overflow-hidden border border-border mb-4 bg-black">
-              <img src="images/press/screenshot6.webp" alt="Deepbound surface biomes and combat" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+              <img src="images/deepbound-biomes.webp" alt="The seven Deepbound biomes side by side" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
             </div>
-            <h3 class="font-display text-base font-bold text-foreground mb-1.5">Three Living Biomes</h3>
-            <p class="text-xs text-muted-foreground leading-relaxed">Ancient Grove, frozen Snow peaks, and scorching Desert &mdash; generated fresh every world.</p>
+            <h3 class="font-display text-base font-bold text-foreground mb-1.5">Seven Biomes</h3>
+            <p class="text-xs text-muted-foreground leading-relaxed">From forest, snow and desert down to crystal caves and magma. The free demo covers the Forest.</p>
           </button>
 
           <button type="button" data-home-lb="0" class="group text-left p-5 hover:bg-secondary/50 transition-colors cursor-pointer flex flex-col">
@@ -367,10 +429,10 @@
               <span class="text-muted-foreground">BASE</span>
             </div>
             <div class="aspect-[16/10] w-full overflow-hidden border border-border mb-4 bg-black">
-              <img src="images/press/screenshot2.webp" alt="Deepbound castle base building" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+              <img src="images/press/screenshot2.webp" alt="Deepbound two-story house with crafting stations" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
             </div>
             <h3 class="font-display text-base font-bold text-foreground mb-1.5">Build &amp; Craft</h3>
-            <p class="text-xs text-muted-foreground leading-relaxed">Break any block, light up walls with torches, and forge gear from a cozy shack to a castle.</p>
+            <p class="text-xs text-muted-foreground leading-relaxed">Break any block, light up walls with torches, and forge gear from a cozy house to a castle.</p>
           </button>
 
           <button type="button" data-home-lb="1" class="group text-left p-5 hover:bg-secondary/50 transition-colors cursor-pointer flex flex-col">
@@ -379,19 +441,19 @@
               <span class="text-muted-foreground">CAVERNS</span>
             </div>
             <div class="aspect-[16/10] w-full overflow-hidden border border-border mb-4 bg-black">
-              <img src="images/press/screenshot3.webp" alt="Deepbound underground P2P co-op" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+              <img src="images/press/screenshot3.webp" alt="Two Deepbound players fighting slimes in a crystal cave" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
             </div>
             <h3 class="font-display text-base font-bold text-foreground mb-1.5">Tile Lighting &amp; Co-op</h3>
             <p class="text-xs text-muted-foreground leading-relaxed">Real darkness underground. Host straight over Steam P2P &mdash; no dedicated servers required.</p>
           </button>
 
-          <button type="button" data-home-lb="3" class="group text-left p-5 hover:bg-secondary/50 transition-colors cursor-pointer flex flex-col">
+          <button type="button" data-home-lb="13" class="group text-left p-5 hover:bg-secondary/50 transition-colors cursor-pointer flex flex-col">
             <div class="flex items-center justify-between font-mono text-xs tracking-[0.08em] text-primary mb-3">
               <span>-420m</span>
               <span class="text-muted-foreground">LAIR</span>
             </div>
             <div class="aspect-[16/10] w-full overflow-hidden border border-border mb-4 bg-black">
-              <img src="images/press/screenshot7.webp" alt="Deepbound Dracula boss fight" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+              <img src="images/press/screenshot12.webp" alt="Deepbound Dracula boss fight in his lair" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
             </div>
             <h3 class="font-display text-base font-bold text-foreground mb-1.5">Dracula Boss Fight</h3>
             <p class="text-xs text-muted-foreground leading-relaxed">Craft your summon, descend into the dark, and test every weapon you forged against Dracula.</p>
@@ -401,9 +463,9 @@
         <!-- Asymmetric Cinema Layout: Trailer (8) + Contact Sheet Filmstrip (4) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch fade-in">
           <div class="lg:col-span-8 flex flex-col">
-            <div class="border border-border-strong bg-black aspect-video overflow-hidden relative group flex-1">
+            <div class="border border-border-strong bg-black aspect-video overflow-hidden relative group">
               <button type="button" data-yt-id="P3bwZToHLn8" data-yt-title="Deepbound Official Trailer" class="yt-facade relative w-full h-full block cursor-pointer text-left" aria-label="Play Deepbound Official Trailer (loads video from YouTube)">
-                <img src="images/press/screenshot2.webp" alt="Deepbound Official Trailer preview" loading="lazy" class="w-full h-full object-cover pixel-art opacity-70 group-hover:opacity-90 transition-opacity duration-300" />
+                <img src="images/deepbound.webp" alt="Deepbound Official Trailer preview" loading="lazy" class="w-full h-full object-cover opacity-70 group-hover:opacity-90 transition-opacity duration-300" />
                 <span class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/30"></span>
                 <span class="absolute inset-0 flex flex-col items-center justify-center gap-4 px-4 text-center">
                   <span class="relative w-16 h-16 border border-foreground/80 bg-[#0e0c0b]/80 text-foreground flex items-center justify-center group-hover:bg-primary group-hover:border-primary transition-colors">
@@ -419,7 +481,7 @@
             <div class="mt-4 border border-border bg-card px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <p class="font-mono text-xs uppercase tracking-[0.08em] text-accent">Steam Demo &middot; Windows</p>
-                <p class="font-display text-sm font-bold text-foreground mt-0.5">Try Deepbound free with up to 4 friends.</p>
+                <p class="font-display text-sm font-bold text-foreground mt-0.5">Try Deepbound free with up to 3 friends.</p>
               </div>
               <div class="flex flex-wrap items-center gap-3 shrink-0">
                 <a data-link="projects.deepbound.steam" href="https://store.steampowered.com/app/4508390/Deepbound/" target="_blank" rel="noopener noreferrer" class="btn-studio px-4 py-2 text-xs">
@@ -433,26 +495,26 @@
           </div>
 
           <!-- Vertical 4-Frame Contact Sheet -->
-          <div class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-3">
-            <button type="button" data-home-lb="4" class="group relative aspect-video lg:aspect-auto lg:flex-1 overflow-hidden border border-border hover:border-primary bg-card text-left cursor-pointer transition-colors" title="Enlarge screenshot">
-              <img src="images/press/screenshot4.webp" alt="Deepbound snow biome" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+          <div class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 lg:grid-rows-4 gap-3">
+            <button type="button" data-home-lb="4" class="group relative aspect-video lg:aspect-auto overflow-hidden border border-border hover:border-primary bg-card text-left cursor-pointer transition-colors" title="Enlarge screenshot">
+              <img src="images/press/screenshot4.webp" alt="Deepbound Rime Wyvern boss over the snow peaks" loading="lazy" class="absolute inset-0 w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
               <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
-              <span class="absolute bottom-2 left-2.5 font-mono text-xs uppercase tracking-[0.08em] text-foreground">Snow Biome</span>
+              <span class="absolute bottom-2 left-2.5 font-mono text-xs uppercase tracking-[0.08em] text-foreground">Rime Wyvern</span>
             </button>
-            <button type="button" data-home-lb="5" class="group relative aspect-video lg:aspect-auto lg:flex-1 overflow-hidden border border-border hover:border-primary bg-card text-left cursor-pointer transition-colors" title="Enlarge screenshot">
-              <img src="images/press/screenshot8.webp" alt="Deepbound crafting and inventory UI" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+            <button type="button" data-home-lb="8" class="group relative aspect-video lg:aspect-auto overflow-hidden border border-border hover:border-primary bg-card text-left cursor-pointer transition-colors" title="Enlarge screenshot">
+              <img src="images/press/screenshot10.webp" alt="Deepbound Fungal Mother boss in the spore marsh" loading="lazy" class="absolute inset-0 w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
               <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
-              <span class="absolute bottom-2 left-2.5 font-mono text-xs uppercase tracking-[0.08em] text-foreground">Crafting UI</span>
+              <span class="absolute bottom-2 left-2.5 font-mono text-xs uppercase tracking-[0.08em] text-foreground">Fungal Mother</span>
             </button>
-            <button type="button" data-home-lb="8" class="group relative aspect-video lg:aspect-auto lg:flex-1 overflow-hidden border border-border hover:border-primary bg-card text-left cursor-pointer transition-colors" title="Enlarge screenshot">
-              <img src="images/press/screenshot1.webp" alt="Deepbound co-op cave lighting" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+            <button type="button" data-home-lb="7" class="group relative aspect-video lg:aspect-auto overflow-hidden border border-border hover:border-primary bg-card text-left cursor-pointer transition-colors" title="Enlarge screenshot">
+              <img src="images/press/screenshot9.webp" alt="Deepbound Forge Giant boss in the magma depths" loading="lazy" class="absolute inset-0 w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
               <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
-              <span class="absolute bottom-2 left-2.5 font-mono text-xs uppercase tracking-[0.08em] text-foreground">Cave Lighting</span>
+              <span class="absolute bottom-2 left-2.5 font-mono text-xs uppercase tracking-[0.08em] text-foreground">Forge Giant</span>
             </button>
-            <button type="button" data-home-lb="9" class="group relative aspect-video lg:aspect-auto lg:flex-1 overflow-hidden border border-border hover:border-primary bg-card text-left cursor-pointer transition-colors" title="Enlarge screenshot">
-              <img src="images/press/screenshot5.webp" alt="Deepbound desert encounter" loading="lazy" class="w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
+            <button type="button" data-home-lb="9" class="group relative aspect-video lg:aspect-auto overflow-hidden border border-border hover:border-primary bg-card text-left cursor-pointer transition-colors" title="Enlarge screenshot">
+              <img src="images/press/screenshot5.webp" alt="Deepbound Clockwork Guardian boss in the desert" loading="lazy" class="absolute inset-0 w-full h-full object-cover pixel-art transition-transform duration-500 group-hover:scale-105" />
               <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
-              <span class="absolute bottom-2 left-2.5 font-mono text-xs uppercase tracking-[0.08em] text-foreground">Desert Boss</span>
+              <span class="absolute bottom-2 left-2.5 font-mono text-xs uppercase tracking-[0.08em] text-foreground">Clockwork Guardian</span>
             </button>
           </div>
         </div>
@@ -833,16 +895,28 @@
       if (!lb) return;
 
       const items = [
-        { src: 'images/press/screenshot2.webp', caption: 'Base Building — Castle & Crafting' },
-        { src: 'images/press/screenshot3.webp', caption: 'Underground Co-op — P2P Multiplayer' },
-        { src: 'images/press/screenshot6.webp', caption: 'Biomes & Combat — Surface & Enemies' },
-        { src: 'images/press/screenshot7.webp', caption: 'Dracula Boss Fight — Underground Lair' },
-        { src: 'images/press/screenshot4.webp', caption: 'Snow Biome — Procedural World' },
+        { src: 'images/press/screenshot2.webp', caption: 'Base Building — A Home for the Night' },
+        { src: 'images/press/screenshot3.webp', caption: 'Crystal Caves — Underground Co-op' },
+        { src: 'images/deepbound-biomes.webp', caption: 'Seven Biomes — One World' },
+        { src: 'images/press/screenshot7.webp', caption: 'Dracula Boss Fight — Night Battle' },
+        { src: 'images/press/screenshot4.webp', caption: 'Rime Wyvern — Snow Biome Boss' },
         { src: 'images/press/screenshot8.webp', caption: 'Crafting & Inventory — Workbench UI' },
         { src: 'images/deepbound.webp', caption: 'Deepbound — Key Artwork' },
-        { src: 'images/shadow-of-roles.webp', caption: 'Shadow of Roles — Campfire Village' },
-        { src: 'images/press/screenshot1.webp', caption: 'Co-op Mining — Dynamic Cave Lighting' },
-        { src: 'images/press/screenshot5.webp', caption: 'Desert Biome — Boss Encounter' },
+        { src: 'images/press/screenshot9.webp', caption: 'Forge Giant — Magma Depths Boss' },
+        { src: 'images/press/screenshot10.webp', caption: 'Fungal Mother — Spore Marsh Boss' },
+        { src: 'images/press/screenshot5.webp', caption: 'Clockwork Guardian — Desert Boss' },
+        { src: 'images/press/screenshot11.webp', caption: 'Base Building — Castle at Night' },
+        { src: 'images/press/screenshot1.webp', caption: 'Mining — Torchlit Ore Veins' },
+        { src: 'images/press/screenshot6.webp', caption: 'Four-Player Co-op — Forest' },
+        { src: 'images/press/screenshot12.webp', caption: 'Dracula Boss Fight — Castle Ruins' },
+        { src: 'images/shadow-of-roles/night.webp', caption: 'Shadow of Roles — Night Phase' },
+        { src: 'images/shadow-of-roles/voting.webp', caption: 'Shadow of Roles — Voting' },
+        { src: 'images/shadow-of-roles/chat.webp', caption: 'Shadow of Roles — Chat' },
+        { src: 'images/shadow-of-roles/end.webp', caption: 'Shadow of Roles — Game Over' },
+        { src: 'images/shadow-of-roles/role.webp', caption: 'Shadow of Roles — Your Role' },
+        { src: 'images/shadow-of-roles/book.webp', caption: 'Shadow of Roles — Role Book' },
+        { src: 'images/shadow-of-roles/lobby.webp', caption: 'Shadow of Roles — Online Lobby' },
+        { src: 'images/shadow-of-roles/menu.webp', caption: 'Shadow of Roles — Main Menu' },
       ];
       let idx = 0;
       let heroIdx = 0;
@@ -905,7 +979,7 @@
               heroVideo.classList.remove('hidden');
               if (!reduceMotion) heroVideo.play().catch(() => {});
             }
-            if (heroCap) heroCap.textContent = 'Gameplay Reel — Deepbound Demo';
+            if (heroCap) heroCap.textContent = 'Gameplay Reel — Deepbound';
             if (heroBadge) heroBadge.textContent = heroVideo && heroVideo.paused ? 'Play' : 'Pause';
             setTabActive(tab);
             return;

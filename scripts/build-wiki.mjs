@@ -445,7 +445,7 @@ for (const filePath of mdFiles) {
   <header class="wiki-shell-header">
     <div class="wiki-masthead">
       <a href="${escapeHtml(homeLink)}" class="wiki-masthead-brand">
-        <img src="${siteRoot}images/deepbound-logo.png" alt="Deepbound" class="wiki-masthead-logo pixel-art" />
+        <img src="${siteRoot}images/deepbound-logo.png" alt="Deepbound" class="wiki-masthead-logo" />
         <span class="wiki-masthead-badge">OFFICIAL WIKI</span>
       </a>
       <div id="wiki-banner-search" class="wiki-banner-search">

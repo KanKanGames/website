@@ -300,7 +300,7 @@ Percentages are computed from spawn weights (one enemy is picked per spawn).
 <div class="infobox-title">Dracula</div>
 <div class="infobox-media">
 <img src="_media/sprites/dracula.png" alt="Dracula sprite" class="pixel-art" style="height:68px;margin-bottom:0.55rem;" />
-<img src="../images/press/screenshot7.webp" alt="Dracula boss fight underground" class="pixel-art" />
+<img src="../images/press/screenshot12.webp" alt="Dracula boss fight underground" class="pixel-art" />
 <div class="infobox-caption">Lord of the Night</div>
 </div>
 <div class="infobox-section">Boss Stats</div>

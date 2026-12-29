@@ -4,7 +4,7 @@
 <div class="infobox-title">Dracula</div>
 <div class="infobox-media">
 <img src="_media/sprites/dracula.png" alt="Dracula sprite" class="pixel-art" style="height:72px;margin-bottom:0.5rem;" />
-<img src="../images/press/screenshot7.webp" alt="Dracula boss fight" class="pixel-art" />
+<img src="../images/press/screenshot12.webp" alt="Dracula boss fight" class="pixel-art" />
 <div class="infobox-caption">Lord of the Night</div>
 </div>
 <div class="infobox-section">Boss Stats</div>

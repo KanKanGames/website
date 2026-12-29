@@ -5,7 +5,7 @@
 > Dig deep, craft gear, and survive together.
 
 - A block-based 2D co-op survival sandbox
-- Play solo or with up to 4 friends on Steam
+- Play solo or with up to 3 friends on Steam
 - Explore caves, light the dark, and defeat Dracula
 
 [Main Site](https://kankangames.com/)
