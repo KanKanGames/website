@@ -21,7 +21,7 @@
     ],
     "steamUrl": "https://store.steampowered.com/app/4508390/Deepbound",
     "steamAppId": "4508390",
-    "trailerUrl": "https://www.youtube.com/watch?v=P3bwZToHLn8",
+    "trailerUrl": "https://www.youtube.com/watch?v=kLbbTrEmUXU",
     "websiteUrl": "https://kankangames.com"
   },
   "studio": {
@@ -35,6 +35,7 @@
   "media": {
     "logo": "images/deepbound-logo.png",
     "keyArt": "images/deepbound.webp",
+    "trailerPoster": "images/deepbound-trailer.webp",
     "heroImage": "images/hero-bg.webp",
     "screenshots": [
       "images/press/screenshot10.webp",

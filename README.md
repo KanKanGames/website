@@ -104,7 +104,8 @@ Page-displayed images are served as compressed `.webp` files alongside the origi
 | File | Used in |
 |------|---------|
 | `images/hero-bg.webp` | Hero section background |
-| `images/deepbound.webp` | Deepbound key art — trailer posters, press page |
+| `images/deepbound.webp` | Deepbound key art — Steam box, homepage lightbox, press page |
+| `images/deepbound-trailer.webp` | Deepbound trailer poster (matches the YouTube thumbnail) |
 | `images/deepbound-card.webp` | Deepbound project card on the homepage |
 | `images/deepbound-biomes.webp` | "Seven biomes" collage |
 | `images/deepbound-logo.png` | Deepbound logo (site and wiki) |

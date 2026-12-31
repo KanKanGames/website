@@ -226,7 +226,7 @@
         </div>
         <div class="fade-in border border-border-strong aspect-video bg-black overflow-hidden relative group">
           <button type="button" id="trailer-facade" data-yt-id="" data-yt-title="Deepbound Official Trailer" class="yt-facade relative w-full h-full block cursor-pointer text-left" aria-label="Play Game Trailer (loads video from YouTube)">
-            <img id="trailer-poster" src="images/deepbound.webp" alt="Game Trailer preview" loading="lazy" class="w-full h-full object-cover opacity-70 group-hover:opacity-90 transition-opacity duration-300" />
+            <img id="trailer-poster" src="images/deepbound-trailer.webp" alt="Game Trailer preview" loading="lazy" class="w-full h-full object-cover opacity-70 group-hover:opacity-90 transition-opacity duration-300" />
             <span class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/30"></span>
             <span class="absolute inset-0 flex flex-col items-center justify-center gap-4 px-4 text-center">
               <span class="w-16 h-16 border border-foreground/80 bg-[#0e0c0b]/80 text-foreground flex items-center justify-center group-hover:bg-primary group-hover:border-primary transition-colors">
@@ -554,7 +554,7 @@
           show(document.getElementById('section-trailer'));
           const facade = document.getElementById('trailer-facade');
           facade.setAttribute('data-yt-id', ytMatch[1]);
-          if (has(m.keyArt)) document.getElementById('trailer-poster').src = m.keyArt;
+          if (has(m.trailerPoster)) document.getElementById('trailer-poster').src = m.trailerPoster;
         }
       }
 
