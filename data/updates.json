@@ -1,7 +1,35 @@
 {
   "game": "Deepbound",
-  "latestVersion": "0.1.4",
+  "latestVersion": "0.2.0",
   "entries": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-31",
+      "displayDate": "Dec 31, 2026",
+      "title": "Deepbound, Rebuilt",
+      "subtitle": "A new engine, smoother co-op and a livelier world",
+      "highlights": [
+        "Rebuilt from the ground up in our own game engine",
+        "A new throne room for Dracula: call him at his throne",
+        "Crafting categories, a search, and a filter for what you can make",
+        "Improved co-op: no more waiting for the server when digging and placing blocks"
+      ],
+      "changes": [
+        "Rebuilt Deepbound from the ground up in our own game engine",
+        "Added new sword swings, and an arm that holds your items",
+        "Added tips that teach the controls as you play",
+        "Added a new throne room for Dracula: call him at his throne",
+        "Added more varied tree shapes",
+        "Added a redesigned main menu and a cleaner interface",
+        "Added crafting categories, a search, and a filter for what you can make",
+        "Improved co-op: joined players no longer wait for the server when digging and placing blocks, and other players move more smoothly on Wi-Fi",
+        "Improved connection drops: the game now tries to reconnect by itself",
+        "Improved visibility in caves and at night",
+        "Improved key names: they now match your keyboard's layout",
+        "Fixed worlds not being saved when the window is closed",
+        "Important: worlds from the old demo can't be opened in this version, so you'll need to start a new one"
+      ]
+    },
     {
       "version": "0.1.4",
       "date": "2026-09-29",

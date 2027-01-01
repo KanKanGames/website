@@ -38,8 +38,8 @@
     "trailerPoster": "images/deepbound-trailer.webp",
     "heroImage": "images/hero-bg.webp",
     "screenshots": [
+      "images/press/screenshot12.webp",
       "images/press/screenshot10.webp",
-      "images/press/screenshot7.webp",
       "images/press/screenshot4.webp",
       "images/press/screenshot5.webp",
       "images/press/screenshot9.webp",
@@ -48,7 +48,7 @@
       "images/press/screenshot11.webp",
       "images/press/screenshot6.webp",
       "images/press/screenshot1.webp",
-      "images/press/screenshot12.webp",
+      "images/press/screenshot7.webp",
       "images/press/screenshot8.webp"
     ],
     "icon": "images/icon.png",
